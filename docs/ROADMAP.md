@@ -1,0 +1,14 @@
+# Kolejność rozwoju
+
+1. Fundamenty, profesjonalny design, strona główna, katalog i strony kursów.
+2. Baza danych, autoryzacja, rejestracja i konta użytkowników.
+3. Kompletny system nauki LMS i panel kursanta.
+4. Quizy, egzaminy, śledzenie postępu i certyfikaty PDF z kodem QR.
+5. Rozbudowany panel administracyjny.
+6. System tworzenia, edycji i masowego importowania kursów.
+7. Przygotowanie 100 pełnowartościowych kursów wraz z materiałami edukacyjnymi.
+8. Koszyk, płatności BLIK, szybkie przelewy, karty, faktury i zamówienia.
+9. Pakiety, ścieżki zawodowe i abonamenty.
+10. Newsletter, promocje, program poleceń i narzędzia marketingowe.
+11. SEO, blog, analityka i optymalizacja konwersji.
+12. Bezpieczeństwo, testy produkcyjne, kopie zapasowe i wdrożenie.

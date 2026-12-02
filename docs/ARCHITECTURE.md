@@ -1,0 +1,21 @@
+# Architektura
+
+## Etap 1
+
+Next.js App Router renderuje trasy publiczne. Strona główna i szczegóły są generowane przy budowie. Katalog interpretuje parametry URL na serwerze i zwraca stronę zawierającą do 12 wyników. JavaScript klienta obsługuje podpowiedzi, ulubione, mobilne kontrolki, zakładki i demonstracyjny panel. Semantyczne odnośniki oraz formularz GET pozwalają korzystać z podstaw nawigacji także przed hydratacją.
+
+Źródłem tematów jest `src/data/course-plans.json`. Projekt rozdziela dane katalogu, schemat Zod i prezentację. Pole `price` oznacza liczbę groszy w PLN. Typy publikacji to `draft`, `coming_soon` i `published`. Tylko dwa ostatnie stany mogą wejść do publicznego katalogu. Z materiałów edukacyjnych publicznie dostępna jest bezpłatna lekcja próbna. Planowane zapowiedzi mają `noindex` oraz blokadę kupna.
+
+## Pliki importu
+
+Walidator akceptuje JSON zawierający tablicę pełnych rekordów ze schematu `src/domain/course.ts`. W pliku Markdown umieść tę samą tablicę w ogrodzonym bloku oznaczonym `json`. Użyj `npm run catalog:validate -- ścieżka/do/pliku.json` lub odpowiednio pliku Markdown. Polecenie weryfikuje schemat, unikalność i spójność programu. Zapis danych będzie częścią panelu importu. Do importu produkcyjnego dodamy podgląd zmian, transakcyjny upsert po ID, raport błędów i oddzielny krok publikacji.
+
+## PostgreSQL i Supabase
+
+Kolejne etapy mogą implementować kontrakty z `src/domain/providers.ts` przez adaptery działające na serwerze. W PostgreSQL rozdziel tabele kategorii i tematów, kursów i wersji, modułów i lekcji, produktów i cen, użytkowników i uprawnień, postępów, zamówień i certyfikatów. Stosuj unikatowe indeksy na slug i ID, indeksy złożone na status i kategorię oraz indeks dopasowany do polskiego wyszukiwania. Przy większym katalogu zastąp lokalne przeszukiwanie paginowanym zapytaniem do bazy. Publiczny odczyt powinien korzystać z widoku zawierającego wyłącznie pola przeznaczone do publikacji.
+
+Supabase Auth, prywatny Storage oraz PostgreSQL są opcjami dla kolejnego etapu. Autoryzację materiału sprawdzaj przed wydaniem krótkotrwałego adresu do pobrania. Adapter płatności przyjmuje wyliczoną po stronie serwera kwotę, identyfikator zamówienia i klucz idempotencji. Webhook potwierdza płatność dopiero po weryfikacji podpisu i zgodności zamówienia. Można wtedy dodać polskich operatorów bez zmian w katalogu.
+
+## Administracja i marketing
+
+Panel administracyjny ma docelowo zarządzać treścią, materiałami, egzaminami, certyfikatami, użytkownikami, sprzedażą, publikacją i raportami. Wymaga odrębnej ochrony tras i sprawdzania ról przy każdej operacji. Analytics, Search Console, Google Ads, Meta Pixel i newsletter mogą korzystać z osobnych adapterów. Uruchomienie narzędzi marketingowych wymaga wdrożenia mechanizmu zgód oraz zatwierdzenia zasad prywatności.

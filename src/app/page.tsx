@@ -1,0 +1,465 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Check,
+  ChevronRight,
+  CirclePlay,
+  Clock3,
+  FileDown,
+  Laptop,
+  ListChecks,
+  QrCode,
+  Sparkles,
+  Target,
+  WalletCards,
+} from "lucide-react";
+import { categories, categoryById } from "@/data/categories";
+import {
+  featuredCourses,
+  publicCourses,
+  publishedCourses,
+} from "@/data/catalog";
+import { articles, faq } from "@/data/editorial";
+import { bundles, paths } from "@/data/offers";
+import { pricing } from "@/data/pricing";
+import { courseCountLabel, priceLabel } from "@/domain/course";
+import { BrandMark } from "@/components/brand";
+import {
+  CategoryIcon,
+  categoryStyle,
+  CategoryTile,
+} from "@/components/category-visual";
+import { CourseCard, CourseCover } from "@/components/course-card";
+import { FeaturedTabs } from "@/components/featured-tabs";
+import { Accordion, OfferCard, SectionIntro } from "@/components/sections";
+import { Reviews } from "@/components/reviews";
+import { Button } from "@/components/ui/button";
+
+const sampleHref = "/kursy/pierwsze-polecenie-dla-ai/lekcja";
+const benefits = [
+  [Clock3, "Własne tempo", "Ucz się, kiedy Ci wygodnie"],
+  [Target, "Praktyczne ćwiczenia", "Wypróbuj w lekcji próbnej"],
+  [Award, "Certyfikaty", "W planowanej ofercie"],
+  [FileDown, "Materiały do pobrania", "W planowanej ofercie"],
+  [WalletCards, "Przystępne ceny", "Przejrzysty cennik planów"],
+  [Laptop, "Na wielu urządzeniach", "Telefon, tablet i komputer"],
+] as const;
+
+function Hero() {
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-picture">
+          <Image
+            src="/images/hero.webp"
+            alt=""
+            fill
+            sizes="(max-width: 700px) 100vw, 65vw"
+            preload
+          />
+        </div>
+        <div className="container hero-inner">
+          <div className="hero-copy">
+            <div className="hero-kicker">
+              <span>
+                <Sparkles size={14} />
+              </span>{" "}
+              Akademia Kompetencji Online
+            </div>
+            <h1>
+              Rozwijaj umiejętności.
+              <br />
+              <em>
+                Otwieraj nowe
+                <br className="hero-break" /> możliwości.
+              </em>
+            </h1>
+            <p>
+              Zdobywaj praktyczne kompetencje zawodowe i ucz się nowoczesnych
+              technologii. We własnym tempie, gdziekolwiek jesteś.
+            </p>
+            <div className="hero-actions">
+              <Button asChild>
+                <Link href="/kursy">
+                  Odkryj wszystkie kursy <ArrowRight size={17} />
+                </Link>
+              </Button>
+              <Button asChild variant="glass">
+                <Link href={sampleHref}>
+                  <CirclePlay size={18} /> Rozpocznij za darmo
+                </Link>
+              </Button>
+            </div>
+          </div>
+          <Link href={sampleHref} className="hero-lesson">
+            <span className="hero-lesson-icon">
+              <BookOpen size={22} />
+            </span>
+            <span>
+              <small>Darmowa lekcja próbna</small>
+              <strong>Pierwsze polecenie dla AI</strong>
+            </span>
+            <ChevronRight size={18} />
+          </Link>
+        </div>
+      </section>
+      <div className="benefit-wrap">
+        <ul className="container benefits">
+          {benefits.map(([Icon, title, copy]) => (
+            <li key={title}>
+              <Icon size={23} strokeWidth={1.7} aria-hidden="true" />
+              <div>
+                <strong>{title}</strong>
+                <small>{copy}</small>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
+
+export default function Home() {
+  const groups = [
+    { label: "Wszystkie", courses: featuredCourses.slice(0, 4) },
+    ...categories.slice(0, 6).map((category) => ({
+      label: category.short,
+      courses: [
+        ...new Set([
+          ...featuredCourses.filter(
+            (course) => course.category === category.id,
+          ),
+          ...publicCourses.filter(
+            (course) =>
+              course.category === category.id &&
+              course.status === "coming_soon",
+          ),
+        ]),
+      ].slice(0, 4),
+    })),
+  ];
+
+  return (
+    <>
+      <Hero />
+      <section
+        className="section container"
+        id="kategorie"
+        aria-labelledby="naglowek-kategorie"
+      >
+        <SectionIntro
+          eyebrow="Obszary nauki"
+          title="Co chcesz dziś rozwijać?"
+          id="naglowek-kategorie"
+          copy="Wybierz kategorię i znajdź kurs dopasowany do Twojego celu."
+          action={["Przeglądaj katalog", "/kursy"]}
+        />
+        <div className="category-grid">
+          {categories.map((category) => (
+            <CategoryTile
+              key={category.id}
+              category={category}
+              count={
+                publicCourses.filter(
+                  (course) =>
+                    course.category === category.id &&
+                    course.status === "coming_soon",
+                ).length
+              }
+            />
+          ))}
+        </div>
+      </section>
+      <section className="section section-tinted" aria-labelledby="polecane">
+        <div className="container">
+          <SectionIntro
+            eyebrow="Wybór redakcji"
+            title="Polecane kursy"
+            id="polecane"
+            copy="Poznaj programy, nad którymi pracuje akademia."
+            action={["Zobacz wszystkie kursy", "/kursy"]}
+          />
+          <FeaturedTabs
+            groups={groups.map((group) => ({
+              label: group.label,
+              render: group.courses.map((course) => (
+                <CourseCard key={course.id} course={course} />
+              )),
+            }))}
+          />
+        </div>
+      </section>
+      <section className="section container" aria-labelledby="sciezki">
+        <SectionIntro
+          eyebrow="Programy edukacyjne w przygotowaniu"
+          title="Ścieżki zawodowe"
+          id="sciezki"
+          copy="Zobacz, jak połączyć kursy wokół konkretnego celu zawodowego."
+          action={["Wszystkie ścieżki", "/sciezki"]}
+        />
+        <div className="four-grid">
+          {paths.slice(0, 4).map((offer) => (
+            <OfferCard key={offer.slug} type="sciezki" offer={offer} />
+          ))}
+        </div>
+        <ul className="path-index">
+          {paths.slice(4).map((offer) => {
+            const category = categoryById[offer.category];
+            return (
+              <li key={offer.slug}>
+                <Link
+                  href={`/sciezki/${offer.slug}`}
+                  style={categoryStyle(category)}
+                >
+                  <span className="category-icon">
+                    <CategoryIcon category={category} size={20} />
+                  </span>
+                  <span>
+                    <strong>{offer.title}</strong>
+                    <small>
+                      {courseCountLabel(offer.courses.length)} · {offer.hours}{" "}
+                      godz. · {priceLabel(offer.price)} w planie
+                    </small>
+                  </span>
+                  <ArrowRight size={17} />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <section className="section section-tinted" aria-labelledby="nowe">
+        <div className="container">
+          <SectionIntro
+            eyebrow="Dostępne materiały"
+            title="Najnowsze w akademii"
+            id="nowe"
+            action={[
+              "Darmowe materiały",
+              "/kursy?darmowe=1&dostepnosc=published",
+            ]}
+          />
+          {publishedCourses.length ? (
+            <div className="new-layout">
+              {publishedCourses.slice(0, 3).map((course) => (
+                <article className="new-feature" key={course.id}>
+                  <CourseCover {...course.cover} />
+                  <div>
+                    <span className="eyebrow">Darmowa lekcja</span>
+                    <h3>{course.title}</h3>
+                    <p>{course.summary}</p>
+                    <Link className="text-link" href={`/kursy/${course.slug}`}>
+                      Poznaj lekcję <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p>Materiały pojawią się po publikacji.</p>
+          )}
+        </div>
+      </section>
+      <section className="section container" aria-labelledby="pakiety">
+        <SectionIntro
+          eyebrow="Zestawy kursów w przygotowaniu"
+          title="Pakiety edukacyjne"
+          id="pakiety"
+          action={["Wszystkie pakiety", "/pakiety"]}
+        />
+        <div className="three-grid">
+          {bundles.map((offer) => (
+            <OfferCard key={offer.slug} type="pakiety" offer={offer} />
+          ))}
+        </div>
+      </section>
+      <section className="section learning-section" aria-labelledby="nauka">
+        <div className="container split-section">
+          <div>
+            <SectionIntro
+              eyebrow="Planowany sposób nauki"
+              title="Od pierwszej lekcji do certyfikatu"
+              id="nauka"
+            />
+            <ol className="learning-steps">
+              {[
+                "Wybierz kurs",
+                "Ucz się we własnym tempie",
+                "Wykonuj praktyczne ćwiczenia",
+                "Sprawdź swoją wiedzę",
+                "Zdobądź certyfikat ukończenia",
+              ].map((item, index) => (
+                <li key={item}>
+                  <span>{index + 1}</span>
+                  {item}
+                </li>
+              ))}
+            </ol>
+            <Link className="text-link" href="/panel">
+              Zobacz panel demonstracyjny <ArrowRight size={17} />
+            </Link>
+          </div>
+          <div className="learning-preview">
+            <div className="preview-toolbar">
+              <BrandMark />
+              <span>Panel nauki</span>
+              <small>Demonstracja</small>
+            </div>
+            <div className="preview-content">
+              <div className="preview-side">
+                <small>PROGRAM KURSU</small>
+                <span>
+                  <Check size={14} /> Wprowadzenie
+                </span>
+                <strong>
+                  <CirclePlay size={15} /> Twoje pierwsze polecenie
+                </strong>
+                <span>
+                  <ListChecks size={14} /> Ćwiczenie
+                </span>
+              </div>
+              <div className="preview-lesson">
+                <span className="eyebrow">Przykładowa lekcja</span>
+                <h3>Zacznij od celu</h3>
+                <p>
+                  Zapisz rezultat, którego oczekujesz, dodaj kontekst i określ
+                  format odpowiedzi.
+                </p>
+                <div className="preview-bar">
+                  <span />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        className="section container split-section certificate-section"
+        aria-labelledby="certyfikat"
+      >
+        <div className="certificate">
+          <div className="certificate-frame">
+            <BrandMark />
+            <small>SKILLNOVA · WZÓR</small>
+            <strong>Certyfikat ukończenia</strong>
+            <p>Imię i nazwisko kursanta</p>
+            <p className="certificate-example">
+              Przykładowe szkolenie · zakres kompetencji
+            </p>
+            <div>
+              <span>Data · numer dokumentu</span>
+              <Award size={28} />
+              <span>
+                <QrCode size={17} aria-hidden="true" /> Weryfikacja w planie
+              </span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <SectionIntro
+            eyebrow="Wizualizacja dokumentu"
+            title="Potwierdzenie ukończenia kursu"
+            id="certyfikat"
+            copy="Planowany imienny certyfikat SkillNova będzie zawierał nazwę szkolenia, zakres kompetencji, datę, indywidualny numer i kod QR do weryfikacji."
+          />
+          <Link href="/akademia#certyfikaty" className="text-link">
+            Informacje o certyfikatach <ArrowRight size={17} />
+          </Link>
+        </div>
+      </section>
+      <section className="section premium-section" aria-labelledby="premium">
+        <div className="container split-section">
+          <div>
+            <SectionIntro
+              eyebrow="Oferta w przygotowaniu"
+              title="SkillNova Premium"
+              id="premium"
+              copy="Planowany dostęp do biblioteki kursów, nowych szkoleń i materiałów edukacyjnych."
+            />
+            <p className="premium-features">
+              <Check size={18} /> Quizy, egzaminy i certyfikaty w planie
+            </p>
+          </div>
+          <div className="two-grid premium-prices">
+            {(
+              [
+                [pricing.subscription.monthly, "Miesięcznie"],
+                [pricing.subscription.yearly, "Rocznie"],
+              ] as const
+            ).map(([price, period]) => (
+              <div key={period}>
+                <small>{period} · cena planowana</small>
+                <strong>{priceLabel(price)}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section container">
+        <div className="free-banner">
+          <div>
+            <span className="eyebrow">Dostęp bez konta</span>
+            <h2>Zacznij od darmowej lekcji</h2>
+            <p>
+              Ułóż pierwsze polecenie dla AI i sprawdź odpowiedź według trzech
+              prostych kryteriów.
+            </p>
+          </div>
+          <Button asChild>
+            <Link href={sampleHref}>
+              Otwórz darmową lekcję <ArrowRight size={17} />
+            </Link>
+          </Button>
+        </div>
+      </section>
+      <Reviews reviews={[]} />
+      <section className="section section-tinted" aria-labelledby="blog">
+        <div className="container">
+          <SectionIntro
+            eyebrow="Czytelnia SkillNova"
+            title="Blog edukacyjny"
+            id="blog"
+            action={["Zobacz artykuły", "/blog"]}
+          />
+          <div className="three-grid">
+            {articles.map((article) => (
+              <article className="editorial-card" key={article.slug}>
+                <CourseCover art={article.image} />
+                <div>
+                  <span className="eyebrow">
+                    {article.category} · {article.minutes} min
+                  </span>
+                  <h3>
+                    <Link
+                      className="course-link"
+                      href={`/blog/${article.slug}`}
+                    >
+                      {article.title}
+                    </Link>
+                  </h3>
+                  <p>{article.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section
+        className="section container faq-layout"
+        id="faq"
+        aria-labelledby="pytania"
+      >
+        <SectionIntro
+          eyebrow="Centrum pomocy"
+          title="Najczęściej zadawane pytania"
+          id="pytania"
+        />
+        <Accordion items={faq} />
+      </section>
+    </>
+  );
+}

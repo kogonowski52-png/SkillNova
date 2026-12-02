@@ -1,0 +1,55 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Breadcrumb } from "@/components/breadcrumb";
+import { Button } from "@/components/ui/button";
+import { findCourse, sampleLesson } from "@/data/catalog";
+import { meta } from "@/lib/seo";
+
+export const metadata = meta(
+  "Bezpłatna lekcja próbna",
+  "Przećwicz tworzenie poleceń z kontekstem i formatem.",
+  "/kursy/pierwsze-polecenie-dla-ai/lekcja",
+  { index: false },
+);
+export function generateStaticParams() {
+  return [{ slug: "pierwsze-polecenie-dla-ai" }];
+}
+export const dynamicParams = false;
+
+export default async function Lesson({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const course = findCourse(slug);
+  const lesson = sampleLesson(slug);
+  if (course?.status !== "published" || !lesson) notFound();
+  return (
+    <article className="section container prose-page">
+      <Breadcrumb
+        items={[
+          ["Kursy", "/kursy"],
+          [course.title, `/kursy/${slug}`],
+          ["Lekcja próbna", `/kursy/${slug}/lekcja`],
+        ]}
+        jsonLd={false}
+      />
+      <span className="eyebrow">Darmowa lekcja · 15 min</span>
+      {lesson
+        .split("\n\n")
+        .map((paragraph) =>
+          paragraph.startsWith("## ") ? (
+            <h2 key={paragraph}>{paragraph.slice(3)}</h2>
+          ) : paragraph.startsWith("# ") ? (
+            <h1 key={paragraph}>{paragraph.slice(2)}</h1>
+          ) : (
+            <p key={paragraph}>{paragraph}</p>
+          ),
+        )}
+      <Button asChild>
+        <Link href="/kursy?kategoria=ai">Zobacz programy kursów AI</Link>
+      </Button>
+    </article>
+  );
+}
