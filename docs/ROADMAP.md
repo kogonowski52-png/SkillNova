@@ -20,3 +20,7 @@ Etap 3 wprowadza automatyczny zapis otwarcia, świadome ukończenie, narzędzia 
 Etap 4 obejmuje ocenę, historię podejść oraz prywatne certyfikaty kursowe. Rozbudowa edytora banku i certyfikowanie całych ścieżek mają odrębny zakres. [Egzaminy](ASSESSMENTS.md) · [Certyfikaty](CERTIFICATES.md)
 
 Etap 5 rozbudowuje narzędzia właściciela, przygotowanie do publikacji, bibliotekę plików, banki pytań, cennik, klientów, zgłoszenia i CMS. W Etapie 6 rozwijamy wizualną edycję 33 rodzajów bloków, zintegrowany import całego kursu oraz proces produkcji materiałów. [Instrukcja administracji](ADMINISTRATION.md)
+
+## Produkcja treści po uruchomieniu Studia
+
+Dalsze sesje mogą przygotować kolejne wydania zapowiedzi według [kart 100 kursów](COURSE_PRODUCTION_PLAN.md). Każda partia przechodzi przez prywatną walidację, ćwiczenia, pomiar jakości oraz recenzję. Sprzedaż, płatności i decyzja o publikacji pozostają odrębnymi pracami.

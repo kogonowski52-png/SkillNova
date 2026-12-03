@@ -74,3 +74,7 @@ Quizy i egzaminy są dostępne z programu kursu pod `/egzaminy/[course]`. Histor
 Panel `/administracja` ma oddzielną nawigację, raporty i operacje katalogowe, egzaminacyjne, obsługowe i redakcyjne. Wymaga aktualnych migracji, potwierdzonego konta z przypisaną rolą i MFA przy krytycznych zapisach. [Instrukcja administratora](docs/ADMINISTRATION.md) · [Macierz uprawnień](docs/ADMIN_PERMISSIONS.md)
 
 Testy Etapu 5 uruchamia się z lokalnym Supabase i `KURSAVIO_TEST_ADMIN=true` po ustawieniu lokalnego kontenera PostgreSQL i atestacji plików. `npm run screenshots:stage5` zapisuje widoki w [docs/screenshots/stage-5](docs/screenshots/stage-5/). Skrypt `scripts/admin/benchmark.sql` mierzy wyszukiwanie i gotowość na 1200 tymczasowych szkicach w lokalnej transakcji.
+
+## Kursavio Studio
+
+Produkcja kursów, edycja 33 bloków, import ZIP i prywatne podręczniki korzystają z lokalnego Supabase. Punkt wejścia to `/administracja/studio`. Instrukcje operatora są w [opisie Studia](docs/COURSE_STUDIO.md), a wymagania procesu do importu i PDF w [instrukcji workera](docs/CONTENT_WORKER.md).

@@ -3,76 +3,10 @@ import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import JSZip from "jszip";
 import { budget } from "../../src/domain/workshop";
-import type { LessonBlock } from "../../src/domain/learning";
 import { pilots } from "./pilots";
 
 const dir = process.argv[2] ?? "docs/materialy-testowe";
-const html = (input: string) =>
-  input.replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ] ?? c,
-  );
-const inline = (input: string) =>
-  html(input).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-const toList = (items: string[]) =>
-  `<ul>${items.map((item) => `<li>${inline(item)}</li>`).join("")}</ul>`;
-const box = (title: string, value: string) =>
-  `<aside><strong>${html(title)}</strong>${value}</aside>`;
-function printBlock(block: LessonBlock) {
-  switch (block.type) {
-    case "heading":
-      return `<h4>${html(block.text)}</h4>`;
-    case "paragraph":
-      return `<p>${inline(block.text)}</p>`;
-    case "formula":
-    case "code":
-    case "prompt":
-      return `<pre>${html(block.text)}</pre>`;
-    case "summary":
-    case "mistakes":
-    case "checklist":
-    case "steps":
-    case "list":
-      return toList(block.items);
-    case "table":
-      return `<table><caption>${html(block.caption)}</caption><thead><tr>${block.columns.map((c) => `<th>${html(c)}</th>`).join("")}</tr></thead><tbody>${block.rows.map((r) => `<tr>${r.map((v) => `<td>${html(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    case "chart":
-      return `<figure><figcaption>${html(block.title)}</figcaption>${block.values
-        .map(
-          ({ label, value }) =>
-            `<div class="bar"><span>${html(label)}</span><i style="width:${(value / Math.max(1, ...block.values.map((v) => v.value))) * 42}%"></i><b>${value} ${html(block.unit)}</b></div>`,
-        )
-        .join("")}</figure>`;
-    case "diagram":
-      return `<figure><figcaption>${html(block.title)}</figcaption><div class="diagram">${block.nodes.map(html).join(" → ")}</div></figure>`;
-    case "tip":
-    case "important":
-    case "warning":
-    case "example":
-    case "task":
-    case "solution":
-    case "reveal":
-      return box(block.title ?? "Wskazówka", `<p>${inline(block.text)}</p>`);
-    case "definition":
-    case "concept":
-      return box(block.term, `<p>${inline(block.text)}</p>`);
-    case "compare":
-      return box(
-        block.leftTitle,
-        `<p>${inline(block.left)}</p><strong>${html(block.rightTitle)}</strong><p>${inline(block.right)}</p>`,
-      );
-    case "exercise":
-      return box(
-        block.exercise.question,
-        `<p>${inline(block.exercise.explanation)}</p>`,
-      );
-    default:
-      return "";
-  }
-}
+import { html, printBlock } from "./print-block";
 
 async function makeBooks() {
   const fonts = await Promise.all(
@@ -135,7 +69,7 @@ async function makeBooks() {
             j,
           ) => `<article class="unit"><h3>${i + 1}.${j + 1} ${html(unit.title)}</h3>
       <p><strong>Cel</strong> · ${html(unit.content.goals[0])}</p>
-      ${unit.content.blocks.map(printBlock).join("")}</article>`,
+      ${unit.content.blocks.map((block) => printBlock(block)).join("")}</article>`,
         )
         .join("")}</div></section>`,
         )

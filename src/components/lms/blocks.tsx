@@ -12,8 +12,8 @@ import type { LearningMaterial, LessonBlock } from "@/domain/learning";
 import { CopyText, Exercise } from "./exercises";
 import { PromptWorkshop, Spreadsheet } from "./simulators";
 
-export const resourceUrl = (id: string, preview = false) =>
-  `/materialy/${id}${preview ? "?podglad=1" : ""}`;
+export const resourceUrl = (id: string, preview = false, studio = false) =>
+  (studio ? '/administracja/materialy/pobierz/' : '/materialy/') + id + (preview ? '?podglad=1' : '');
 
 function Inline({ text }: { text: string }) {
   return text
@@ -34,11 +34,13 @@ function Figure({
   alt,
   caption,
   materials,
+  studio = false,
 }: {
   source: string;
   alt: string;
   caption?: string;
   materials: LearningMaterial[];
+  studio?: boolean;
 }) {
   if (
     !source.startsWith("/") &&
@@ -47,7 +49,7 @@ function Figure({
     )
   )
     return null;
-  const url = source.startsWith("/") ? source : resourceUrl(source, true);
+  const url = source.startsWith("/") ? source : resourceUrl(source, true, studio);
   return (
     <figure className="lms-figure">
       <Image
@@ -63,10 +65,10 @@ function Figure({
   );
 }
 
-function FileLink({ file }: { file?: LearningMaterial }) {
+function FileLink({ file, studio }: { file?: LearningMaterial; studio?: boolean }) {
   if (!file) return null;
   return (
-    <a className="lms-file-link" href={resourceUrl(file.id)}>
+    <a className="lms-file-link" href={resourceUrl(file.id,false,studio)}>
       <ArrowDownToLine size={19} />{" "}
       <span>
         {file.name}{" "}
@@ -83,10 +85,12 @@ function Block({
   block,
   index,
   materials,
+  studio = false,
 }: {
   block: LessonBlock;
   index: number;
   materials: LearningMaterial[];
+  studio?: boolean;
 }) {
   const file = (id: string) => materials.find((value) => value.id === id);
   switch (block.type) {
@@ -114,12 +118,12 @@ function Block({
     }
     case "illustration":
     case "screenshot":
-      return <Figure {...block} materials={materials} />;
+      return <Figure {...block} materials={materials} studio={studio} />;
     case "gallery":
       return (
         <div className="lms-gallery">
           {block.images.map((image, i) => (
-            <Figure key={i} {...image} materials={materials} />
+            <Figure key={i} {...image} materials={materials} studio={studio} />
           ))}
         </div>
       );
@@ -334,7 +338,7 @@ function Block({
             <Inline text={block.text} />
           </p>
           {block.type === "task" && block.material && (
-            <FileLink file={file(block.material)} />
+            <FileLink file={file(block.material)} studio={studio} />
           )}
         </section>
       );
@@ -357,7 +361,7 @@ function Block({
         </section>
       );
     case "download":
-      return <FileLink file={file(block.material)} />;
+      return <FileLink file={file(block.material)} studio={studio} />;
     case "audio":
     case "video": {
       const selected = file(block.material);
@@ -373,7 +377,7 @@ function Block({
           <Media
             controls
             preload="none"
-            src={resourceUrl(selected.id, true)}
+            src={resourceUrl(selected.id, true, studio)}
             aria-label={block.title}
           />
           <details>
@@ -397,11 +401,13 @@ function Block({
 export function LessonBlocks({
   blocks,
   materials,
+  studio = false,
 }: {
   blocks: LessonBlock[];
   materials: LearningMaterial[];
+  studio?: boolean;
 }) {
   return blocks.map((block, index) => (
-    <Block key={index} block={block} index={index} materials={materials} />
+    <Block key={index} block={block} index={index} materials={materials} studio={studio} />
   ));
 }

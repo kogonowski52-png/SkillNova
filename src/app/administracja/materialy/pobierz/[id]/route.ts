@@ -4,7 +4,7 @@ import { authDatabase } from "@/lib/supabase/server";
 import { can } from "@/lib/admin/access";
 import { obj, str } from "@/lib/admin/data";
 
-const safeImages = ["image/png", "image/jpeg", "image/webp"];
+const safePreview = ["image/png", "image/jpeg", "image/webp", "application/pdf", "audio/mpeg", "video/mp4"];
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
@@ -32,7 +32,7 @@ export async function GET(
     return new Response(null, { status: 404 });
   const preview =
     new URL(request.url).searchParams.has("podglad") &&
-    safeImages.includes(type);
+    safePreview.includes(type);
   const extension =
     key
       .split(".")

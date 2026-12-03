@@ -1,0 +1,3 @@
+# Prompt produkcyjny do kolejnej sesji
+
+> Kontynuuj Kursavio na aktualnej gałęzi. Potwierdź identyfikator, slug, poziom i istniejące wydanie zapowiedzi [KURS] w katalogu. Użyj Studia oraz formatu `kursavio.course/1`. Przygotuj kompetencje, program i praktykę na danych syntetycznych. Każda lekcja ma wynik, przykład, samodzielną próbę i weryfikację. Dodaj oryginalne grafiki z prawami, podręcznik A4, materiały i osobne quizy oraz egzamin. Zweryfikuj źródła dla wersji narzędzia i przeprowadź prywatne testy materiałów. Utwórz prywatny ZIP poza repozytorium, uruchom dry run, a po zaakceptowaniu zakresu zaimportuj do wydania roboczego w środowisku testowym. W raporcie podaj wyniki, uwagi i miejsce odbioru. Nie publikuj kursu ani jego treści i kluczy w repozytorium.

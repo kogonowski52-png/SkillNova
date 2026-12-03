@@ -73,6 +73,11 @@ export type Database = {
     };
     Views: Empty;
     Functions: {
+      studio_jobs_read: Rpc<{ filters?: Record<string, unknown> }, unknown>;
+      studio_jobs_write: Rpc<{ operation: string; payload: Record<string, unknown> }, unknown>;
+      studio_worker: Rpc<{ operation: string; payload?: Record<string, unknown> }, unknown>;
+      studio_read: Rpc<{ section: string; filters?: Record<string, unknown> }, unknown>;
+      studio_write: Rpc<{ operation: string; payload: Record<string, unknown> }, unknown>;
       admin_capabilities: Rpc<Empty, unknown>;
       admin_catalog: Rpc<
         { section: string; filters?: Record<string, unknown> },

@@ -1,0 +1,3 @@
+# Prompt niezależnej kontroli
+
+> Oceń wskazane wydanie kursu Kursavio w trybie recenzji. Zestaw program z celami i zakresem katalogu. Przeprowadź przynajmniej jedno zadanie w każdym module oraz sprawdź wszystkie pliki i odsyłacze. Sprawdź poprawność merytoryczną, liczby, język, licencje i daty źródeł. Przejrzyj każdą stronę podręcznika i reprezentatywne ścieżki w Chromium. Skontroluj, czy prywatne materiały i klucze pozostają chronione. Oddaj uwagi z wersją, lekcją, blokiem, odtwarzalnym przypadkiem i proponowaną poprawką. Klucze egzaminacyjne zachowaj w środowisku recenzenta. Status gotowości ma wynikać z dowodów, a publikacja pozostaje osobną decyzją właściciela.

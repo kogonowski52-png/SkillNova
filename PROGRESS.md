@@ -1,5 +1,21 @@
 # Postęp projektu
 
+## Etap 6 · Kursavio Studio · 3 grudnia 2026
+
+Studio rozszerza administrację i LMS o pulpit produkcji, tablicę, kreator szkicu, program, zadania, źródła, recenzję, 33 typy bloków oraz siedem mechanik ćwiczeń. Edytor zapisuje szkic z kontrolą rewizji, obsługuje podgląd w trzech szerokościach i przywraca treści jako kolejną rewizję. Zmiana kolejności lekcji w module zachowuje ich klucze. Materiały i banki pozostają prywatne. Produkcyjna publikacja nadal wymaga niezależnej akceptacji i przejścia bramki gotowości.
+
+Cztery migracje dodają wersjonowanie Studia, kolejkę, import i ochronę publikacji. Import obsługuje do 12 ZIP naraz, osobny raport i osobne potwierdzenie MFA dla każdej paczki. Worker sprawdza sumę zatwierdzonego pliku, waliduje strukturę, rezerwuje miejsca w Storage i zapisuje kurs w jednej transakcji. CLI tworzy XLSX, CSV, DOCX, PPTX oraz PDF. Generator PDF w Studiu korzysta z osobnego workera i prywatnego Storage. Instrukcje są w [opisie Studia](docs/COURSE_STUDIO.md) i [instrukcji importu](docs/COURSE_IMPORT.md).
+
+W lokalnym Supabase umieszczono prywatny kurs Excel od podstaw (`SN-016`, wersja `0.2.1`) i dwulekcyjną paczkę ChatGPT od podstaw (`SN-001`, wersja `0.2.0`). Excel obejmuje 7 modułów, 31 lekcji, 31 samodzielnych zadań i 31 ćwiczeń interaktywnych, 8 plików XLSX, 5 oryginalnych ilustracji, 31 pytań quizowych oraz 62 pytania egzaminacyjne. Konfiguracja egzaminu losuje 25 pytań z progiem 80%. A4 ma 58 stron i odnośniki. Zweryfikowano wszystkie strony z tekstem, obrazy, odnośniki wewnętrzne, osiem struktur XLSX i niezależnie obliczone wyniki formuł. Oferty pozostały zapowiedziami w cenie 29,99 zł. Paczki, podręcznik i klucze przechowywane są poza repozytorium.
+
+Kontrola obejmuje lint, TypeScript, build Next.js, Vitest, Chromium i 19 migracji na czystej bazie. [Zrzuty z Chromium](docs/screenshots/stage-6/) dokumentują 28 widoków, w tym tryb ciemny oraz wersję mobilną. Pulpit, edytor i program sprawdzono od 320 do 1920 px. Potwierdzono ponowne przejęcie zadania po wygaśnięciu dzierżawy.
+
+Próba obciążeniowa w wycofanej transakcji objęła 180 szkiców, 4500 lekcji, 5400 pytań, 900 rekordów materiałów i 180 zadań. Strona listy z filtrem trwała 22–27 ms, jakość przykładowego programu około 13 ms, a odczyt kolejki około 4 ms na lokalnej bazie. To pomiar zapytań, bez uploadu 900 plików i bez pomiaru ruchu sieciowego.
+
+W środowisku testowym potwierdzono PostgreSQL, Auth, PostgREST, Storage, niezależny proces worker i produkcyjny kontener aplikacji. Budowę osobnego obrazu workera przerwał brak miejsca w magazynie Dockera. Wersję Excela sprawdzono w Open XML i obliczeniach porównawczych. Dostęp do Microsoft Support z tego środowiska był ograniczony, więc daty weryfikacji źródeł zostają do uzupełnienia w recenzji. Produkcyjne płatności i publikacja kursów pozostają poza wdrożeniem.
+
+[Plan produkcji](docs/COURSE_PRODUCTION_PLAN.md) zawiera karty wszystkich 100 zapowiedzi. Dalej wymagane są produkcyjna konfiguracja workera i monitoringu, recenzja ekspercka przed publikacją oraz dłuższe próby z rzeczywistymi obiektami Storage. Przenoszenie lekcji między modułami, interaktywne generatory plików Office w administracji i zbiorcze zatwierdzanie raportów wymagają dalszej pracy.
+
 ## Etap 5 · 3 grudnia 2026
 
 Dodano odrębne centrum administracji z pulpitem PostgreSQL, nawigacją według uprawnień, filtrami okresu, widokiem mobilnym i trybem ciemnym. Siedem nowych migracji rozszerza istniejący katalog, konta, egzaminy, certyfikaty i audyt. Identyfikatory kursów i migracje Etapów 1–4 zachowano.

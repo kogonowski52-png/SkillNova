@@ -46,6 +46,7 @@ export const menu = [
   {
     title: "Akademia",
     links: [
+      ["studio", "Studio Kursów", "academy", "book"],
       ["kursy", "Kursy", "academy", "book"],
       ["gotowosc", "Gotowość katalogu", "academy", "ready"],
       ["kategorie", "Kategorie", "academy", "category"],

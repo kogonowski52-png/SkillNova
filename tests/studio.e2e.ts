@@ -1,0 +1,249 @@
+import { readFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { expect, test } from "@playwright/test";
+import {
+  adminSql,
+  adminTesting,
+  browserSession,
+  staff,
+  verifyMfa,
+} from "./admin-fixture";
+
+const studio = "/administracja/studio";
+test.skip(!adminTesting, "Studio wymaga lokalnej konfiguracji Supabase.");
+
+test("Studio chroni role, zapisuje rewizje i odrzuca utracone aktualizacje", async ({
+  page,
+}) => {
+  const [editor, student] = await Promise.all([
+    staff("editor", "Marta QA"),
+    staff("student", "Robert QA"),
+  ]);
+  await browserSession(page, student);
+  await page.goto(studio);
+  await expect(
+    page.getByRole("heading", { name: "Studio Kursów", exact: true }),
+  ).toHaveCount(0);
+  expect(
+    (await student.client.rpc("studio_read", { section: "catalog" })).error,
+  ).toBeTruthy();
+  await verifyMfa(editor);
+  await page.context().clearCookies();
+  await browserSession(page, editor);
+  const title = "Studio QA " + randomUUID().slice(0, 8);
+  const setup = await editor.client.rpc("studio_write", {
+    operation: "create",
+    payload: {
+      title,
+      slug: title.toLowerCase().replaceAll(" ", "-"),
+      category: "excel",
+      subject: "Arkusze i formuły",
+      level: "podstawowy",
+      template: "mini",
+    },
+  });
+  expect(setup.error).toBeNull();
+  const id = setup.data.id as string,
+    version = setup.data.version as string;
+  const lesson = "kontrola-rewizji";
+  try {
+    const added = await editor.client.rpc("studio_write", {
+      operation: "lesson",
+      payload: {
+        course: id,
+        version,
+        module: 1,
+        revision: setup.data.revision,
+        title: "Kontrola rewizji",
+        slug: lesson,
+      },
+    });
+    expect(added.error).toBeNull();
+    const seeded = await editor.client.rpc("studio_write", {
+      operation: "save",
+      payload: {
+        course: id,
+        version,
+        lesson,
+        revision: 0,
+        title: "Kontrola rewizji",
+        minutes: 15,
+        required: true,
+        format: "reading",
+        content: {
+          version: 1,
+          goals: ["Sprawdź rewizję"],
+          blocks: [{ type: "paragraph", text: "Treść do próby zapisu." }],
+        },
+      },
+    });
+    expect(seeded.error).toBeNull();
+    await page.goto(
+      studio + "/" + id + "/lekcje/" + lesson + "?wersja=" + version,
+    );
+    const field = page.getByRole("textbox", { name: "Tytuł lekcji" });
+    await expect(field).toHaveValue("Kontrola rewizji");
+    await field.fill("Zapisana próba rewizji");
+    await expect
+      .poll(
+        async () =>
+          (
+            await editor.client.rpc("studio_read", {
+              section: "lesson",
+              filters: { course: id, version, lesson },
+            })
+          ).data?.lesson?.outline_title,
+      )
+      .toBe("Zapisana próba rewizji");
+    const previous = await editor.client.rpc("studio_write", {
+      operation: "save",
+      payload: {
+        course: id,
+        version,
+        lesson,
+        revision: 0,
+        title: "Konkurencyjna zmiana",
+        minutes: 15,
+        required: true,
+        format: "reading",
+        content: {
+          version: 1,
+          goals: ["Ćwiczenie"],
+          blocks: [{ type: "paragraph", text: "Treść równoległa." }],
+        },
+      },
+    });
+    expect(previous.error?.message).toContain("admin_conflict");
+    await page.reload();
+    await expect(field).toHaveValue("Zapisana próba rewizji");
+    await page.getByRole("button", { name: "Podgląd", exact: true }).click();
+    await expect(
+      page.getByRole("region", { name: "Podgląd dokumentu" }),
+    ).toBeVisible();
+  } finally {
+    adminSql(
+      "begin; delete from app_private.course_editorial where course_id='" +
+        id +
+        "'; delete from public.prices where product_id in (select id from public.products where course_id='" +
+        id +
+        "'); delete from public.products where course_id='" +
+        id +
+        "'; delete from public.courses where id='" +
+        id +
+        "' and slug like 'studio-qa-%'; commit;",
+    );
+  }
+});
+
+test("dwie prywatne paczki przechodzą import przez dry run, MFA i workera", async ({
+  page,
+}) => {
+  const privateDir = process.env.KURSAVIO_STUDIO_PRIVATE_QA_DIR;
+  test.skip(
+    !privateDir,
+    "Wydzielone środowisko importu wymaga dwóch lokalnych paczek QA i workera.",
+  );
+  test.setTimeout(150000);
+  const owner = await staff("superadmin", "Alicja QA");
+  const anonymousWorker = await owner.client.rpc("studio_worker", {
+    operation: "claim",
+    payload: {},
+  });
+  expect(anonymousWorker.error).toBeTruthy();
+  await verifyMfa(owner);
+  await browserSession(page, owner);
+  const installed = adminSql(
+    "select count(*) from public.course_versions where course_id in ('SN-016','SN-001') and version='0.2.0';",
+  );
+  if (installed === "0") {
+    await page.goto(studio + "/import");
+    await expect(
+      page.getByRole("heading", { name: /import/i }).first(),
+    ).toBeVisible();
+    const files = await Promise.all(
+      ["Excel-od-podstaw.zip", "ChatGPT-od-podstaw.zip"].map(async (name) => ({
+        name,
+        mimeType: "application/zip",
+        buffer: await readFile(privateDir + "/" + name),
+      })),
+    );
+    await page.locator("input[type=file]").setInputFiles(files);
+    await page.getByRole("button", { name: "Sprawdź paczki" }).click();
+    const reports = page.getByRole("link", { name: "Otwórz raport próbny" });
+    await expect(reports).toHaveCount(2, { timeout: 35000 });
+    const paths = await reports.evaluateAll((items) =>
+      items.map((anchor) => anchor.getAttribute("href")!),
+    );
+    expect(
+      adminSql(
+        "select count(*) from public.course_versions where course_id in ('SN-016','SN-001') and version='0.2.0';",
+      ),
+    ).toBe("0");
+    for (const path of paths) {
+      await page.goto(path);
+      await expect(
+        page.getByRole("heading", { name: "Raport próbny importu" }),
+      ).toBeVisible();
+      await page
+        .getByLabel("Potwierdzam zakres paczki i import do wersji roboczej")
+        .check();
+      await page
+        .getByRole("button", { name: "Zatwierdź import szkicu" })
+        .click();
+      await expect(page.getByText("Zadanie zapisano."))
+        .toBeVisible()
+        .catch(async () => {
+          await expect
+            .poll(() =>
+              adminSql(
+                "select state from app_private.studio_jobs where id='" +
+                  path.split("/").at(-1) +
+                  "';",
+              ),
+            )
+            .not.toBe("review");
+        });
+    }
+    await expect
+      .poll(
+        () =>
+          adminSql(
+            "select count(*) from app_private.studio_jobs where id in ('" +
+              paths.map((path) => path.split("/").at(-1)).join("','") +
+              "') and state='done';",
+          ),
+        { timeout: 100000 },
+      )
+      .toBe("2");
+  } else expect(installed).toBe("2");
+  expect(
+    adminSql(
+      "select count(*) from public.lesson_bodies where (course_id,version)=('SN-016','0.2.0') and lms_content is not null;",
+    ),
+  ).toBe("31");
+  expect(
+    adminSql(
+      "select count(*) from public.materials where (course_id,version)=('SN-016','0.2.0') and file_version='1.0.0' and not published;",
+    ),
+  ).toBe("17");
+  expect(
+    adminSql(
+      "select count(*) from public.courses where id in ('SN-016','SN-001') and current_version='0.1.0' and status='coming_soon';",
+    ),
+  ).toBe("2");
+  await page.goto(studio + "/SN-016/podrecznik?wersja=0.2.0");
+  await page.getByRole("button", { name: "Zleć generowanie" }).click();
+  const link = page.getByRole("link", { name: "Podgląd PDF" }).first();
+  await expect
+    .poll(
+      async () => {
+        await page.reload();
+        return link.count();
+      },
+      { timeout: 65000, intervals: [1000, 2000, 3000] },
+    )
+    .toBeGreaterThan(0);
+  const output = await page.request.get((await link.getAttribute("href"))!);
+  expect(output.status()).toBe(200);
+  expect((await output.body()).subarray(0, 5).toString()).toBe("%PDF-");
+});

@@ -31,8 +31,14 @@ export default defineConfig({
         "**/lms.e2e.ts",
         "**/assessment.e2e.ts",
         "**/admin.e2e.ts",
+        "**/studio.e2e.ts",
       ],
       use: { trace: "off" },
+    },
+    {
+      name: "stage6-screenshots",
+      testMatch: "**/stage6.capture.ts",
+      use: { reducedMotion: "reduce", trace: "off" },
     },
     {
       name: "stage5-screenshots",

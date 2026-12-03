@@ -1,0 +1,12 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends chromium fonts-liberation ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY --chown=node:node scripts ./scripts
+COPY --chown=node:node src ./src
+COPY --chown=node:node public ./public
+COPY --chown=node:node tsconfig.json ./
+ENV PLAYWRIGHT_CHROMIUM=/usr/bin/chromium NEXT_TELEMETRY_DISABLED=1
+USER node
+CMD ["npm","run","courses:worker"]
