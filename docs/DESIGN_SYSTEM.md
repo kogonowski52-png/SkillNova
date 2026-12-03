@@ -1,20 +1,36 @@
-# System wizualny SkillNova
+# System wizualny Kursavio
 
-Marka łączy ciemnogranatową fotografię redakcyjną, kremowe tło dokumentów, delikatne fiolety i indygo. Znak gwiazdy ze świetlnym punktem pojawia się w logo i faviconie. W kampanii otwierającej zdjęcie, CTA i odsyłacz do lekcji tworzą jedną kompozycję.
+Kursavio to Akademia Kompetencji Online z domeną produkcyjną [kursavio.pl](https://kursavio.pl). Hasło marki brzmi „Wiedza, która otwiera możliwości.” Znak litery K tworzą proste płaszczyzny z koralowym detalem. [Wersja na jasnym tle](../public/brand/logo-light.svg) wykorzystuje ciemny logotyp, a [wersja na ciemnym tle](../public/brand/logo-dark.svg) biały. [Sam znak](../public/brand/mark.svg) jest używany w faviconie i metadanych organizacji.
 
-| Rola                   | Kolor     |
-| ---------------------- | --------- |
-| Tekst                  | `#17172e` |
-| Tekst pomocniczy       | `#565971` |
-| Powierzchnia strony    | `#fcfcff` |
-| Obramowania            | `#e7e6f0` |
-| Indygo                 | `#5542d7` |
-| Indigo dla linków      | `#4634c3` |
-| Lawendowa powierzchnia | `#f3f0ff` |
-| Ciemny granat          | `#11102a` |
+| Rola                           | Kolor     |
+| ------------------------------ | --------- |
+| Tekst                          | `#171d33` |
+| Tekst pomocniczy               | `#525970` |
+| Powierzchnia strony            | `#fcfbf8` |
+| Obramowania                    | `#e8e5e5` |
+| Indygo                         | `#5846d9` |
+| Linki i stany aktywne          | `#4936c4` |
+| Lawendowa powierzchnia         | `#f0ecff` |
+| Ciemny granat                  | `#151a30` |
+| Koralowy akcent na ciemnym tle | `#ffc6ae` |
 
-Plus Jakarta Sans Variable odpowiada za nagłówki, Manrope Variable za treść i nawigację. Kroje z obsługą polskich znaków pochodzą z Fontsource. Aplikacja wstępnie pobiera lokalne podzbiory Latin i Latin Extended, a przy wolnym łączu zachowuje krój zastępczy, żeby uniknąć przesunięcia treści. Do ikon używamy Lucide, a Button korzysta z kompozycji Slot/CVA zgodnej z wzorcem shadcn/ui.
+Plus Jakarta Sans Variable odpowiada za nagłówki, Manrope Variable za treść i nawigację. Lokalne podzbiory Latin i Latin Extended obsługują polskie znaki. Licencje OFL fontów są w `public/fonts`. Ikony pochodzą z Lucide, a przyciski korzystają z wzorca Slot/CVA shadcn/ui. Wzór certyfikatu wykorzystuje papierową kolorystykę i czytelne oznaczenie statusu dokumentu.
 
-Dziesięć kategorii ma własny odcień, ikonę i motyw geometryczny. Zestaw 16 okładek pokazuje niezależne kompozycje tematyczne. Pozostałe plany wykorzystują te motywy w różnych kadrach, paletach i układach. Fotografia otwierająca oraz kompozycje okładek to wygenerowane zasoby SkillNova. Źródła dostarczone platformie nie zawierały materiałów innych marek. Aplikacja używa skompresowanych WebP z określonymi proporcjami obrazu. Licencje OFL fontów są w katalogu `public/fonts`. Ikony zachowują licencję pakietu Lucide.
+## Fotografia i okładki
 
-Projekt stosuje widoczny fokus, odpowiedniki ikon w etykietach i respektuje prefers-reduced-motion. Na telefonie wyszukiwarka ma osobny wiersz, filtry katalogu zwijają się, a panel dostępności kursu pojawia się przed długim opisem. WCAG 2.2 AA jest celem projektowym wymagającym pełnego audytu przed premierą.
+Fotografia otwierająca oraz 100 ilustracji katalogu są oryginalnymi zasobami wygenerowanymi dla tego projektu. Przedstawione osoby są częścią ilustracji. Każda zapowiedź ma własny plik WebP o wymiarach 528 × 296 w `public/images/courses`, nazwany tak samo jak slug kursu. Okładki dobieramy po obiekcie przewodnim tematu, kompozycji i palecie. Materiały wykorzystują m.in. makiety arkuszy i edytorów, fotografię przedmiotową oraz papierową scenografię. Pliki nie zawierają znaków towarowych narzędzi. Wzmianki o narzędziach należą do tekstowych tytułów kursów.
+
+Ikony kategorii mają kod kolorystyczny niezależny od koloru okładki. Karty zachowują stałe miejsce ceny i akcji. Na stronie kursu okładka prowadzi do panelu ceny, zawartości i dostępności. Układ telefonu umieszcza panel przed długim opisem. W menu, kartach i przyciskach stosujemy widoczny fokus, odpowiedniki ikon w etykietach i respektujemy prefers-reduced-motion. Pełny audyt WCAG 2.2 AA jest odrębnym zadaniem.
+
+## Audyt Etapu 1B
+
+| Obszar            | Zmiana po przeglądzie poprzedniej wersji                                                                                                             |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Otwarcie strony   | Jedno hasło marki i krótki opis typów kursów. Fotografia z ramą i bezpłatną lekcją tworzą spójną kompozycję także na telefonie.                      |
+| Nagłówek          | Główna akcja kieruje do rzeczywiście dostępnej lekcji. Konta mają etykietę „w planie”. Mega menu łączy kategorie i przykładowe ścieżki wejścia.      |
+| Katalog           | Odrębne obrazy zastąpiły wielokrotnie używane kadry. Cena i wejście do programu mają stałe miejsce na karcie.                                        |
+| Szczegóły kursu   | Cena, planowane formaty i dostępność są widoczne u góry. Skróty prowadzą do programu, materiałów i sposobu zaliczenia.                               |
+| Ścieżki i pakiety | Ilustrowane otwarcia stron pomagają rozróżnić program w określonym celu od zestawu tematycznego. Karty pokazują skład, kompetencje i planowaną cenę. |
+| Certyfikat        | Wzór ma oznaczenie dokumentu i przykładowe pola. Tekst obok opisuje warunki uzyskania certyfikatu po wdrożeniu.                                      |
+
+Raport techniczny i wyniki weryfikacji znajdują się w [PROGRESS.md](../PROGRESS.md).

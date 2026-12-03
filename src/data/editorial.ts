@@ -1,6 +1,6 @@
 export const faq = [
   [
-    "Jak wygląda nauka w SkillNova?",
+    "Jak wygląda nauka w Kursavio?",
     "Możesz już otworzyć bezpłatną lekcję próbną i wykonać ćwiczenie. Programy kursów są zapowiedziami, a panel pokazuje planowany sposób nauki.",
   ],
   [
@@ -13,7 +13,7 @@ export const faq = [
   ],
   [
     "Czy otrzymam certyfikat lub podejdę do egzaminu?",
-    "Egzaminy i certyfikaty wprowadzimy w kolejnych etapach. Certyfikat SkillNova będzie dokumentem akademii potwierdzającym ukończenie szkolenia.",
+    "Egzaminy i certyfikaty wprowadzimy w kolejnych etapach. Certyfikat Kursavio będzie dokumentem akademii potwierdzającym ukończenie szkolenia.",
   ],
   [
     "Czy można już kupić kurs?",

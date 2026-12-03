@@ -8,3 +8,11 @@
 6. Sprawdzić kompilację, testy, nawigację, urządzenia oraz wykonać iterację wizualną.
 
 Kryterium odbioru to działający katalog bez zakupów, czytelne rozróżnienie treści dostępnych i planowanych, responsywność, zrzuty z Chromium oraz uczciwy raport wyników.
+
+## Etap 1B
+
+1. Ujednolicić nazwę Kursavio, logo, faviconę i kanoniczną domenę.
+2. Przejrzeć stronę główną, menu, katalog, szczegóły kursów, ścieżki, pakiety, panel i certyfikat w Chromium.
+3. Przygotować i wizualnie sprawdzić własne okładki dla 100 zapowiedzi.
+4. Zapisać 11 zrzutów w `docs/screenshots/stage-1b/` i zweryfikować nową wersję w testach.
+5. Udokumentować założenia dla przyszłych adapterów Autopay i HotPay z uwzględnieniem warunków prowadzenia działalności nierejestrowanej.

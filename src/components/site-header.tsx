@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Heart, ShoppingBag } from "lucide-react";
+import { ArrowRight, BookOpen, Heart, ShoppingBag } from "lucide-react";
 import { categories } from "@/data/categories";
 import { featuredCourses, publicCourses } from "@/data/catalog";
 import { normalize } from "@/domain/text";
@@ -48,10 +48,12 @@ export function SiteHeader() {
             <Heart size={21} />
           </Link>
           <Link className="login-link" href="/akademia#konto">
-            Zaloguj się
+            Konto · w planie
           </Link>
           <Button asChild className="header-join">
-            <Link href="/akademia#konto">Załóż konto</Link>
+            <Link href="/kursy/pierwsze-polecenie-dla-ai/lekcja">
+              Wypróbuj lekcję
+            </Link>
           </Button>
         </div>
         <MenuDisclosure mobile>
@@ -65,7 +67,7 @@ export function SiteHeader() {
             <Link href="/panel">Panel demo</Link>
             <Link href="/akademia#zakupy">Koszyk</Link>
             <Link href="/ulubione">Ulubione</Link>
-            <Link href="/akademia#konto">Logowanie i rejestracja</Link>
+            <Link href="/akademia#konto">Konta · w planie</Link>
           </nav>
         </MenuDisclosure>
       </div>
@@ -98,13 +100,26 @@ export function SiteHeader() {
                 ))}
               </div>
               <div className="mega-highlight">
-                <strong>Na początek</strong>
-                {featuredCourses.slice(0, 4).map((course) => (
+                <div className="mega-feature">
+                  <BookOpen size={19} />
+                  <strong>Na początek</strong>
+                  <span>
+                    Przejrzyj zapowiedzi lub zacznij od lekcji dostępnej od
+                    ręki.
+                  </span>
+                </div>
+                {featuredCourses.slice(0, 3).map((course) => (
                   <Link href={`/kursy/${course.slug}`} key={course.id}>
                     {course.title}
                     <ArrowRight size={15} />
                   </Link>
                 ))}
+                <Link
+                  className="mega-sample"
+                  href="/kursy/pierwsze-polecenie-dla-ai/lekcja"
+                >
+                  Darmowa lekcja <ArrowRight size={15} />
+                </Link>
               </div>
             </div>
           </MenuDisclosure>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
+import { brand } from "@/data/brand";
 import { categories } from "@/data/categories";
 import { Brand } from "./brand";
 
@@ -37,12 +38,8 @@ export function SiteFooter() {
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <Brand />
-            <p>
-              Nowe umiejętności.
-              <br />
-              Nowe możliwości.
-            </p>
+            <Brand dark />
+            <p>{brand.tagline}</p>
             <span>Praktyczna edukacja zawodowa w języku polskim.</span>
           </div>
           {groups.map(({ title, items }) => (
@@ -67,7 +64,9 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} SkillNova</span>
+          <span>
+            © {new Date().getFullYear()} {brand.name}
+          </span>
           <div>
             <Link href="/akademia#prywatnosc">Prywatność</Link>
             <Link href="/akademia#regulamin">

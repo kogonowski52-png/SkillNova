@@ -1,10 +1,20 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Award, Check } from "lucide-react";
+import {
+  ArrowDown,
+  Award,
+  Check,
+  Clock3,
+  Layers3,
+  LockKeyhole,
+} from "lucide-react";
 import { Breadcrumb } from "@/components/breadcrumb";
+import { categoryStyle } from "@/components/category-visual";
 import { CourseCard, CourseCover, coverSource } from "@/components/course-card";
 import { SectionIntro } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { publicCourses } from "@/data/catalog";
+import { categoryById } from "@/data/categories";
 import { getOfferType } from "@/lib/offer-pages";
 import { meta } from "@/lib/seo";
 import type { OfferType } from "@/data/offers";
@@ -15,9 +25,12 @@ export function offerMetadata(oferta: OfferType, slug: string) {
   if (!offer) notFound();
   return meta(
     offer.title,
-    `Planowane kompetencje: ${offer.skills.join(", ")}.`,
+    `Program obejmuje ${offer.skills.join(", ")}.`,
     `/${oferta}/${slug}`,
-    { index: false, image: coverSource(offer.art) },
+    {
+      index: false,
+      image: coverSource(offer.art),
+    },
   );
 }
 
@@ -34,9 +47,13 @@ export function OfferPage({
   const courses = offer.courses.flatMap((id) =>
     publicCourses.filter((course) => Number(course.id.slice(3)) === id),
   );
+  const isPath = type === "sciezki";
   return (
     <>
-      <div className="page-banner">
+      <section
+        className="course-stage"
+        style={categoryStyle(categoryById[offer.category])}
+      >
         <div className="container">
           <Breadcrumb
             items={[
@@ -45,53 +62,77 @@ export function OfferPage({
             ]}
             jsonLd={false}
           />
-          <span className="eyebrow">Program w przygotowaniu</span>
-          <h1>{offer.title}</h1>
-          <p>
-            {offer.level} · {courseCountLabel(courses.length)} · około{" "}
-            {offer.hours} godz.
-          </p>
-        </div>
-      </div>
-      <section className="section container detail-layout">
-        <div className="detail-main">
-          <section className="notice goal-box">
-            <h2>Kompetencje w programie</h2>
-            <ul>
-              {offer.skills.map((skill) => (
-                <li key={skill}>
-                  <Check size={18} />
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </section>
-          {type === "sciezki" && (
-            <section>
-              <h2>
-                <Award size={23} /> Certyfikat akademii
-              </h2>
-              <p>
-                Certyfikat ukończenia jest w planie i potwierdzi zaliczenie
-                programu SkillNova.
-              </p>
-            </section>
-          )}
-        </div>
-        <aside>
-          <div className="purchase-panel">
-            <CourseCover art={offer.art} />
-            <div>
-              <span className="eyebrow">Cena planowana</span>
-              <strong className="purchase-price">
-                {priceLabel(offer.price)}
-              </strong>
-              <Button disabled>Zakup niedostępny</Button>
+          <div className="course-stage-grid">
+            <div className="course-stage-copy">
+              <span className="course-stage-category">
+                {isPath ? "Ścieżka zawodowa" : "Pakiet edukacyjny"}
+              </span>
+              <h1>{offer.title}</h1>
+              <p>{offer.skills.join(" · ")}</p>
+              <div className="detail-meta">
+                <span>
+                  <Layers3 size={17} />
+                  {courseCountLabel(courses.length)} · {offer.level}
+                </span>
+                <span>
+                  <Clock3 size={17} />
+                  Około {offer.hours} godz.
+                </span>
+                {isPath && (
+                  <span>
+                    <Award size={17} />
+                    Certyfikat w planie
+                  </span>
+                )}
+              </div>
+              <Link
+                className="text-link course-stage-program"
+                href="#kursy-w-programie"
+              >
+                Zobacz kursy w programie <ArrowDown size={17} />
+              </Link>
             </div>
+            <aside
+              className="course-stage-aside"
+              aria-label="Cena i dostęp do programu"
+            >
+              <div className="purchase-panel">
+                <div className="course-stage-cover">
+                  <CourseCover art={offer.art} priority />
+                  <span className="course-status">W przygotowaniu</span>
+                </div>
+                <div className="course-purchase-info">
+                  <div className="course-purchase-price">
+                    <div>
+                      <span className="eyebrow">Planowana cena zestawu</span>
+                      <strong className="purchase-price">
+                        {priceLabel(offer.price)}
+                      </strong>
+                    </div>
+                    <Button disabled>
+                      <LockKeyhole size={16} /> Zakup niedostępny
+                    </Button>
+                  </div>
+                  <h2>Co przewiduje cena?</h2>
+                  <ul className="purchase-facts">
+                    <li>
+                      <Check size={15} />
+                      {courseCountLabel(courses.length)} w zestawie
+                    </li>
+                    {isPath && (
+                      <li>
+                        <Award size={15} />
+                        Certyfikat po zaliczeniu programu
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              </div>
+            </aside>
           </div>
-        </aside>
+        </div>
       </section>
-      <section className="section section-tinted">
+      <section className="section" id="kursy-w-programie">
         <div className="container">
           <SectionIntro title="Kursy w programie" />
           <div className="course-grid">

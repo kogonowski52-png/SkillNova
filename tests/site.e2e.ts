@@ -220,3 +220,93 @@ test("artykuły, pakiety i ścieżki mają działające trasy", async ({
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
+
+test("Kursavio ma kanoniczną domenę, nowy znak oraz czytelną zapowiedź oferty Excel", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Kursavio – Akademia Kompetencji Online");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Wiedza, która otwiera możliwości.",
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://kursavio.pl",
+  );
+  for (const asset of [
+    "/icon.svg",
+    "/brand/logo-light.svg",
+    "/brand/logo-dark.svg",
+    "/images/social-kursavio.webp",
+  ]) {
+    expect((await request.get(asset)).ok(), asset).toBe(true);
+  }
+  await page.goto("/kursy/excel-od-podstaw");
+  const price = page.getByRole("complementary", {
+    name: "Cena i dostęp do kursu",
+  });
+  await expect(price).toContainText("Planowana cena kursu");
+  await expect(price).toContainText(/0\s+zł/);
+  await expect(
+    price.getByRole("button", { name: "Zakup niedostępny" }),
+  ).toBeDisabled();
+  await expect(price.getByText("Ćwiczenia", { exact: true })).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Na stronie kursu" })
+    .getByRole("link", { name: "Materiały i zaliczenie" })
+    .click();
+  await expect(page).toHaveURL(/#materialy$/);
+  await expect(
+    page.getByRole("heading", { name: "Planowane materiały i zaliczenie" }),
+  ).toBeVisible();
+});
+
+test("dawniej zapisane ulubione są dostępne po rebrandingu", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "skillnova:favorites",
+      JSON.stringify(["excel-od-podstaw"]),
+    );
+  });
+  await page.goto("/ulubione");
+  await expect(
+    page.getByRole("link", { name: "Excel od podstaw", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Ulubione: Excel od podstaw" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Brak zapisanych kursów" }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "Brak zapisanych kursów" }),
+  ).toBeVisible();
+});
+
+test("na małych ekranach cena jest przed opisem kursu i pakietu", async ({
+  page,
+}) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const [path, name] of [
+      ["/kursy/excel-od-podstaw", "Cena i dostęp do kursu"],
+      ["/pakiety/excel-i-praca-biurowa", "Cena i dostęp do programu"],
+      ["/sciezki/specjalista-ai", "Cena i dostęp do programu"],
+    ] as const) {
+      await page.goto(path);
+      const price = page.getByRole("complementary", { name });
+      await expect(price).toBeVisible();
+      await expect(
+        price.getByRole("button", { name: "Zakup niedostępny" }),
+      ).toBeDisabled();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+      expect((await price.boundingBox())?.y).toBeLessThan(580);
+    }
+  }
+});

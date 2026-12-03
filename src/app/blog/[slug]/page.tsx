@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: Props) {
             image: new URL(coverSource(article.image), siteUrl).href,
             author: {
               "@type": "Organization",
-              name: "SkillNova",
+              name: "Kursavio",
               url: siteUrl.origin,
             },
           }),

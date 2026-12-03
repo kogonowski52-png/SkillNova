@@ -159,6 +159,7 @@ const plannedCourses = categories.flatMap((category, categoryIndex) =>
           ...(id % 7 === 0 ? ["audio"] : []),
         ],
         cover: {
+          asset: toSlug(title),
           art:
             artById[id] ??
             thematicArt[categoryIndex][i % thematicArt[categoryIndex].length],
@@ -171,7 +172,7 @@ const plannedCourses = categories.flatMap((category, categoryIndex) =>
         ],
         seo: {
           title: `${title} — plan kursu`,
-          description: `Sprawdź program kursu „${title}”. Plan szkolenia SkillNova obejmuje ${focus}.`,
+          description: `Sprawdź program kursu „${title}”. Plan szkolenia Kursavio obejmuje ${focus}.`,
         },
         status: "coming_soon",
         certificate: id % 7 !== 0,
@@ -215,7 +216,7 @@ const sampleCourse = {
   seo: {
     title: "Pierwsze polecenie dla AI — darmowa lekcja",
     description:
-      "Ułóż pierwsze skuteczne polecenie dla asystenta AI. Bezpłatna lekcja SkillNova dostępna bez konta.",
+      "Ułóż pierwsze skuteczne polecenie dla asystenta AI. Bezpłatna lekcja Kursavio dostępna bez konta.",
   },
   status: "published",
   publishedAt: "2026-12-03",

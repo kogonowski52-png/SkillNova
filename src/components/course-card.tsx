@@ -12,23 +12,30 @@ import {
 import { FavoriteButton } from "./favorites";
 import { categoryStyle } from "./category-visual";
 
-export function coverSource(art: number) {
+export function coverSource(art: number, asset?: string) {
+  if (asset) return `/images/courses/${asset}.webp`;
   return `/images/cover-${String(art).padStart(2, "0")}.webp`;
 }
 
 export function CourseCover({
   art,
   variant = 0,
+  asset,
   priority = false,
 }: {
   art: number;
   variant?: number;
+  asset?: string;
   priority?: boolean;
 }) {
   return (
-    <div className={`course-cover cover-variation-${variant}`}>
+    <div
+      className={
+        asset ? "course-cover" : `course-cover cover-variation-${variant}`
+      }
+    >
       <Image
-        src={coverSource(art)}
+        src={coverSource(art, asset)}
         alt=""
         fill
         sizes="(max-width: 550px) 90vw, (max-width: 900px) 45vw, 360px"
@@ -83,10 +90,15 @@ export function CourseCard({ course }: { course: Course }) {
           <span>
             <small>{published ? "Dostęp" : "Cena planowana"}</small>
             <strong>
-              {course.price ? priceLabel(course.price) : "Bezpłatnie"}
+              {published && course.price === 0
+                ? "Bezpłatnie"
+                : priceLabel(course.price)}
             </strong>
           </span>
-          <ArrowRight aria-hidden="true" size={19} />
+          <span className="card-discover">
+            {published ? "Otwórz" : "Program"}{" "}
+            <ArrowRight aria-hidden="true" size={17} />
+          </span>
         </div>
       </div>
     </article>

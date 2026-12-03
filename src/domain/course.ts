@@ -60,6 +60,10 @@ export const courseSchema = z
     cover: z.object({
       art: z.number().int().min(0).max(15),
       variant: z.number().int().min(0).max(9),
+      asset: z
+        .string()
+        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+        .optional(),
     }),
     tags: z.array(name),
     seo: z.object({ title: name, description: name }),

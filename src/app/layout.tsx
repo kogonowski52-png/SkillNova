@@ -1,20 +1,22 @@
+import { brand } from "@/data/brand";
 import type { Metadata } from "next";
 import "./fonts.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { meta, siteUrl, structuredData } from "@/lib/seo";
 import "./globals.css";
+import "./experience.css";
 
 export const metadata: Metadata = {
   ...meta(
-    "SkillNova – Akademia Kompetencji Online",
-    "Rozwijaj praktyczne kompetencje zawodowe. Poznaj katalog SkillNova i skorzystaj z bezpłatnej lekcji próbnej.",
+    `${brand.name} – ${brand.subtitle}`,
+    `${brand.tagline} Przeglądaj praktyczne kursy i skorzystaj z bezpłatnej lekcji próbnej.`,
     "/",
   ),
   metadataBase: siteUrl,
   title: {
-    default: "SkillNova – Akademia Kompetencji Online",
-    template: "%s | SkillNova",
+    default: `${brand.name} – ${brand.subtitle}`,
+    template: `%s | ${brand.name}`,
   },
 };
 
@@ -47,9 +49,10 @@ export default function RootLayout({
             __html: structuredData({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "SkillNova",
+              name: brand.name,
+              slogan: brand.tagline,
               url: siteUrl.origin,
-              logo: new URL("/icon.svg", siteUrl).href,
+              logo: new URL("/brand/mark.svg", siteUrl).href,
             }),
           }}
         />

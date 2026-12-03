@@ -5,17 +5,14 @@ import {
   Award,
   BookOpen,
   Check,
-  ChevronRight,
   CirclePlay,
   Clock3,
-  FileDown,
-  Laptop,
   ListChecks,
   QrCode,
-  Sparkles,
   Target,
-  WalletCards,
+  Shapes,
 } from "lucide-react";
+import { brand } from "@/data/brand";
 import { categories, categoryById } from "@/data/categories";
 import {
   featuredCourses,
@@ -40,77 +37,79 @@ import { Button } from "@/components/ui/button";
 
 const sampleHref = "/kursy/pierwsze-polecenie-dla-ai/lekcja";
 const benefits = [
-  [Clock3, "Własne tempo", "Ucz się, kiedy Ci wygodnie"],
-  [Target, "Praktyczne ćwiczenia", "Wypróbuj w lekcji próbnej"],
-  [Award, "Certyfikaty", "W planowanej ofercie"],
-  [FileDown, "Materiały do pobrania", "W planowanej ofercie"],
-  [WalletCards, "Przystępne ceny", "Przejrzysty cennik planów"],
-  [Laptop, "Na wielu urządzeniach", "Telefon, tablet i komputer"],
+  [Shapes, "Znajdź swój kierunek", "Przejrzyj kursy w 10 kategoriach"],
+  [Target, "Sprawdź, jak uczymy", "Otwórz lekcję bez logowania"],
+  [Clock3, "Ucz się po swojemu", "Wypróbuj lekcję we własnym tempie"],
+  [Award, "Zaplanuj rozwój", "Zobacz, które programy obejmą certyfikat"],
 ] as const;
 
 function Hero() {
+  const plannedCount = publicCourses.filter(
+    (course) => course.status === "coming_soon",
+  ).length;
   return (
     <>
-      <section className="hero">
-        <div className="hero-picture">
-          <Image
-            src="/images/hero.webp"
-            alt=""
-            fill
-            sizes="(max-width: 700px) 100vw, 65vw"
-            preload
-          />
-        </div>
-        <div className="container hero-inner">
-          <div className="hero-copy">
-            <div className="hero-kicker">
-              <span>
-                <Sparkles size={14} />
-              </span>{" "}
-              Akademia Kompetencji Online
-            </div>
-            <h1>
-              Rozwijaj umiejętności.
-              <br />
-              <em>
-                Otwieraj nowe
-                <br className="hero-break" /> możliwości.
-              </em>
-            </h1>
-            <p>
-              Zdobywaj praktyczne kompetencje zawodowe i ucz się nowoczesnych
-              technologii. We własnym tempie, gdziekolwiek jesteś.
+      <section className="brand-hero" aria-labelledby="brand-hero-title">
+        <div className="container brand-hero-grid">
+          <div className="brand-hero-copy">
+            <p className="brand-hero-kicker">
+              <span aria-hidden="true" />
+              {brand.subtitle}
             </p>
-            <div className="hero-actions">
+            <h1 id="brand-hero-title">
+              Wiedza, która <em>otwiera możliwości.</em>
+            </h1>
+            <p className="brand-hero-description">
+              Rozwijaj praktyczne umiejętności w pracy i poza nią. Poznaj
+              programy od Excela i AI po marketing i projektowanie. Zacznij od
+              bezpłatnej lekcji.
+            </p>
+            <div className="brand-hero-actions">
               <Button asChild>
                 <Link href="/kursy">
-                  Odkryj wszystkie kursy <ArrowRight size={17} />
+                  Przeglądaj kursy <ArrowRight size={18} />
                 </Link>
               </Button>
               <Button asChild variant="glass">
                 <Link href={sampleHref}>
-                  <CirclePlay size={18} /> Rozpocznij za darmo
+                  <CirclePlay size={19} /> Darmowa lekcja
                 </Link>
               </Button>
             </div>
+            <p className="brand-hero-catalog">
+              <strong>{plannedCount}</strong> zapowiedzi kursów{" "}
+              <span aria-hidden="true" /> <strong>{categories.length}</strong>{" "}
+              kategorii
+            </p>
           </div>
-          <Link href={sampleHref} className="hero-lesson">
-            <span className="hero-lesson-icon">
-              <BookOpen size={22} />
-            </span>
-            <span>
-              <small>Darmowa lekcja próbna</small>
-              <strong>Pierwsze polecenie dla AI</strong>
-            </span>
-            <ChevronRight size={18} />
-          </Link>
+          <div className="brand-hero-media">
+            <div className="brand-hero-photo">
+              <Image
+                src="/images/hero.webp"
+                alt=""
+                fill
+                sizes="(max-width: 760px) 92vw, (max-width: 1200px) 47vw, 600px"
+                preload
+              />
+            </div>
+            <Link href={sampleHref} className="brand-hero-lesson">
+              <span className="brand-hero-lesson-icon">
+                <BookOpen size={23} />
+              </span>
+              <span>
+                <small>Lekcja próbna · 15 min</small>
+                <strong>Pierwsze polecenie dla AI</strong>
+              </span>
+              <ArrowRight size={19} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
       <div className="benefit-wrap">
         <ul className="container benefits">
           {benefits.map(([Icon, title, copy]) => (
             <li key={title}>
-              <Icon size={23} strokeWidth={1.7} aria-hidden="true" />
+              <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
               <div>
                 <strong>{title}</strong>
                 <small>{copy}</small>
@@ -341,30 +340,43 @@ export default function Home() {
         className="section container split-section certificate-section"
         aria-labelledby="certyfikat"
       >
-        <div className="certificate">
+        <figure
+          className="certificate"
+          id="wzor-certyfikatu"
+          aria-label="Wzór certyfikatu ukończenia"
+        >
           <div className="certificate-frame">
-            <BrandMark />
-            <small>SKILLNOVA · WZÓR</small>
-            <strong>Certyfikat ukończenia</strong>
-            <p>Imię i nazwisko kursanta</p>
-            <p className="certificate-example">
-              Przykładowe szkolenie · zakres kompetencji
-            </p>
-            <div>
-              <span>Data · numer dokumentu</span>
-              <Award size={28} />
+            <div className="certificate-heading">
               <span>
-                <QrCode size={17} aria-hidden="true" /> Weryfikacja w planie
+                <BrandMark />
+                {brand.name}
+              </span>
+              <span>Wzór dokumentu</span>
+            </div>
+            <div className="certificate-main">
+              <span>{brand.subtitle}</span>
+              <strong>Certyfikat ukończenia</strong>
+              <p>Imię i nazwisko uczestnika</p>
+              <p className="certificate-example">
+                Nazwa szkolenia i zakres kompetencji
+              </p>
+            </div>
+            <div className="certificate-meta">
+              <span>Data i numer dokumentu</span>
+              <Award size={28} aria-hidden="true" />
+              <span>
+                <QrCode size={18} aria-hidden="true" /> Kod weryfikacyjny w
+                planie
               </span>
             </div>
           </div>
-        </div>
+        </figure>
         <div>
           <SectionIntro
             eyebrow="Wizualizacja dokumentu"
-            title="Potwierdzenie ukończenia kursu"
+            title="Jak otrzymasz certyfikat?"
             id="certyfikat"
-            copy="Planowany imienny certyfikat SkillNova będzie zawierał nazwę szkolenia, zakres kompetencji, datę, indywidualny numer i kod QR do weryfikacji."
+            copy="Po uruchomieniu programu ukończ lekcje i zalicz końcowe sprawdzenie wiedzy. Kursy, które przewidują certyfikat, mają odpowiednie oznaczenie w katalogu."
           />
           <Link href="/akademia#certyfikaty" className="text-link">
             Informacje o certyfikatach <ArrowRight size={17} />
@@ -376,7 +388,7 @@ export default function Home() {
           <div>
             <SectionIntro
               eyebrow="Oferta w przygotowaniu"
-              title="SkillNova Premium"
+              title="Kursavio Premium"
               id="premium"
               copy="Planowany dostęp do biblioteki kursów, nowych szkoleń i materiałów edukacyjnych."
             />
@@ -420,7 +432,7 @@ export default function Home() {
       <section className="section section-tinted" aria-labelledby="blog">
         <div className="container">
           <SectionIntro
-            eyebrow="Czytelnia SkillNova"
+            eyebrow="Czytelnia Kursavio"
             title="Blog edukacyjny"
             id="blog"
             action={["Zobacz artykuły", "/blog"]}

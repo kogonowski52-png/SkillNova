@@ -16,7 +16,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Zasady SkillNova
+## Zasady Kursavio
 
 - W interfejsie, treściach, testach użytkowych i dokumentacji używaj naturalnego języka polskiego. Kwoty w logice i danych przechowuj w groszach. Formatowanie zachowuje polskie ustawienia regionalne.
 - Utrzymuj identyfikację z `docs/DESIGN_SYSTEM.md`. Projektuj dla urządzeń mobilnych i komputera. Sprawdzaj hierarchię, kontrast, fokus, klawiaturę, powiększenie, ograniczenie animacji i układ od 320 px.

@@ -1,9 +1,10 @@
+import { brand } from "@/data/brand";
 import type { Metadata } from "next";
 import { z } from "zod";
 
 const origin = z
   .url({ protocol: /^https?$/ })
-  .parse(process.env.SITE_URL ?? "http://localhost:3000");
+  .parse(process.env.SITE_URL ?? brand.origin);
 export const siteUrl = new URL(origin);
 export const siteIndexable = process.env.SITE_INDEXABLE === "true";
 
@@ -27,9 +28,9 @@ export function meta(
       description,
       url: path,
       locale: "pl_PL",
-      siteName: "SkillNova",
+      siteName: brand.name,
       type: options.type ?? "website",
-      images: [{ url: options.image ?? "/images/hero.webp" }],
+      images: [{ url: options.image ?? brand.socialImage }],
     },
   };
 }

@@ -4,7 +4,7 @@ import { meta } from "@/lib/seo";
 
 export const metadata = meta(
   "Panel kursanta — demonstracja",
-  "Interaktywny podgląd planowanego panelu nauki SkillNova.",
+  "Interaktywny podgląd planowanego panelu nauki Kursavio.",
   "/panel",
   { index: false },
 );
@@ -12,7 +12,7 @@ export const metadata = meta(
 export default function Panel() {
   return (
     <>
-      <div className="page-banner">
+      <div className="page-banner demo-banner">
         <div className="container">
           <Breadcrumb items={[["Panel kursanta", "/panel"]]} jsonLd={false} />
           <span className="eyebrow">Demonstracja</span>
@@ -23,7 +23,7 @@ export default function Panel() {
           </p>
         </div>
       </div>
-      <section className="section container">
+      <section className="section container demo-section">
         <StudentDemo />
       </section>
     </>

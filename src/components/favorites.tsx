@@ -4,15 +4,20 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { Button } from "./ui/button";
 
-const storageKey = "skillnova:favorites";
-const changeEvent = "skillnova-favorites-changed";
+const storageKey = "kursavio:favorites";
+const legacyStorageKey = "skillnova:favorites";
+const changeEvent = "kursavio-favorites-changed";
 const empty = "[]";
 let memory: string | null = null;
 
 function readFavorites() {
   if (memory !== null) return memory;
   try {
-    return window.localStorage.getItem(storageKey) ?? empty;
+    return (
+      window.localStorage.getItem(storageKey) ??
+      window.localStorage.getItem(legacyStorageKey) ??
+      empty
+    );
   } catch {
     return empty;
   }

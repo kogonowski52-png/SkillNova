@@ -1,19 +1,19 @@
 import { mkdir } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
-const folder = process.env.SKILLNOVA_SCREENSHOTS ?? "docs/screenshots";
+const folder = process.env.KURSAVIO_SCREENSHOTS ?? "docs/screenshots/stage-1b";
 const shots = [
-  ["home-1920", "/", 1920, 1080],
-  ["home-1440", "/", 1440, 900],
-  ["home-1366", "/", 1366, 768],
+  ["home-desktop", "/", 1440, 900],
   ["home-full", "/", 1440, 900, true],
+  ["home-mobile", "/", 390, 844],
   ["catalog", "/kursy", 1440, 900],
-  ["course", "/kursy/chatgpt-od-podstaw", 1440, 900],
+  ["course-excel", "/kursy/excel-od-podstaw", 1440, 900],
+  ["course-chatgpt", "/kursy/chatgpt-od-podstaw", 1440, 900],
   ["mega-menu", "/", 1440, 900],
+  ["career-paths", "/sciezki", 1440, 900],
+  ["bundles", "/pakiety", 1440, 900],
   ["student-panel", "/panel", 1440, 900],
-  ["tablet-768", "/", 768, 1024],
-  ["mobile-390", "/", 390, 844],
-  ["mobile-full", "/", 390, 844, true],
+  ["certificate", "/#wzor-certyfikatu", 1440, 900],
 ] as const;
 
 for (const [name, path, width, height, fullPage = false] of shots) {
@@ -29,6 +29,21 @@ for (const [name, path, width, height, fullPage = false] of shots) {
         page.getByRole("link", { name: "Modele językowe", exact: true }),
       ).toBeVisible();
     }
+
+    const screenshotPath = `${folder}/${name}.png`;
+    if (name === "certificate") {
+      const certificate = page.getByRole("figure", {
+        name: "Wzór certyfikatu ukończenia",
+      });
+      await expect(certificate.getByText("Wzór dokumentu")).toBeVisible();
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      await certificate.screenshot({
+        path: screenshotPath,
+        animations: "disabled",
+      });
+      return;
+    }
+
     await page.evaluate(async (full) => {
       if (full) {
         for (const img of document.images) img.loading = "eager";
@@ -46,7 +61,7 @@ for (const [name, path, width, height, fullPage = false] of shots) {
       );
     }, fullPage);
     await page.screenshot({
-      path: `${folder}/${name}.png`,
+      path: screenshotPath,
       fullPage,
       animations: "disabled",
     });

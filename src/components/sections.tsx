@@ -59,7 +59,10 @@ export function Accordion({
 export function OfferCard({ offer, type }: { offer: Offer; type: OfferType }) {
   const category = categoryById[offer.category];
   return (
-    <article className="offer-card" style={categoryStyle(category)}>
+    <article
+      className={`offer-card offer-card-${type}`}
+      style={categoryStyle(category)}
+    >
       <div className="offer-art">
         <CourseCover art={offer.art} variant={type === "pakiety" ? 4 : 0} />
         <span className="course-status">Zapowiedź</span>
@@ -71,7 +74,11 @@ export function OfferCard({ offer, type }: { offer: Offer; type: OfferType }) {
             {offer.title}
           </Link>
         </h3>
-        <p>{offer.skills.join(" · ")}</p>
+        <ul className="offer-skills" aria-label="Zakres programu">
+          {offer.skills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
         <div className="course-facts">
           <span>{courseCountLabel(offer.courses.length)}</span>
           <span>
@@ -91,7 +98,10 @@ export function OfferCard({ offer, type }: { offer: Offer; type: OfferType }) {
             <small>Cena planowana</small>
             <strong>{priceLabel(offer.price)}</strong>
           </span>
-          <ArrowRight aria-hidden="true" size={19} />
+          <span className="card-discover">
+            {type === "pakiety" ? "Zobacz skład" : "Zobacz plan"}{" "}
+            <ArrowRight aria-hidden="true" size={17} />
+          </span>
         </div>
       </div>
     </article>

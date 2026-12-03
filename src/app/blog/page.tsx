@@ -6,7 +6,7 @@ import { meta } from "@/lib/seo";
 
 export const metadata = meta(
   "Blog edukacyjny",
-  "Praktyczne poradniki SkillNova o AI, Excelu i nauce w pracy.",
+  "Praktyczne poradniki Kursavio o AI, Excelu i nauce w pracy.",
   "/blog",
 );
 
@@ -16,7 +16,7 @@ export default function BlogPage() {
       <div className="page-banner">
         <div className="container">
           <Breadcrumb items={[["Blog", "/blog"]]} />
-          <span className="eyebrow">Czytelnia SkillNova</span>
+          <span className="eyebrow">Czytelnia Kursavio</span>
           <h1>Blog edukacyjny</h1>
           <p>Praktyczne sposoby na rozwijanie umiejętności zawodowych.</p>
         </div>

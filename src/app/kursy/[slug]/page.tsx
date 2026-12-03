@@ -8,12 +8,15 @@ import {
   Clock3,
   Layers3,
   LockKeyhole,
+  FileText,
+  Play,
 } from "lucide-react";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CourseCard, CourseCover, coverSource } from "@/components/course-card";
 import { Accordion, SectionIntro } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { findCourse, publicCourses } from "@/data/catalog";
+import { categoryStyle } from "@/components/category-visual";
 import { categoryById } from "@/data/categories";
 import { bundles } from "@/data/offers";
 import { duration, formats, levels, priceLabel } from "@/domain/course";
@@ -31,7 +34,7 @@ export async function generateMetadata({ params }: Props) {
   if (!course) notFound();
   return meta(course.seo.title, course.seo.description, `/kursy/${slug}`, {
     index: course.status === "published",
-    image: coverSource(course.cover.art),
+    image: coverSource(course.cover.art, course.cover.asset),
   });
 }
 
@@ -76,7 +79,7 @@ export default async function CoursePage({ params }: Props) {
       ];
   return (
     <>
-      <div className="page-banner detail-banner">
+      <section className="course-stage" style={categoryStyle(category)}>
         <div className="container">
           <Breadcrumb
             items={[
@@ -86,34 +89,109 @@ export default async function CoursePage({ params }: Props) {
             ]}
             jsonLd={published}
           />
-          <span className="eyebrow">
-            {published ? "Darmowa lekcja próbna" : "Kurs w przygotowaniu"}
-          </span>
-          <h1>{course.title}</h1>
-          <p>{course.summary}</p>
-          <div className="detail-meta">
-            <span>
-              <Layers3 size={17} />
-              {levels[course.level]}
-            </span>
-            <span>
-              <BookOpen size={17} />
-              {course.lessonCount} {published ? "lekcja" : "planowanych lekcji"}
-            </span>
-            <span>
-              <Clock3 size={17} />
-              {duration(course.minutes)}
-            </span>
-            {course.certificate && (
-              <span>
-                <Award size={17} />
-                Certyfikat w planie
-              </span>
-            )}
+          <div className="course-stage-grid">
+            <div className="course-stage-copy">
+              <Link
+                className="course-stage-category"
+                href={`/kategorie/${category.id}`}
+              >
+                {category.short}
+              </Link>
+              <h1>{course.title}</h1>
+              <p>{course.summary}</p>
+              <div className="detail-meta">
+                <span>
+                  <Layers3 size={17} />
+                  {levels[course.level]}
+                </span>
+                <span>
+                  <BookOpen size={17} />
+                  {course.lessonCount}{" "}
+                  {published ? "lekcja" : "planowanych lekcji"}
+                </span>
+                <span>
+                  <Clock3 size={17} />
+                  {duration(course.minutes)}
+                </span>
+                {course.certificate && (
+                  <span>
+                    <Award size={17} />
+                    Certyfikat w planie
+                  </span>
+                )}
+              </div>
+              <a className="text-link course-stage-program" href="#program">
+                Przejrzyj program <ArrowRight size={17} />
+              </a>
+            </div>
+            <aside
+              className="course-stage-aside"
+              aria-label="Cena i dostęp do kursu"
+            >
+              <div className="purchase-panel">
+                <div className="course-stage-cover">
+                  <CourseCover {...course.cover} priority />
+                  <span
+                    className={`course-status ${published ? "is-live" : ""}`}
+                  >
+                    {published ? "Dostępna lekcja" : "W przygotowaniu"}
+                  </span>
+                </div>
+                <div className="course-purchase-info">
+                  <div className="course-purchase-price">
+                    <div>
+                      <span className="eyebrow">
+                        {published
+                          ? "Dostęp bez konta"
+                          : "Planowana cena kursu"}
+                      </span>
+                      <strong className="purchase-price">
+                        {published ? "Bezpłatnie" : priceLabel(course.price)}
+                      </strong>
+                    </div>
+                    {published ? (
+                      <Button asChild>
+                        <Link href={`/kursy/${slug}/lekcja`}>
+                          <Play size={16} /> Otwórz lekcję
+                        </Link>
+                      </Button>
+                    ) : (
+                      <Button disabled>
+                        <LockKeyhole size={16} /> Zakup niedostępny
+                      </Button>
+                    )}
+                  </div>
+                  <h2>
+                    {published ? "W lekcji znajdziesz" : "Co przewiduje cena?"}
+                  </h2>
+                  <ul className="purchase-facts">
+                    {course.formats.map((format) => (
+                      <li key={format}>
+                        <FileText size={14} />
+                        {formats[format]}
+                      </li>
+                    ))}
+                    {course.certificate && (
+                      <li>
+                        <Award size={14} />
+                        Certyfikat po zaliczeniu
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
-      </div>
-      <section className="section container detail-layout">
+      </section>
+      <nav className="course-jump" aria-label="Na stronie kursu">
+        <div className="container">
+          <a href="#cele">Czego się nauczysz</a>
+          <a href="#program">Program</a>
+          <a href="#materialy">Materiały i zaliczenie</a>
+        </div>
+      </nav>
+      <section className="section container course-detail-content">
         <div className="detail-main">
           <section>
             <h2>O {published ? "lekcji" : "kursie"}</h2>
@@ -124,7 +202,7 @@ export default async function CoursePage({ params }: Props) {
               </p>
             )}
           </section>
-          <section className="notice goal-box">
+          <section className="notice goal-box" id="cele">
             <h2>Czego się nauczysz?</h2>
             <ul>
               {course.goals.map((goal) => (
@@ -148,7 +226,7 @@ export default async function CoursePage({ params }: Props) {
               </p>
             </section>
           </div>
-          <section>
+          <section id="program">
             <h2>{published ? "Program lekcji" : "Planowany program"}</h2>
             <p>
               {course.moduleCount}{" "}
@@ -166,7 +244,7 @@ export default async function CoursePage({ params }: Props) {
               ])}
             />
           </section>
-          <section>
+          <section id="materialy">
             <h2>
               {published ? "Materiały" : "Planowane materiały i zaliczenie"}
             </h2>
@@ -179,7 +257,7 @@ export default async function CoursePage({ params }: Props) {
             </ul>
             <p>
               {course.certificate
-                ? "Program przewiduje końcowe sprawdzenie wiedzy i certyfikat ukończenia wydawany przez SkillNova."
+                ? "Aby otrzymać certyfikat Kursavio, po uruchomieniu programu ukończ lekcje i zalicz końcowe sprawdzenie wiedzy."
                 : published
                   ? "Lekcja zawiera przykład i zadanie do samodzielnego wykonania."
                   : "Plan przewiduje sprawdzenie wiedzy na praktycznym scenariuszu."}
@@ -210,47 +288,6 @@ export default async function CoursePage({ params }: Props) {
             />
           </section>
         </div>
-        <aside>
-          <div className="purchase-panel">
-            <CourseCover {...course.cover} priority />
-            <div>
-              <span className="eyebrow">
-                {published ? "Dostęp bez konta" : "Cena planowana"}
-              </span>
-              <strong className="purchase-price">
-                {course.price ? priceLabel(course.price) : "Bezpłatnie"}
-              </strong>
-              {published ? (
-                <Button asChild>
-                  <Link href={`/kursy/${slug}/lekcja`}>
-                    Otwórz lekcję <ArrowRight size={16} />
-                  </Link>
-                </Button>
-              ) : (
-                <>
-                  <Button disabled>
-                    <LockKeyhole size={16} /> Zakup niedostępny
-                  </Button>
-                  <p>Program jest w przygotowaniu.</p>
-                </>
-              )}
-              <ul className="purchase-facts">
-                <li>
-                  <Check size={15} />
-                  {category.name}
-                </li>
-                <li>
-                  <Check size={15} />
-                  {course.subject}
-                </li>
-                <li>
-                  <Check size={15} />
-                  {published ? "Dostęp od razu" : "Zapowiedź programu"}
-                </li>
-              </ul>
-            </div>
-          </div>
-        </aside>
       </section>
       <section className="section section-tinted">
         <div className="container">

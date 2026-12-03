@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <section className="section container empty-state">
       <h1>Nie znaleziono strony</h1>
-      <p>Sprawdź adres lub wróć do katalogu SkillNova.</p>
+      <p>Sprawdź adres lub wróć do katalogu Kursavio.</p>
       <Button asChild>
         <Link href="/kursy">Przejdź do kursów</Link>
       </Button>

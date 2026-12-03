@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #17172e;
-  --muted: #565971;
-  --paper: #fcfcff;
-  --line: #e7e6f0;
-  --primary: #5542d7;
-  --primary-deep: #4634c3;
-  --lavender: #f3f0ff;
-  --night: #11102a;
+  --coral: #ffc6ae;
+  --ink: #171d33;
+  --muted: #525970;
+  --paper: #fcfbf8;
+  --line: #e8e5e5;
+  --primary: #5846d9;
+  --primary-deep: #4936c4;
+  --lavender: #f0ecff;
+  --night: #151a30;
   --display: "Plus Jakarta Sans Variable", sans-serif;
   --body: "Manrope Variable", sans-serif;
   --container: 1280px;
@@ -319,9 +320,6 @@ select {
   flex: none;
   color: var(--primary);
 }
-.brand > span > span {
-  color: var(--primary);
-}
 .brand small {
   display: block;
   font-family: var(--body);
@@ -531,141 +529,6 @@ select {
 }
 .mobile-menu {
   display: none;
-}
-
-.hero {
-  min-height: 455px;
-  position: relative;
-  overflow: hidden;
-  color: white;
-  background: #100e2b;
-  isolation: isolate;
-}
-.hero-picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 32%;
-}
-.hero-picture img {
-  object-fit: cover;
-  object-position: center 45%;
-}
-.hero-picture::after {
-  position: absolute;
-  content: "";
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      #100e2b 0%,
-      #100e2bea 15%,
-      #100e2b45 42%,
-      transparent 64%
-    ),
-    linear-gradient(0deg, #140e36b0, transparent 38%);
-}
-.hero-inner {
-  position: relative;
-  min-height: 455px;
-  display: flex;
-  align-items: center;
-  padding-block: 39px 43px;
-}
-.hero-copy {
-  max-width: 700px;
-}
-.hero-kicker {
-  display: inline-flex;
-  min-height: 29px;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 11px 4px 8px;
-  color: #e8e1ff;
-  border: 1px solid #7d68be85;
-  border-radius: 6px;
-  background: #38295165;
-  font-size: 10px;
-  font-weight: 830;
-  letter-spacing: 0.105em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-.hero-kicker span {
-  display: grid;
-  place-items: center;
-  color: #c6b7ff;
-}
-.hero h1 {
-  margin-top: 17px;
-  font-size: clamp(36px, 4.5vw, 63px);
-  letter-spacing: -0.047em;
-  line-height: 1.065;
-  font-weight: 820;
-}
-.hero h1 em {
-  font-style: normal;
-  color: #c5b6ff;
-}
-.hero p {
-  margin-block: 18px 24px;
-  color: #e2def3;
-  max-width: 47ch;
-  font-size: 15.5px;
-  line-height: 1.65;
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 11px;
-  row-gap: 9px;
-}
-.hero-actions .button-primary {
-  background: #634de8;
-}
-.hero-actions .button-primary:hover {
-  background: #5740d3;
-}
-.hero-lesson {
-  position: absolute;
-  right: 12px;
-  bottom: 29px;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 9px 13px 9px 9px;
-  border-radius: 10px;
-  border: 1px solid #eeecfb;
-  color: #201940;
-  background: #fcfbff;
-  box-shadow: 0 12px 36px #16093857;
-  transition: transform 0.2s;
-}
-.hero-lesson:hover {
-  transform: translateY(-3px);
-}
-.hero-lesson-icon {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  color: var(--primary-deep);
-  background: var(--lavender);
-  border-radius: 7px;
-}
-.hero-lesson small {
-  display: block;
-  color: #675a82;
-  font-weight: 740;
-  font-size: 10px;
-}
-.hero-lesson strong {
-  display: block;
-  font-size: 12px;
-  line-height: 1.4;
-}
-.hero-lesson > svg {
-  margin-left: 5px;
-  color: var(--primary);
 }
 .benefit-wrap {
   background: #fff;
@@ -1309,9 +1172,6 @@ select {
 .footer-brand .brand small {
   color: #d6cceb;
 }
-.footer-brand .brand > span > span {
-  color: #c2b0ff;
-}
 .footer-brand p {
   margin-block: 13px 6px;
   font-weight: 820;
@@ -1580,12 +1440,6 @@ select {
     opacity: 0.48;
   }
 }
-.detail-banner .detail-meta {
-  display: flex;
-  gap: 10px 18px;
-  flex-wrap: wrap;
-  margin-top: 15px;
-}
 .detail-meta span {
   display: flex;
   gap: 6px;
@@ -1599,17 +1453,6 @@ select {
 .purchase-facts svg {
   flex: none;
   color: var(--primary);
-}
-.detail-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 350px);
-  align-items: start;
-  gap: clamp(20px, 5vw, 65px);
-  padding-top: 34px;
-}
-.detail-layout > aside {
-  position: sticky;
-  top: 20px;
 }
 .detail-main {
   display: grid;
@@ -1935,17 +1778,6 @@ select {
     font-weight: 780;
     font-size: 13px;
   }
-  .hero,
-  .hero-inner {
-    min-height: 427px;
-  }
-  .hero-picture {
-    left: 21%;
-  }
-  .hero-lesson {
-    right: 0;
-    bottom: 17px;
-  }
   .benefits {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1979,47 +1811,6 @@ select {
   }
 }
 @media (max-width: 700px) {
-  .hero {
-    display: flex;
-    flex-direction: column;
-    min-height: auto;
-  }
-  .hero-inner {
-    min-height: 0;
-    align-items: start;
-    flex-direction: column;
-    padding-block: 30px 178px;
-  }
-  .hero-picture {
-    inset: auto 0 0 0;
-    height: 268px;
-  }
-  .hero-picture img {
-    object-position: center 52%;
-  }
-  .hero-picture::after {
-    background: linear-gradient(
-      180deg,
-      #100e2b 0%,
-      #100e2b75 26%,
-      transparent 52%,
-      #100e2b53 100%
-    );
-  }
-  .hero h1 {
-    font-size: clamp(33px, 7.5vw, 49px);
-  }
-  .hero-break {
-    display: none;
-  }
-  .hero p {
-    margin-block: 12px 16px;
-    font-size: 14px;
-  }
-  .hero-lesson {
-    bottom: 13px;
-    right: 0;
-  }
   .split-section,
   .faq-layout {
     grid-template-columns: 1fr;
@@ -2030,15 +1821,10 @@ select {
   .three-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .catalog-layout,
-  .detail-layout {
+  .catalog-layout {
     grid-template-columns: 1fr;
     padding-top: 20px;
     gap: 14px;
-  }
-  .detail-layout > aside {
-    order: -1;
-    position: static;
   }
   .purchase-panel {
     display: grid;
@@ -2134,39 +1920,6 @@ select {
   }
   .mobile-menu-panel nav {
     padding-inline: 16px;
-  }
-  .hero-inner {
-    padding-block: 24px 174px;
-  }
-  .hero-picture {
-    height: 218px;
-  }
-  .hero-picture img {
-    object-position: center 48%;
-  }
-  .hero-actions .button {
-    padding-inline: 10px;
-    font-size: 11.5px;
-    gap: 5px;
-    min-height: 44px;
-  }
-  .hero-actions .button svg {
-    width: 14px;
-    height: 14px;
-  }
-  .hero-kicker {
-    font-size: 9px;
-  }
-  .hero-lesson {
-    padding: 5px 8px 5px 5px;
-  }
-  .hero-lesson-icon {
-    width: 33px;
-    height: 33px;
-  }
-  .hero-lesson-icon svg {
-    width: 17px;
-    height: 17px;
   }
   .benefits {
     grid-template-columns: repeat(2, minmax(0, 1fr));

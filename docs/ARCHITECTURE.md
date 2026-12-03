@@ -19,3 +19,9 @@ Supabase Auth, prywatny Storage oraz PostgreSQL są opcjami dla kolejnego etapu.
 ## Administracja i marketing
 
 Panel administracyjny ma docelowo zarządzać treścią, materiałami, egzaminami, certyfikatami, użytkownikami, sprzedażą, publikacją i raportami. Wymaga odrębnej ochrony tras i sprawdzania ról przy każdej operacji. Analytics, Search Console, Google Ads, Meta Pixel i newsletter mogą korzystać z osobnych adapterów. Uruchomienie narzędzi marketingowych wymaga wdrożenia mechanizmu zgód oraz zatwierdzenia zasad prywatności.
+
+## Przyszłe płatności Autopay i HotPay
+
+Autopay oraz HotPay są kandydatami na osobne adaptery kontraktu `PaymentProvider` w `src/domain/providers.ts`. Zamówienie pozostaje źródłem kwoty w groszach i waluty PLN. Po stronie serwera będą rozstrzygane sesja operatora, weryfikacja podpisu webhooka, zgodność kwoty i idempotencja zmiany stanu. Powrót klienta z bramki wyświetli stan zamówienia z serwera. Dostęp do materiałów zależy od zweryfikowanej płatności.
+
+Początkowy model Kursavio to działalność nierejestrowana. Przed wyborem operatora trzeba potwierdzić jego aktualne warunki dla takiej formy sprzedaży, wymagane dokumenty, identyfikację sprzedawcy, warunki umowy i metody rozliczenia. Etap 1B nie ustala, czy dany operator zaakceptuje ten model. Dane weryfikacyjne i sekrety trafiają wyłącznie do ustawień serwera i uzgodnionego procesu operatora. Pierwsze uruchomienie integracji powinno odbyć się w trybie testowym.

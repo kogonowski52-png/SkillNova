@@ -1,6 +1,6 @@
-# SkillNova
+# Kursavio
 
-Akademia Kompetencji Online. Początkowa wersja katalogu zawiera 100 zapowiedzi kursów i jedną dostępną lekcję próbną. Uczestnik może przeszukiwać katalog, zachować ulubione lokalnie i wypróbować interaktywny podgląd panelu kursanta.
+Akademia Kompetencji Online. Wiedza, która otwiera możliwości. Początkowa wersja katalogu zawiera 100 zapowiedzi kursów i jedną dostępną lekcję próbną. Uczestnik może przeszukiwać katalog, zachować ulubione lokalnie i wypróbować interaktywny podgląd panelu kursanta.
 
 ## Uruchomienie
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-W lokalnej przeglądarce otwórz `http://localhost:3000`. Zmienne środowiskowe są opcjonalne w trybie lokalnym. Zobacz `.env.example`.
+W lokalnej przeglądarce otwórz `http://localhost:3000`. Zmienne środowiskowe są opcjonalne w trybie lokalnym. Domyślna domena kanoniczna to `https://kursavio.pl`. Zobacz `.env.example`.
 
 ```bash
 npm run lint
@@ -24,7 +24,7 @@ npm run test:e2e
 npm run screenshots
 ```
 
-Playwright domyślnie buduje aplikację i uruchamia własny serwer produkcyjny na porcie 3100. Możesz wskazać uruchomioną aplikację przez `PLAYWRIGHT_BASE_URL` i systemową przeglądarkę przez `PLAYWRIGHT_CHROMIUM`. Zrzuty są zapisywane w [docs/screenshots](docs/screenshots/).
+Playwright domyślnie buduje aplikację i uruchamia własny serwer produkcyjny na porcie 3100. Możesz wskazać uruchomioną aplikację przez `PLAYWRIGHT_BASE_URL` i systemową przeglądarkę przez `PLAYWRIGHT_CHROMIUM`. Aktualne zrzuty są zapisywane w [docs/screenshots/stage-1b](docs/screenshots/stage-1b/).
 
 ## Trasy
 

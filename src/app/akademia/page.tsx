@@ -6,7 +6,7 @@ import { meta } from "@/lib/seo";
 
 export const metadata = meta(
   "O akademii",
-  "Poznaj SkillNova oraz informacje o dostępności kursów, pomocy i planowanych usługach.",
+  "Poznaj Kursavio oraz informacje o dostępności kursów, pomocy i planowanych usługach.",
   "/akademia",
 );
 
@@ -29,7 +29,7 @@ const notices = [
   [
     "certyfikaty",
     "Weryfikacja certyfikatu",
-    "Publiczna weryfikacja zostanie uruchomiona razem z wydawaniem certyfikatów SkillNova.",
+    "Publiczna weryfikacja zostanie uruchomiona razem z wydawaniem certyfikatów Kursavio.",
   ],
   ["newsletter", "Newsletter", "Zapisy otworzymy przed premierą kursów."],
   [
@@ -54,7 +54,7 @@ export default function AboutPage() {
     <article className="section container prose-page">
       <Breadcrumb items={[["O akademii", "/akademia"]]} />
       <span className="eyebrow">Akademia Kompetencji Online</span>
-      <h1>O SkillNova</h1>
+      <h1>O Kursavio</h1>
       <p>
         Tworzymy polską akademię praktycznych kompetencji. Już dziś możesz
         porównać programy szkoleń i{" "}

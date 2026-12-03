@@ -24,7 +24,7 @@ export async function generateMetadata({
   const filters = parseFilters(await searchParams);
   return meta(
     "Katalog kursów online",
-    "Przeglądaj programy kursów SkillNova według kategorii, ceny i poziomu. Wybierz zajęcia dopasowane do Twojego celu.",
+    "Przeglądaj programy kursów Kursavio według kategorii, ceny i poziomu. Wybierz zajęcia dopasowane do Twojego celu.",
     "/kursy",
     { index: Object.keys(filters).length === 0 },
   );
@@ -50,7 +50,7 @@ export default async function Catalog({
         <div className="container">
           <Breadcrumb items={[["Kursy", "/kursy"]]} />
           <span className="eyebrow">
-            <BookOpen size={16} /> Katalog SkillNova
+            <BookOpen size={16} /> Katalog Kursavio
           </span>
           <h1>Kursy online</h1>
           <p>

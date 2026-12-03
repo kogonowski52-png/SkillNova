@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import {
   allCourses,
@@ -114,4 +116,21 @@ describe("katalog", () => {
     );
     expect(allCourses[0].id).toBe("SN-001");
   });
+});
+
+it("mapuje 100 zapowiedzi na 100 odrębnych plików okładek WebP", async () => {
+  const planned = allCourses.filter(
+    (course) => course.status === "coming_soon",
+  );
+  const assetHashes = await Promise.all(
+    planned.map(async ({ slug, cover }) => {
+      expect(cover.asset).toBe(slug);
+      const bytes = await readFile(
+        new URL(`../public/images/courses/${slug}.webp`, import.meta.url),
+      );
+      expect(bytes.toString("ascii", 8, 12)).toBe("WEBP");
+      return createHash("sha256").update(bytes).digest("hex");
+    }),
+  );
+  expect(new Set(assetHashes).size).toBe(planned.length);
 });
