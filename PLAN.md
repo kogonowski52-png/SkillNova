@@ -45,3 +45,7 @@ Kryterium odbioru to działający katalog bez zakupów, czytelne rozróżnienie 
 3. Połączyć istniejące mechanizmy egzaminów, certyfikatów, kont i dostępu z raportami i audytem.
 4. Wdrożyć wersjonowane CMS, blog, dokumenty prawne, zgłoszenia i chronione ustawienia.
 5. Sprawdzić scenariusze na rzeczywistych usługach, produkcyjny Docker i widoki Chromium. Pełny edytor bloków i masowy import przenieść do Etapu 6.
+
+## Etap 7A.1
+
+Cztery kursy Excel przygotowano kolejno jako prywatne wersje robocze. Zawartość opisuje [raport partii](docs/EXCEL_STAGE_7A1.md). Przed publikacją sprawdź działanie odpowiednich wersji Excela, źródła, egzaminy oraz bezpłatne lekcje próbne. Proces wymaga aktywnej recenzji i decyzji właściciela.

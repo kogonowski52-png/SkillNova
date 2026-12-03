@@ -1,10 +1,27 @@
 import { Card, PageTitle, ReadProblem } from "@/components/admin/ui";
 import { JobsTable } from "@/components/studio/jobs";
-import { PackageUpload, RefreshJobs } from "@/components/studio/job-forms";
+import {
+  ApproveBatch,
+  PackageUpload,
+  RefreshJobs,
+} from "@/components/studio/job-forms";
+import { need, obj, str } from "@/lib/admin/data";
+import { can } from "@/lib/admin/access";
 import { studioJobs } from "@/lib/studio/data";
 
 export default async function StudioImport() {
-  const { jobs, failed, worker } = await studioJobs({ kind: "import" });
+  const [{ jobs, failed, worker }, { account, mfa }] = await Promise.all([
+    studioJobs({ kind: "import" }),
+    need("author"),
+  ]);
+  const ready = jobs
+    .filter((job) => job.state === "review" && !obj(job.report).blocking)
+    .map((job) => ({
+      id: str(job.id),
+      digest: str(job.digest),
+      course: str(job.course_id),
+      version: str(job.version),
+    }));
   return (
     <>
       <PageTitle
@@ -19,15 +36,33 @@ export default async function StudioImport() {
           description="Przesłanie i walidacja przygotowują raport. Zatwierdzony import jest wykonywany w tle."
         >
           <div className="adm-card-body">
-            {!worker && (
-              <p className="adm-message adm-info">
-                Worker nie jest skonfigurowany. Raport próbny jest dostępny,
-                wykonanie importu poczeka na konfigurację.
+            {failed ? (
+              <ReadProblem />
+            ) : (
+              <p
+                role="status"
+                className={
+                  worker ? "adm-message adm-info" : "adm-message adm-error"
+                }
+              >
+                {worker
+                  ? "Worker odebrał zadania lub zgłosił gotowość w ciągu ostatnich 90 sekund."
+                  : "Brak sygnału workera od 90 sekund. Możesz przesłać paczkę i sprawdzić raport."}
               </p>
             )}
             <PackageUpload />
           </div>
         </Card>
+        {!failed &&
+          worker &&
+          can(account.role, "publish") &&
+          ready.length > 0 && (
+            <Card title="Zatwierdzanie partii">
+              <div className="adm-card-body">
+                <ApproveBatch jobs={ready} mfa={mfa} />
+              </div>
+            </Card>
+          )}
         <Card title="Kolejka importów">
           <div className="adm-card-body">
             {failed ? <ReadProblem /> : <JobsTable jobs={jobs} />}

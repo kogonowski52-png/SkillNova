@@ -261,35 +261,27 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 - Kategoria i poziom — Excel i Microsoft Office · Arkusze i formuły · podstawowy. Slug `excel-od-podstaw`.
 - Cele — Formatuj i porządkuj tabelę · Stosuj odwołania oraz proste formuły · Przygotuj kontrolowany arkusz wydatków.
-- Program i zakres — 5 modułów, 20 lekcji, około 180 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: budowa pierwszego arkusza od zera · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Formatuj i porządkuj tabelę — Analiza: formatuj i porządkuj tabelę · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Stosuj odwołania oraz proste formuły — Analiza: stosuj odwołania oraz proste formuły · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Przygotuj kontrolowany arkusz wydatków — Analiza: przygotuj kontrolowany arkusz wydatków · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: budowa pierwszego arkusza od zera · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf, wideo. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Excel od podstaw”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
+- Wydanie robocze — `0.2.3`, 7 modułów, 31 lekcji, 465 min. Cena dotychczasowej zapowiedzi 29,99 zł.
+- Program — Pierwsze kroki, formatowanie, formuły, funkcje, praca z danymi, raportowanie i projekt kosztowy.
+- Materiały — 8 ilustracji, 9 plików XLSX, podręcznik, osobne ćwiczenia i quizy.
+- Sprawdziany — 62 pytania końcowe i 31 quizowych. Egzamin losuje 25 pytań przy progu 80%.
+- Zależności — Brak wymaganej znajomości innych kursów. Zapowiedź 0.1.0 wymaga uzgodnienia z rzeczywistą liczbą lekcji i formatami, zwłaszcza wideo.
+- Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i dopuszczenie do publikacji.
+- Źródła — dokumentacja Microsoft i własne scenariusze na syntetycznych danych. Wersję programu oraz aktualność funkcji potwierdzi recenzja.
+
 
 ## SN-017 · Excel średniozaawansowany
 
 - Kategoria i poziom — Excel i Microsoft Office · Arkusze i formuły · sredni. Slug `excel-sredniozaawansowany`.
 - Cele — Łącz dane po kluczach · Buduj reguły walidacji i formatowania · Przygotuj raport do cyklicznej aktualizacji.
-- Program i zakres — 5 modułów, 20 lekcji, około 210 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: tworzenie raportów na uporządkowanych danych · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Łącz dane po kluczach — Analiza: łącz dane po kluczach · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Buduj reguły walidacji i formatowania — Analiza: buduj reguły walidacji i formatowania · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Przygotuj raport do cyklicznej aktualizacji — Analiza: przygotuj raport do cyklicznej aktualizacji · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: tworzenie raportów na uporządkowanych danych · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Excel średniozaawansowany”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-016 „Excel od podstaw”.
+- Wydanie robocze — `0.2.1`, 7 modułów, 30 lekcji, 540 min. Cena dotychczasowej zapowiedzi 39,99 zł.
+- Program — Struktura danych, obliczenia warunkowe, łączenie tabel, walidacja, analiza, raport, projekt sprzedażowy.
+- Materiały — 5 ilustracji, 8 plików XLSX, podręcznik i dane sprzedaży oraz magazynu.
+- Sprawdziany — 60 pytań końcowych i 21 quizowych. Egzamin losuje 25 pytań przy progu 80%.
+- Zależności — Zalecane umiejętności kursu SN-016. Wymaga sprawdzenia formuł i procedury odświeżenia w wybranym Excelu.
+- Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i dopuszczenie do publikacji.
+- Źródła — dokumentacja Microsoft i własne scenariusze na syntetycznych danych. Wersję programu oraz aktualność funkcji potwierdzi recenzja.
+
 
 ## SN-018 · Excel zaawansowany
 
@@ -312,35 +304,27 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 - Kategoria i poziom — Excel i Microsoft Office · Arkusze i formuły · sredni. Slug `formuly-i-funkcje-excel`.
 - Cele — Łącz funkcje logiczne i wyszukiwania · Stosuj funkcje daty i tekstu · Diagnozuj błędy obliczeń.
-- Program i zakres — 5 modułów, 20 lekcji, około 270 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: dobór formuł do problemów biznesowych · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Łącz funkcje logiczne i wyszukiwania — Analiza: łącz funkcje logiczne i wyszukiwania · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Stosuj funkcje daty i tekstu — Analiza: stosuj funkcje daty i tekstu · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Diagnozuj błędy obliczeń — Analiza: diagnozuj błędy obliczeń · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: dobór formuł do problemów biznesowych · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Formuły i funkcje Excel”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-016 „Excel od podstaw”.
+- Wydanie robocze — `0.2.1`, 8 modułów, 26 lekcji, 520 min. Cena dotychczasowej zapowiedzi 39,99 zł.
+- Program — Składnia, matematyka, logika, warunki, tekst, terminy, wyszukiwanie i tablice z projektem rozliczeń.
+- Materiały — 6 ilustracji, 10 plików XLSX, podręcznik i ściąga funkcji.
+- Sprawdziany — 78 pytań końcowych i 24 quizowe. Egzamin losuje 25 pytań przy progu 80%.
+- Zależności — Zalecane umiejętności kursu SN-016. Dla nowoczesnych funkcji Microsoft 365 lub Excel 2021 i nowszy.
+- Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i dopuszczenie do publikacji.
+- Źródła — dokumentacja Microsoft i własne scenariusze na syntetycznych danych. Wersję programu oraz aktualność funkcji potwierdzi recenzja.
+
 
 ## SN-020 · Tabele przestawne
 
 - Kategoria i poziom — Excel i Microsoft Office · Analiza danych · sredni. Slug `tabele-przestawne`.
 - Cele — Przygotuj tabelę źródłową · Grupuj dane i korzystaj z fragmentatorów · Kontroluj sumy i odświeżanie.
-- Program i zakres — 5 modułów, 20 lekcji, około 300 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: podsumowywanie rozbudowanych tabel · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Przygotuj tabelę źródłową — Analiza: przygotuj tabelę źródłową · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Grupuj dane i korzystaj z fragmentatorów — Analiza: grupuj dane i korzystaj z fragmentatorów · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Kontroluj sumy i odświeżanie — Analiza: kontroluj sumy i odświeżanie · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: podsumowywanie rozbudowanych tabel · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf, wideo, pliki. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Tabele przestawne”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-023 „VBA od podstaw”.
+- Wydanie robocze — `0.2.1`, 6 modułów, 23 lekcje, 460 min. Cena dotychczasowej zapowiedzi 39,99 zł.
+- Program — Źródło danych, pola, wartości, grupowanie, raporty i odświeżanie z projektem miesięcznym.
+- Materiały — 5 ilustracji, 6 plików XLSX, podręcznik i CSV z 840 rekordami.
+- Sprawdziany — 69 pytań końcowych i 18 quizowych. Egzamin losuje 25 pytań przy progu 80%.
+- Zależności — Wymagane podstawy tabel, typów i filtrów. Zalecany SN-016. VBA nie jest wymagane. Przed publikacją sprawdź kroki w desktopowym Excelu.
+- Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i dopuszczenie do publikacji.
+- Źródła — dokumentacja Microsoft i własne scenariusze na syntetycznych danych. Wersję programu oraz aktualność funkcji potwierdzi recenzja.
+
 
 ## SN-021 · Wykresy i wizualizacja danych
 

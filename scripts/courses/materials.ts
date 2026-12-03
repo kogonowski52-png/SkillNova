@@ -52,7 +52,45 @@ function starter(main: string) {
   );
   return zip;
 }
-export type SheetCell = string | number | { formula: string; value?: number };
+const allowedFormulaFunctions = new Set([
+  "SUM",
+  "AVERAGE",
+  "MIN",
+  "MAX",
+  "MEDIAN",
+  "COUNT",
+  "COUNTA",
+  "IF",
+  "IFERROR",
+  "AND",
+  "OR",
+  "NOT",
+  "COUNTIF",
+  "COUNTIFS",
+  "SUMIF",
+  "SUMIFS",
+  "AVERAGEIF",
+  "AVERAGEIFS",
+  "SUMPRODUCT",
+  "ROUND",
+  "ABS",
+  "LEFT",
+  "RIGHT",
+  "MID",
+  "LEN",
+  "TRIM",
+  "SUBSTITUTE",
+  "DATE",
+  "YEAR",
+  "MONTH",
+  "DAY",
+  "NETWORKDAYS",
+  "VLOOKUP",
+  "INDEX",
+  "MATCH",
+]);
+export type SheetCell =
+  string | number | { formula: string; value?: number | string };
 export type Sheet = { title: string; rows: SheetCell[][] };
 export function csv(data: SheetCell[][]) {
   return Buffer.from("\uFEFF" + rows(data) + "\r\n");
@@ -102,32 +140,24 @@ export async function makeWorkbook(sheets: Sheet[]) {
               const syntax = text
                 .replace(/"(?:[^"\r\n]|"")*"/gu, '""')
                 .toUpperCase();
-              const allowed = new Set([
-                "SUM",
-                "AVERAGE",
-                "MIN",
-                "MAX",
-                "IF",
-                "COUNTIF",
-                "COUNTIFS",
-                "SUMIF",
-                "SUMIFS",
-                "SUMPRODUCT",
-                "ROUND",
-                "ABS",
-              ]);
               const functions = [
                 ...syntax.matchAll(/([A-Z][A-Z0-9._]*)\s*\(/g),
               ].map(([, name]) => name);
               if (
                 text.length > 140 ||
-                !/^[A-Z0-9_$.:(),<>=+*/ "%-]+$/.test(syntax) ||
-                functions.some((name) => !allowed.has(name))
+                !/^[A-Z0-9_$.:(),<>=+*/ "%&-]+$/.test(syntax) ||
+                functions.some((name) => !allowedFormulaFunctions.has(name))
               )
                 throw new Error(
                   "Formuła nie mieści się w bezpiecznym formacie generatora.",
                 );
-              return `<c r="${id}"${format}><f>${xml(text)}</f><v>${Number.isFinite(value.value) ? value.value : 0}</v></c>`;
+              const cached = value.value;
+              const cachedType = typeof cached === "string" ? ' t="str"' : "";
+              const result =
+                typeof cached === "string" || Number.isFinite(cached)
+                  ? `<v>${xml(String(cached))}</v>`
+                  : "";
+              return `<c r="${id}"${format}${cachedType}><f>${xml(text)}</f>${result}</c>`;
             }
             // Inline strings remain literal even when the cell begins with a formula prefix.
             return `<c r="${id}"${format} t="inlineStr"><is><t xml:space="preserve">${xml(value)}</t></is></c>`;

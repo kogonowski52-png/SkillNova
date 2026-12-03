@@ -141,15 +141,54 @@ function Program({
                                 {lesson.required ? "Wymagana" : "Dodatkowa"}
                               </small>
                             </div>
-                            <Badge
-                              status={
-                                lesson.ready === true ? "ready" : "planned"
-                              }
-                            >
-                              {lesson.ready === true
-                                ? "Treść zapisana"
-                                : "Plan"}
-                            </Badge>
+                            <div className="adm-inline">
+                              <Badge
+                                status={
+                                  lesson.ready === true ? "ready" : "planned"
+                                }
+                              >
+                                {lesson.ready === true
+                                  ? "Treść zapisana"
+                                  : "Plan"}
+                              </Badge>
+                              {Boolean(lesson.slug) &&
+                                !locked &&
+                                program.length > 1 && (
+                                  <Drawer
+                                    title={
+                                      "Przenieś lekcję: " + str(lesson.title)
+                                    }
+                                    button="Przenieś"
+                                  >
+                                    <StudioForm
+                                      mode="relocate"
+                                      label="Przenieś do modułu"
+                                    >
+                                      <Hidden
+                                        values={{
+                                          ...values,
+                                          lesson: str(lesson.slug),
+                                        }}
+                                      />
+                                      <Select
+                                        name="destination"
+                                        label="Moduł docelowy"
+                                        required
+                                        options={program
+                                          .filter(
+                                            (entry) =>
+                                              num(entry.number) !==
+                                              moduleNumber,
+                                          )
+                                          .map((entry) => [
+                                            String(num(entry.number)),
+                                            str(entry.title),
+                                          ])}
+                                      />
+                                    </StudioForm>
+                                  </Drawer>
+                                )}
+                            </div>
                             {!lesson.slug && !locked && (
                               <Link
                                 className="adm-text-link"

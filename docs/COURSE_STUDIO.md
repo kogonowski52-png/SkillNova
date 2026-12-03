@@ -16,3 +16,5 @@ Studio jest dostępne w **Administracja → Akademia → Studio Kursów** dla re
 Parametr `wersja` przypina robocze wydanie. Zmiana kolejności w module zachowuje identyfikatory lekcji. Edytor używa 33 bloków LMS i siedmiu trybów ćwiczeń. Zapis po przerwie w pisaniu, cofanie i ponawianie działają na dokumencie lekcji. Konflikt rewizji wymaga odświeżenia aktualnego stanu. Historia przechowuje do 40 rewizji. Przywrócenie zapisuje kolejną rewizję.
 
 Zobacz [produkcję](COURSE_PRODUCTION.md), [import dla właściciela](COURSE_IMPORT.md) i [wdrożenie workera](CONTENT_WORKER.md).
+
+W roboczym programie wybierz **Przenieś** przy lekcji i wskaż moduł docelowy. Adres i UUID lekcji oraz identyfikatory plików zostają zachowane. Treść, materiały, historia i uwagi podążają za lekcją, a recenzja wraca do przygotowania. Lekcja z przypisanym quizem wymaga najpierw dostosowania tego powiązania w edytorze egzaminów. Widok `/produkcja` obejmuje nowe mierniki dla całej kategorii, niezależnie od paginacji kolejki.

@@ -24,3 +24,5 @@ Etap 5 rozbudowuje narzędzia właściciela, przygotowanie do publikacji, biblio
 ## Produkcja treści po uruchomieniu Studia
 
 Dalsze sesje mogą przygotować kolejne wydania zapowiedzi według [kart 100 kursów](COURSE_PRODUCTION_PLAN.md). Każda partia przechodzi przez prywatną walidację, ćwiczenia, pomiar jakości oraz recenzję. Sprzedaż, płatności i decyzja o publikacji pozostają odrębnymi pracami.
+
+Partia Excel 7A.1 obejmuje SN-016, SN-017, SN-019 i SN-020. Wydania robocze są gotowe do niezależnego sprawdzenia. Ważne etapy przed publikacją to zgodność stron z materiałami, próby w aplikacji Microsoft Excel, konfiguracja egzaminu i decyzja o udostępnieniu. [Raport partii](EXCEL_STAGE_7A1.md)

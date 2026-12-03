@@ -23,11 +23,15 @@ export type StudioState = {
   conflict?: boolean;
 };
 const explanation: Record<string, string> = {
+  studio_move_assessment:
+    "Najpierw dostosuj przypisanie quizu tej lekcji w edytorze egzaminów.",
+  studio_move_module_full: "Moduł docelowy zawiera już 120 lekcji.",
   studio_invalid_document:
     "Sprawdź zawartość lekcji i pliki przypisane do tej pozycji.",
   studio_stale_package:
     "Docelowa wersja zmieniła się od sprawdzenia paczki. Utwórz nowy raport próbny.",
-  studio_worker_unavailable: "Worker treści nie jest skonfigurowany.",
+  studio_worker_unavailable:
+    "Brak odpowiedzi workera treści w ciągu ostatnich 90 sekund.",
 };
 const feedback = (message: string, code: string): StudioState => ({
   error: explanation[message] ?? messageFor(message, code),
@@ -71,6 +75,7 @@ export async function saveStudioLesson(input: unknown): Promise<StudioState> {
 
 const operations = [
   "module",
+  "relocate",
   "lesson",
   "duplicate",
   "restore",
@@ -136,6 +141,30 @@ export async function studioForm(
   if (operation === "source" && typeof payload.lessons === "string")
     payload.lessons = payload.lessons.split(/\s+/).filter(Boolean);
   if (operation === "assign") payload.update = payload.update === "on";
+  if (operation === "relocate") {
+    const details = z
+      .object({
+        course: courseId,
+        version: studioVersion,
+        lesson: lmsSlug,
+        destination: z.coerce.number().int().min(1).max(100),
+        revision: z.coerce.number().int().min(0),
+      })
+      .safeParse(payload);
+    if (!details.success)
+      return { error: "Sprawdź lekcję, wydanie i moduł docelowy." };
+    const { course, version, lesson, destination, revision } = details.data;
+    const moved = await db.rpc("studio_move_lesson", {
+      target: course,
+      edition: version,
+      lesson_slug: lesson,
+      destination,
+      expected: revision,
+    });
+    if (moved.error) return feedback(moved.error.message, moved.error.code);
+    revalidatePath(teachingPath(course, "program"), "page");
+    return { notice: "Lekcja została przeniesiona." };
+  }
   const result = await db.rpc("studio_write", { operation, payload });
   if (result.error) return feedback(result.error.message, result.error.code);
   revalidatePath("/administracja/studio", "layout");
@@ -268,5 +297,43 @@ export async function studioJobForm(
       operation === "handbook"
         ? "Zlecono generowanie. Odśwież listę, aby sprawdzić wynik."
         : "Zapisano stan zadania.",
+  };
+}
+
+export async function enqueueStudioBatch(
+  _state: StudioState,
+  form: FormData,
+): Promise<StudioState> {
+  if (!(await sameOrigin())) return { error: "Odśwież formularz." };
+  const { db, account, mfa } = await getAdmin();
+  if (!can(account.role, "publish") || !mfa)
+    return {
+      error: "Zatwierdzenie partii wymaga uprawnienia i aktywnego MFA.",
+    };
+  if (form.get("confirmed") !== "on")
+    return { error: "Potwierdź sprawdzenie zaznaczonych raportów." };
+  const parsed = z
+    .array(
+      z
+        .string()
+        .regex(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}:[0-9a-f]{64}$/),
+    )
+    .min(1)
+    .max(12)
+    .safeParse(form.getAll("job"));
+  if (!parsed.success)
+    return { error: "Wybierz od 1 do 12 zweryfikowanych raportów." };
+  const selection = parsed.data.map((value) => {
+    const [id, digest] = value.split(":");
+    return { id, digest };
+  });
+  const result = await db.rpc("studio_batch_enqueue", { selection });
+  if (result.error) return feedback(result.error.message, result.error.code);
+  revalidatePath("/administracja/studio/import");
+  return {
+    notice:
+      result.data === 1
+        ? "Dodano do kolejki 1 paczkę."
+        : `Dodano do kolejki ${result.data} paczek.`,
   };
 }

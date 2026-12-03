@@ -1,5 +1,13 @@
 # Postęp projektu
 
+## Etap 7A.1 · Cztery kursy Excel · 3 grudnia 2026
+
+Do lokalnego Studia trafiły cztery prywatne szkice. Excel od podstaw (SN-016, `0.2.3`) przeszedł audyt wszystkich 31 lekcji. Excel średniozaawansowany (SN-017), Formuły i funkcje Excel (SN-019) i Tabele przestawne (SN-020) mają wydania `0.2.1`. Partia zawiera 110 lekcji z ćwiczeniami oraz projekt w każdym kursie. Zweryfikowano dane w 33 skoroszytach i wkład do 217 stron podręczników. Wszystkie wydania oczekują na niezależną recenzję, w tym test w desktopowym Excelu. W katalogu są cztery zapowiedzi z dotychczasowymi cenami. [Raport produkcji kursów Excel](docs/EXCEL_STAGE_7A1.md)
+
+Studio udostępnia przenoszenie lekcji wraz z materiałami i historią w obrębie prywatnego wydania, generatory XLSX, CSV, DOCX i PPTX, zatwierdzenie partii importu z MFA oraz raport produkcji według kategorii. Osobny obraz workera działa pod użytkownikiem `node`. Worker wznowił zadanie po wygaśnięciu dzierżawy i wygenerował podręczniki. Strona importu pokazuje ostatni sygnał, a zapytanie operatorskie podaje metryki kolejki bez danych kursu. [Instrukcja workera](docs/CONTENT_WORKER.md)
+
+Kontrola objęła lint, TypeScript, build Next.js, 30 testów Vitest, 12 testów Chromium i 26 testów integracji Supabase. Przygotowano prywatne archiwum odbiorcze z kopiami Etapu 6 oraz materiałami i zrzutami czterech wydań. [Zrzut demonstracyjny](docs/screenshots/stage-7a.1/)
+
 ## Etap 6 · Kursavio Studio · 3 grudnia 2026
 
 Studio rozszerza administrację i LMS o pulpit produkcji, tablicę, kreator szkicu, program, zadania, źródła, recenzję, 33 typy bloków oraz siedem mechanik ćwiczeń. Edytor zapisuje szkic z kontrolą rewizji, obsługuje podgląd w trzech szerokościach i przywraca treści jako kolejną rewizję. Zmiana kolejności lekcji w module zachowuje ich klucze. Materiały i banki pozostają prywatne. Produkcyjna publikacja nadal wymaga niezależnej akceptacji i przejścia bramki gotowości.

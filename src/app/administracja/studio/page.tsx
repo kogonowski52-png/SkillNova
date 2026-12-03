@@ -189,6 +189,9 @@ export default async function StudioDashboard({
         <LinkButton href={studioPath("szablony")} secondary>
           Szablony
         </LinkButton>
+        <LinkButton href={studioPath("narzedzia")} secondary>
+          Generatory materiałów
+        </LinkButton>
       </div>
       {response.failed ? (
         <ReadProblem />

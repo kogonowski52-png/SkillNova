@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FileArchive, RefreshCw, Shield } from "lucide-react";
 import { Check, Hidden, Select, Status } from "@/components/admin/forms";
-import { studioJobForm } from "@/lib/studio/actions";
+import { enqueueStudioBatch, studioJobForm } from "@/lib/studio/actions";
 
 export function JobForm({
   operation,
@@ -256,5 +256,52 @@ export function PackageUpload() {
         </div>
       ))}
     </div>
+  );
+}
+
+export function ApproveBatch({
+  jobs,
+  mfa,
+}: {
+  jobs: { id: string; digest: string; course: string; version: string }[];
+  mfa: boolean;
+}) {
+  const [state, action, pending] = useActionState(enqueueStudioBatch, {});
+  if (!jobs.length) return null;
+  if (!mfa)
+    return (
+      <Link className="adm-button adm-secondary" href="/administracja/mfa">
+        Potwierdź MFA przed zatwierdzeniem partii
+      </Link>
+    );
+  return (
+    <form className="adm-form adm-form-stack" action={action}>
+      <fieldset className="studio-fieldset">
+        <legend>Wybierz maksymalnie 12 sprawdzonych paczek</legend>
+        {jobs.map(({ id, digest, course, version }) => (
+          <label key={id} className="adm-check">
+            <input type="checkbox" name="job" value={id + ":" + digest} />
+            <span>
+              <Link href={"/administracja/studio/import/" + id}>
+                {course} · {version}
+              </Link>
+              <br />
+              <code className="studio-hash">{digest}</code>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <Check
+        name="confirmed"
+        label="Potwierdzam sprawdzenie wszystkich zaznaczonych raportów"
+        required
+      />
+      <div className="adm-form-end">
+        <button className="adm-button" type="submit" disabled={pending}>
+          {pending ? "Zatwierdzam…" : "Zatwierdź zaznaczone szkice"}
+        </button>
+        <Status state={state} />
+      </div>
+    </form>
   );
 }

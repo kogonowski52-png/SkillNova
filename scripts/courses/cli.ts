@@ -15,7 +15,7 @@ import { sha256 } from "@/lib/studio/archive";
 import { inspectPackage } from "@/lib/studio/inspect";
 import type { Database } from "@/lib/supabase/database";
 import { renderBook, type PressStyle } from "./book";
-import { csv, makeDocument, makePresentation, makeWorkbook } from "./materials";
+import { materialFiles } from "@/lib/studio/material-spec";
 
 const asJson = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
 const load = async (path: string) =>
@@ -218,89 +218,14 @@ async function book(
   return { pages: pdf.pages, bytes: pdf.bytes.length };
 }
 
-const cell = z.union([
-  z.string().max(2500),
-  z.number().finite(),
-  z
-    .object({
-      formula: z.string().max(500),
-      value: z.number().finite().optional(),
-    })
-    .strict(),
-]);
-const rows = z.array(z.array(cell).max(64)).max(5000);
-const buildSpec = z
-  .object({
-    workbooks: z
-      .array(
-        z.object({
-          name: z.string(),
-          sheets: z.array(z.object({ title: z.string(), rows })).max(30),
-        }),
-      )
-      .max(25)
-      .default([]),
-    csv: z
-      .array(z.object({ name: z.string(), rows }))
-      .max(20)
-      .default([]),
-    documents: z
-      .array(
-        z.object({
-          name: z.string(),
-          title: z.string(),
-          sections: z.array(
-            z.object({
-              title: z.string(),
-              paragraphs: z.array(z.string()),
-              table: z.array(z.array(z.string())).optional(),
-            }),
-          ),
-        }),
-      )
-      .max(20)
-      .default([]),
-    slides: z
-      .array(
-        z.object({
-          name: z.string(),
-          title: z.string(),
-          slides: z.array(
-            z.object({ title: z.string(), lines: z.array(z.string()) }),
-          ),
-        }),
-      )
-      .max(20)
-      .default([]),
-  })
-  .strict();
 async function generate(file: string, dir: string) {
-  const config = buildSpec.parse(await load(file));
+  const files = materialFiles(await load(file));
   const outputs: string[] = [];
-  async function save(name: string, ext: string, data: Buffer) {
-    const path = name + "." + ext;
-    if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(name))
-      throw new Error("Niedozwolona nazwa materiału.");
-    await writeFile(join(dir, path), data, { mode: 0o600, flag: "wx" });
-    outputs.push(path);
-  }
   await mkdir(dir, { recursive: true, mode: 0o700 });
-  for (const entry of config.workbooks)
-    await save(entry.name, "xlsx", await makeWorkbook(entry.sheets));
-  for (const entry of config.csv)
-    await save(entry.name, "csv", csv(entry.rows));
-  for (const entry of config.documents)
-    await save(
-      entry.name,
-      "docx",
-      await makeDocument(entry.title, entry.sections),
-    );
-  for (const entry of config.slides)
-    await save(
-      entry.name,
-      "pptx",
-      await makePresentation(entry.title, entry.slides),
-    );
+  for await (const { name, bytes } of files) {
+    await writeFile(join(dir, name), bytes, { mode: 0o600, flag: "wx" });
+    outputs.push(name);
+  }
   return outputs;
 }
 

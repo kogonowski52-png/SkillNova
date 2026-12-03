@@ -1,12 +1,34 @@
+FROM scratch AS npm_cache
+
+FROM node:24-bookworm-slim AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+ARG KURSAVIO_NPM_OFFLINE=false
+RUN --mount=type=bind,from=npm_cache,target=/root/.npm/_cacache,rw \
+    --mount=type=secret,id=npm_ca \
+    if [ -f /run/secrets/npm_ca ]; then \
+      export NPM_CONFIG_CAFILE=/run/secrets/npm_ca; \
+    fi; \
+    npm ci --offline="$KURSAVIO_NPM_OFFLINE" --no-audit --no-fund
+
+FROM deps AS bundle
+RUN --mount=type=bind,source=.,target=/source \
+    mkdir -p /worker/node_modules \
+    && NODE_PATH=/app/node_modules ./node_modules/.bin/esbuild /source/scripts/courses/worker.ts \
+      --bundle --platform=node --target=node24 --format=cjs --tsconfig=/source/tsconfig.json \
+      --alias:@playwright/test=playwright-core --external:playwright-core --outfile=/worker/worker.cjs \
+    && cp -R node_modules/playwright-core /worker/node_modules/ \
+    && mkdir -p /worker/public \
+    && cp -R /source/public/brand /source/public/fonts /source/public/images /worker/public/
+
 FROM node:24-bookworm-slim
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends chromium fonts-liberation ca-certificates && rm -rf /var/lib/apt/lists/*
-COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
-COPY --chown=node:node scripts ./scripts
-COPY --chown=node:node src ./src
-COPY --chown=node:node public ./public
-COPY --chown=node:node tsconfig.json ./
-ENV PLAYWRIGHT_CHROMIUM=/usr/bin/chromium NEXT_TELEMETRY_DISABLED=1
+RUN --mount=type=bind,from=bundle,source=/worker,target=/worker \
+    apt-get update \
+    && apt-get install -y --no-install-recommends chromium-headless-shell fonts-liberation ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && cp -R /worker/. /app \
+    && chmod -R a+rX /app/public
+ENV PLAYWRIGHT_CHROMIUM=/usr/bin/chromium-headless-shell NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production
 USER node
-CMD ["npm","run","courses:worker"]
+ENTRYPOINT ["node", "/app/worker.cjs"]

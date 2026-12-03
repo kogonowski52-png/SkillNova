@@ -36,6 +36,11 @@ export default defineConfig({
       use: { trace: "off" },
     },
     {
+      name: "stage7-screenshots",
+      testMatch: "**/stage7.capture.ts",
+      use: { reducedMotion: "reduce", trace: "off" },
+    },
+    {
       name: "stage6-screenshots",
       testMatch: "**/stage6.capture.ts",
       use: { reducedMotion: "reduce", trace: "off" },

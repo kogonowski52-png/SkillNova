@@ -6,11 +6,13 @@ import {
   ReadProblem,
   Table,
 } from "@/components/admin/ui";
-import { list, num, obj, str } from "@/lib/admin/data";
+import { list, need, num, obj, str } from "@/lib/admin/data";
 import { studioPath, studioRead, teachingPath } from "@/lib/studio/data";
 
 export default async function Production() {
   const response = await studioRead("catalog");
+  const { db } = await need("author");
+  const categories = await db.rpc("studio_production_categories", {});
   const payload = obj(response.data);
   return (
     <>
@@ -24,18 +26,24 @@ export default async function Production() {
           </LinkButton>
         }
       />
-      {response.failed ? (
+      {response.failed || categories.error ? (
         <ReadProblem />
       ) : (
         <div className="adm-stack">
           <Card title="Kategorie">
             <Table
               caption="Stan kategorii"
-              rows={list(payload.categories)}
-              keyOf={(row) => str(row.category)}
+              rows={list(categories.data)}
+              keyOf={(row) => str(row.id)}
               columns={[
-                { title: "Kategoria", cell: (row) => str(row.category_name) },
-                { title: "Zaplanowane rekordy", cell: (row) => num(row.total) },
+                { title: "Kategoria", cell: (row) => str(row.name) },
+                { title: "Kursy", cell: (row) => num(row.total) },
+                {
+                  title: "Kursy z treścią",
+                  cell: (row) => num(row.with_content),
+                },
+                { title: "Lekcje z treścią", cell: (row) => num(row.written) },
+                { title: "W recenzji", cell: (row) => num(row.pending_review) },
                 {
                   title: "Zatwierdzone i opublikowane",
                   cell: (row) => num(row.ready),
