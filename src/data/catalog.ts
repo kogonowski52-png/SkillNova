@@ -28,7 +28,6 @@ const aud = [
   "Osoby, które chcą świadomie rozwijać swoje nawyki zawodowe",
   "Osoby planujące kolejny krok zawodowy",
 ];
-const freePlans = new Set([1, 16, 31, 46, 61, 71, 91, 96]);
 const expert = new Set([66, 67, 81, 83, 84]);
 const medium = new Set([
   2, 3, 5, 6, 9, 10, 12, 13, 14, 17, 19, 20, 21, 22, 27, 30, 32, 35, 36, 37, 41,
@@ -118,6 +117,8 @@ const plannedCourses = categories.flatMap((category, categoryIndex) =>
           ],
         },
       ];
+      const minutes =
+        180 + (id % 8) * 30 + (level === "zaawansowany" ? 120 : 0);
       return {
         id: `SN-${String(id).padStart(3, "0")}`,
         slug: toSlug(title),
@@ -129,13 +130,11 @@ const plannedCourses = categories.flatMap((category, categoryIndex) =>
         category: category.id,
         subject,
         level,
-        price: freePlans.has(id)
-          ? pricing.free
-          : level === "zaawansowany"
-            ? pricing.extended[i % 2]
-            : id % 7 === 0
-              ? pricing.mini[i % 2]
-              : pricing.standard[i % 2],
+        access: "paid",
+        price:
+          level === "zaawansowany"
+            ? pricing.extended[minutes >= 420 ? 1 : 0]
+            : pricing.standard[level === "sredni" ? 1 : 0],
         goals,
         audience: [aud[categoryIndex]],
         prerequisites:
@@ -148,7 +147,7 @@ const plannedCourses = categories.flatMap((category, categoryIndex) =>
           (count, module) => count + module.lessons.length,
           0,
         ),
-        minutes: 180 + (id % 8) * 30 + (level === "zaawansowany" ? 120 : 0),
+        minutes,
         formats: [
           "tekst",
           "cwiczenia",
@@ -195,6 +194,7 @@ const sampleCourse = {
   subject: "Modele językowe",
   level: "podstawowy",
   price: pricing.free,
+  access: "public_sample",
   goals: [
     "Zapisz cel, kontekst i oczekiwany format",
     "Sprawdź, czy odpowiedź opiera się na podanych danych",

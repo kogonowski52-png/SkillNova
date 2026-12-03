@@ -15,22 +15,16 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { CourseCard, CourseCover, coverSource } from "@/components/course-card";
 import { Accordion, SectionIntro } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { findCourse, publicCourses } from "@/data/catalog";
+import { catalogReader, getCatalog } from "@/lib/catalog";
 import { categoryStyle } from "@/components/category-visual";
-import { categoryById } from "@/data/categories";
-import { bundles } from "@/data/offers";
 import { duration, formats, levels, priceLabel } from "@/domain/course";
 import { meta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
-export function generateStaticParams() {
-  return publicCourses.map(({ slug }) => ({ slug }));
-}
-export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const course = findCourse(slug);
+  const course = await catalogReader.findBySlug(slug);
   if (!course) notFound();
   return meta(course.seo.title, course.seo.description, `/kursy/${slug}`, {
     index: course.status === "published",
@@ -40,9 +34,11 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CoursePage({ params }: Props) {
   const { slug } = await params;
-  const course = findCourse(slug);
+  const course = await catalogReader.findBySlug(slug);
   if (!course) notFound();
-  const published = course.status === "published";
+  const { courses: publicCourses, categoryById, bundles } = await getCatalog();
+  const published =
+    course.status === "published" && course.access === "public_sample";
   const category = categoryById[course.category];
   const related = publicCourses
     .filter((item) => item.category === course.category && item.slug !== slug)

@@ -13,15 +13,16 @@ import { categoryStyle } from "@/components/category-visual";
 import { CourseCard, CourseCover, coverSource } from "@/components/course-card";
 import { SectionIntro } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { publicCourses } from "@/data/catalog";
-import { categoryById } from "@/data/categories";
+import { getCatalog } from "@/lib/catalog";
 import { getOfferType } from "@/lib/offer-pages";
 import { meta } from "@/lib/seo";
 import type { OfferType } from "@/data/offers";
 import { courseCountLabel, priceLabel } from "@/domain/course";
 
-export function offerMetadata(oferta: OfferType, slug: string) {
-  const offer = getOfferType(oferta).offers.find((item) => item.slug === slug);
+export async function offerMetadata(oferta: OfferType, slug: string) {
+  const offer = (await getOfferType(oferta)).offers.find(
+    (item) => item.slug === slug,
+  );
   if (!offer) notFound();
   return meta(
     offer.title,
@@ -34,19 +35,21 @@ export function offerMetadata(oferta: OfferType, slug: string) {
   );
 }
 
-export function OfferPage({
+export async function OfferPage({
   oferta,
   slug,
 }: {
   oferta: OfferType;
   slug: string;
 }) {
-  const { title, offers, type } = getOfferType(oferta);
+  const { title, offers, type } = await getOfferType(oferta);
+  const { courses: publicCourses, categoryById } = await getCatalog();
   const offer = offers.find((item) => item.slug === slug);
   if (!offer) notFound();
   const courses = offer.courses.flatMap((id) =>
     publicCourses.filter((course) => Number(course.id.slice(3)) === id),
   );
+  if (!categoryById[offer.category]) notFound();
   const isPath = type === "sciezki";
   return (
     <>

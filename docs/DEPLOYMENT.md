@@ -37,3 +37,7 @@ docker build --network=none \
   --build-arg KURSAVIO_NPM_OFFLINE=true \
   -t kursavio .
 ```
+
+## Runtime Etapu 2
+
+Przekaż serwerowi konfigurację z [SUPABASE_SETUP.md](SUPABASE_SETUP.md) przez sekrety usługi lub plik środowiskowy poza repozytorium. Obraz korzysta z katalogu i Auth po uruchomieniu, bez przekazywania kluczy do kompilacji i bez publicznego klucza serwerowego. Ustaw proxy HTTPS na origin autoryzacji i ogranicz logowanie do metadanych żądań. Bez Supabase produkcja pokazuje komunikat o niedostępności. W izolowanych testach użyj jawnego trybu `KURSAVIO_CATALOG_MODE=demo` lub testowego projektu Supabase.

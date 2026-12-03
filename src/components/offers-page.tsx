@@ -6,8 +6,8 @@ import { OfferCard, SectionIntro } from "@/components/sections";
 import { getOfferType } from "@/lib/offer-pages";
 import type { OfferType } from "@/data/offers";
 
-export function OffersPage({ oferta }: { oferta: OfferType }) {
-  const { type, offers, title, description } = getOfferType(oferta);
+export async function OffersPage({ oferta }: { oferta: OfferType }) {
+  const { type, offers, title, description } = await getOfferType(oferta);
   const isPath = type === "sciezki";
   const Icon = isPath ? Compass : Layers3;
   return (

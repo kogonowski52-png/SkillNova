@@ -135,6 +135,7 @@ test("ulubione działają lokalnie po odświeżeniu i można je usunąć", async
     });
   }).toPass();
   await page.getByRole("link", { name: "Ulubione kursy" }).click();
+  await expect(page).toHaveURL(/\/ulubione$/);
   await expect(
     page.getByRole("link", { name: "ChatGPT od podstaw", exact: true }),
   ).toBeVisible();
@@ -149,7 +150,7 @@ test("ulubione działają lokalnie po odświeżeniu i można je usunąć", async
 test("panel demo obsługuje podgląd postępu, notatek, quizu i trybu skupienia", async ({
   page,
 }) => {
-  await page.goto("/panel");
+  await page.goto("/panel-demo");
   await expect(page.getByText("Demonstracja", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Oznacz jako ukończoną" }).click();
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "2");
@@ -247,7 +248,7 @@ test("Kursavio ma kanoniczną domenę, nowy znak oraz czytelną zapowiedź ofert
     name: "Cena i dostęp do kursu",
   });
   await expect(price).toContainText("Planowana cena kursu");
-  await expect(price).toContainText(/0\s+zł/);
+  await expect(price).toContainText(/29,99\s+zł/);
   await expect(
     price.getByRole("button", { name: "Zakup niedostępny" }),
   ).toBeDisabled();
@@ -308,5 +309,17 @@ test("na małych ekranach cena jest przed opisem kursu i pakietu", async ({
       ).toBeLessThanOrEqual(width);
       expect((await price.boundingBox())?.y).toBeLessThan(580);
     }
+  }
+});
+
+test("bez sesji panel i administracja kierują do logowania", async ({
+  page,
+}) => {
+  for (const path of ["/panel", "/panel/ustawienia", "/administracja"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/logowanie\?dalej=/);
+    await expect(
+      page.getByRole("heading", { name: "Zaloguj się", exact: true }),
+    ).toBeVisible();
   }
 });

@@ -1,7 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Heart, ShoppingBag } from "lucide-react";
-import { categories } from "@/data/categories";
-import { featuredCourses, publicCourses } from "@/data/catalog";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  Heart,
+  ShoppingBag,
+} from "lucide-react";
+import { getCatalog } from "@/lib/catalog";
+import { getAccount, mayAdminister } from "@/lib/auth/session";
+import { signOut } from "@/lib/auth/actions";
 import { normalize } from "@/domain/text";
 import { Brand } from "./brand";
 import { CategoryIcon, categoryStyle } from "./category-visual";
@@ -17,13 +24,28 @@ const navigation = [
   ["Dla firm", "/akademia#dla-firm"],
 ];
 
-const searchItems = publicCourses.map(({ title, slug, tags }) => ({
-  title,
-  slug,
-  terms: normalize([title, ...tags].join(" ")),
-}));
-
-export function SiteHeader() {
+export async function SiteHeader() {
+  const [{ categories, courses, featured: featuredCourses }, account] =
+    await Promise.all([getCatalog(), getAccount()]);
+  const searchItems = courses.map(({ title, slug, tags }) => ({
+    title,
+    slug,
+    terms: normalize([title, ...tags].join(" ")),
+  }));
+  const accountLinks = (
+    <>
+      <Link href="/panel">Pulpit</Link>
+      <Link href="/panel/kursy">Moje kursy</Link>
+      <Link href="/ulubione">Ulubione</Link>
+      <Link href="/panel/ustawienia">Ustawienia konta</Link>
+      {account && mayAdminister(account.role) && (
+        <Link href="/administracja">Administracja</Link>
+      )}
+      <form action={signOut}>
+        <button type="submit">Wyloguj się</button>
+      </form>
+    </>
+  );
   return (
     <header className="site-header">
       <a className="skip-link" href="#tresc">
@@ -47,14 +69,29 @@ export function SiteHeader() {
           >
             <Heart size={21} />
           </Link>
-          <Link className="login-link" href="/akademia#konto">
-            Konto · w planie
-          </Link>
-          <Button asChild className="header-join">
-            <Link href="/kursy/pierwsze-polecenie-dla-ai/lekcja">
-              Wypróbuj lekcję
-            </Link>
-          </Button>
+          {account ? (
+            <details className="header-account">
+              <summary aria-label="Otwórz menu konta">
+                <span className="account-avatar" aria-hidden="true">
+                  {Array.from(
+                    account.profile.first_name.trim(),
+                  )[0]?.toLocaleUpperCase("pl") || "K"}
+                </span>
+                <span>Moje konto</span>
+                <ChevronDown size={16} />
+              </summary>
+              <nav aria-label="Nawigacja profilu">{accountLinks}</nav>
+            </details>
+          ) : (
+            <>
+              <Link className="login-link" href="/logowanie">
+                Zaloguj się
+              </Link>
+              <Button asChild className="header-join">
+                <Link href="/rejestracja">Załóż konto</Link>
+              </Button>
+            </>
+          )}
         </div>
         <MenuDisclosure mobile>
           <nav aria-label="Nawigacja mobilna">
@@ -64,10 +101,16 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link href="/#kategorie">Kategorie</Link>
-            <Link href="/panel">Panel demo</Link>
             <Link href="/akademia#zakupy">Koszyk</Link>
-            <Link href="/ulubione">Ulubione</Link>
-            <Link href="/akademia#konto">Konta · w planie</Link>
+            {account ? (
+              accountLinks
+            ) : (
+              <>
+                <Link href="/ulubione">Ulubione</Link>
+                <Link href="/logowanie">Zaloguj się</Link>
+                <Link href="/rejestracja">Załóż konto</Link>
+              </>
+            )}
           </nav>
         </MenuDisclosure>
       </div>

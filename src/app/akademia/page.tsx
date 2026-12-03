@@ -19,7 +19,7 @@ const notices = [
   [
     "konto",
     "Logowanie i rejestracja",
-    "Konta zostaną uruchomione w kolejnym etapie. Darmowa lekcja jest dostępna bez rejestracji.",
+    "Sprawdź dostępność rejestracji i logowania w nagłówku serwisu. Darmowa lekcja jest dostępna bez rejestracji.",
   ],
   [
     "zakupy",

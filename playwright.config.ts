@@ -17,13 +17,23 @@ export default defineConfig({
     ? undefined
     : {
         command: "npm run build && npm start",
-        env: { PORT: "3100" },
+        env: { PORT: "3100", KURSAVIO_CATALOG_MODE: "demo" },
         url: baseURL,
         timeout: 60_000,
         reuseExistingServer: !process.env.CI,
       },
   projects: [
-    { name: "functional", testMatch: "**/*.e2e.ts" },
+    { name: "functional", testMatch: "**/site.e2e.ts" },
+    {
+      name: "supabase",
+      testMatch: "**/supabase.e2e.ts",
+      use: { trace: "off" },
+    },
+    {
+      name: "stage2-screenshots",
+      testMatch: "**/stage2.capture.ts",
+      use: { reducedMotion: "reduce", trace: "off" },
+    },
     {
       name: "screenshots",
       testMatch: "**/*.screenshots.ts",

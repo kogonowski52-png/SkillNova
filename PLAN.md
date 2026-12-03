@@ -16,3 +16,10 @@ Kryterium odbioru to działający katalog bez zakupów, czytelne rozróżnienie 
 3. Przygotować i wizualnie sprawdzić własne okładki dla 100 zapowiedzi.
 4. Zapisać 11 zrzutów w `docs/screenshots/stage-1b/` i zweryfikować nową wersję w testach.
 5. Udokumentować założenia dla przyszłych adapterów Autopay i HotPay z uwzględnieniem warunków prowadzenia działalności nierejestrowanej.
+
+## Etap 2
+
+1. Wdrożyć migracje katalogu, kont i dostępu. Przenieść dane idempotentnie i skorygować ceny.
+2. Uruchomić sesję Supabase, potwierdzenia poczty, rejestrację, logowanie i reset. Utrzymać blokadę rejestracji bez zatwierdzonych dokumentów.
+3. Udostępnić panel konta, lokalną i serwerową listę ulubionych, obsługę ról i prywatnych materiałów.
+4. Sprawdzić polityki na PostgreSQL i API, uruchomić testy przeglądarkowe, zrzuty oraz test obrazu Docker.

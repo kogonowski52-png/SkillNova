@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { categories } from "../data/categories";
 
 export const levels = {
   podstawowy: "Podstawowy",
@@ -31,9 +30,10 @@ export const courseSchema = z
     title: name,
     summary: name,
     description: name,
-    category: z.enum(categories.map(({ id }) => id)),
+    category: slugSchema,
     subject: name,
     level: z.enum(["podstawowy", "sredni", "zaawansowany"]),
+    access: z.enum(["public_sample", "account_free", "paid"]).optional(),
     price: z.number().int().nonnegative(),
     goals: z.array(name).min(1),
     audience: z.array(name).min(1),
@@ -75,17 +75,6 @@ export const courseSchema = z
   })
   .strict()
   .superRefine((course, ctx) => {
-    const category = categories.find(({ id }) => id === course.category);
-    if (
-      !category ||
-      !category.subjects.some((subject) => subject === course.subject)
-    ) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["subject"],
-        message: "Podkategoria musi należeć do kategorii kursu.",
-      });
-    }
     if (
       course.moduleCount !== course.modules.length ||
       course.lessonCount !==

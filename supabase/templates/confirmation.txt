@@ -1,0 +1,11 @@
+Kursavio
+Akademia Kompetencji Online
+
+Potwierdź swój adres e-mail
+
+Kliknij poniżej, aby potwierdzić adres użyty przy rejestracji w Kursavio.
+
+Potwierdź adres
+{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=signup
+
+Jeśli ta wiadomość Cię nie dotyczy, możesz ją zignorować.

@@ -2,7 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { findCourse, sampleLesson } from "@/data/catalog";
+import {
+  catalogReader,
+  getPublicSample,
+  getEntitledLesson,
+} from "@/lib/catalog";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta(
@@ -11,10 +15,6 @@ export const metadata = meta(
   "/kursy/pierwsze-polecenie-dla-ai/lekcja",
   { index: false },
 );
-export function generateStaticParams() {
-  return [{ slug: "pierwsze-polecenie-dla-ai" }];
-}
-export const dynamicParams = false;
 
 export default async function Lesson({
   params,
@@ -22,20 +22,26 @@ export default async function Lesson({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const course = findCourse(slug);
-  const lesson = sampleLesson(slug);
-  if (course?.status !== "published" || !lesson) notFound();
+  const course = await catalogReader.findBySlug(slug);
+  if (course?.status !== "published") notFound();
+  const sample = course.access === "public_sample";
+  const lesson = await (sample
+    ? getPublicSample(slug)
+    : getEntitledLesson(slug));
+  if (!lesson) notFound();
   return (
     <article className="section container prose-page">
       <Breadcrumb
         items={[
           ["Kursy", "/kursy"],
           [course.title, `/kursy/${slug}`],
-          ["Lekcja próbna", `/kursy/${slug}/lekcja`],
+          [sample ? "Lekcja próbna" : "Lekcja", `/kursy/${slug}/lekcja`],
         ]}
         jsonLd={false}
       />
-      <span className="eyebrow">Darmowa lekcja · 15 min</span>
+      <span className="eyebrow">
+        {sample ? "Darmowa lekcja · 15 min" : course.title}
+      </span>
       {lesson
         .split("\n\n")
         .map((paragraph) =>

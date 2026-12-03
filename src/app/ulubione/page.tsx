@@ -1,7 +1,8 @@
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CourseCard } from "@/components/course-card";
 import { FavoritesList } from "@/components/favorites";
-import { publicCourses } from "@/data/catalog";
+import { getCatalog } from "@/lib/catalog";
+import { getAccount } from "@/lib/auth/session";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta(
@@ -11,14 +12,20 @@ export const metadata = meta(
   { index: false },
 );
 
-export default function FavoritesPage() {
+export default async function FavoritesPage() {
+  const { courses: publicCourses } = await getCatalog();
+  const account = await getAccount();
   return (
     <>
       <div className="page-banner">
         <div className="container">
           <Breadcrumb items={[["Ulubione", "/ulubione"]]} jsonLd={false} />
           <h1>Ulubione kursy</h1>
-          <p>Twoja lista jest zapisywana w tej przeglądarce.</p>
+          <p>
+            {account
+              ? "Twoja lista synchronizuje się z kontem."
+              : "Twoja lista jest zapisywana w tej przeglądarce."}
+          </p>
         </div>
       </div>
       <section className="section container">

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { brand } from "@/data/brand";
-import { categories } from "@/data/categories";
+import { getCatalog } from "@/lib/catalog";
 import { Brand } from "./brand";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { categories } = await getCatalog();
   const groups = [
     {
       title: "Katalog",
@@ -68,10 +69,8 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {brand.name}
           </span>
           <div>
-            <Link href="/akademia#prywatnosc">Prywatność</Link>
-            <Link href="/akademia#regulamin">
-              Regulamin sprzedaży — w planie
-            </Link>
+            <Link href="/polityka-prywatnosci">Prywatność</Link>
+            <Link href="/regulamin">Regulamin</Link>
           </div>
           <span>Polski · PLN</span>
         </div>

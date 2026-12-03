@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Award, ChevronDown, Clock3 } from "lucide-react";
-import { categoryById } from "@/data/categories";
+import { getCatalog } from "@/lib/catalog";
 import { type Offer, type OfferType } from "@/data/offers";
 import { courseCountLabel, priceLabel } from "@/domain/course";
 import { CourseCover } from "./course-card";
@@ -56,8 +56,15 @@ export function Accordion({
   );
 }
 
-export function OfferCard({ offer, type }: { offer: Offer; type: OfferType }) {
-  const category = categoryById[offer.category];
+export async function OfferCard({
+  offer,
+  type,
+}: {
+  offer: Offer;
+  type: OfferType;
+}) {
+  const category = (await getCatalog()).categoryById[offer.category];
+  if (!category) return null;
   return (
     <article
       className={`offer-card offer-card-${type}`}

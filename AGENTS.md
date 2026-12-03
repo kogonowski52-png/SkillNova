@@ -25,3 +25,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Stan dostępu i płatności należy rozstrzygać po stronie serwera. Klucze, dane osobowe i prywatne materiały nie trafiają do Git ani publicznego storage. Przyszłe integracje muszą respektować reguły z `docs/SECURITY.md`.
 - W tym środowisku pracuj na istniejącym checkoutcie. Prowadź postęp w `PROGRESS.md`, zakres w `PLAN.md` oraz kolejność rozwoju w `docs/ROADMAP.md`.
 - Przed oddaniem zmian uruchom `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` oraz odpowiednie testy Playwright. Raportuj odrębnie wykonane i pominięte kontrole.
+- Produkcyjny katalog czyta zapowiedzi z bazy. Brak bazy wyłącza konta. Tryb demo musi być oznaczony. Zachowuj UUID konta, identyfikatory SN-xxx i wersjonowane zgody. RLS testuj na rzeczywistym połączeniu, także poza interfejsem.

@@ -32,11 +32,20 @@ export type FilterKey =
 export type Filters = Partial<Record<FilterKey, string>>;
 export const pageSize = 12;
 
-export function parseFilters(params: SearchParams): Filters {
+export function parseFilters(
+  params: SearchParams,
+  categoryNames: Record<string, string> = filterOptions.kategoria,
+): Filters {
   const selected: Filters = {};
   for (const key of [...entries, "sort"] as const) {
     const value = params[key];
-    if (typeof value === "string" && Object.hasOwn(filterOptions[key], value))
+    if (
+      typeof value === "string" &&
+      Object.hasOwn(
+        key === "kategoria" ? categoryNames : filterOptions[key],
+        value,
+      )
+    )
       selected[key] = value;
   }
   for (const key of ["darmowe", "certyfikat"] as const) {
@@ -59,24 +68,28 @@ export function catalogHref(filters: Filters = {}, changes: Filters = {}) {
   return query.size ? `/kursy?${query}` : "/kursy";
 }
 
-export function matchesQuery(text: string, course: Course) {
+export function matchesQuery(
+  text: string,
+  course: Course,
+  categoryName = categoryById[course.category]?.name ?? "",
+) {
   const terms = normalize(text).split(/\s+/).filter(Boolean);
   const field = normalize(
-    [
-      course.title,
-      course.summary,
-      categoryById[course.category].name,
-      ...course.tags,
-    ].join(" "),
+    [course.title, course.summary, categoryName, ...course.tags].join(" "),
   );
   return terms.every((term) => field.includes(term));
 }
 
-export function filterCourses(courses: Course[], filters: Filters) {
+export function filterCourses(
+  courses: Course[],
+  filters: Filters,
+  categoryNames: Record<string, string> = filterOptions.kategoria,
+) {
   const results = courses.filter(
     (course) =>
       course.status !== "draft" &&
-      (!filters.q || matchesQuery(filters.q, course)) &&
+      (!filters.q ||
+        matchesQuery(filters.q, course, categoryNames[course.category])) &&
       (!filters.kategoria || course.category === filters.kategoria) &&
       (!filters.poziom || course.level === filters.poziom) &&
       (!filters.cena ||

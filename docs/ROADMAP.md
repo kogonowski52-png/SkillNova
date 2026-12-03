@@ -12,3 +12,5 @@
 10. Newsletter, promocje, program poleceń i narzędzia marketingowe.
 11. SEO, blog, analityka i optymalizacja konwersji.
 12. Bezpieczeństwo, testy produkcyjne, kopie zapasowe i wdrożenie.
+
+W Etapie 2 lekcja próbna pozostaje publiczna. Dostęp do prywatnej treści i role są podstawą Etapu 3. Płatności, egzaminy, certyfikaty i pełny LMS są następnymi modułami.

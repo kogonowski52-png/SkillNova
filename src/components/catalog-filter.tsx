@@ -13,7 +13,13 @@ const fields = [
   ["dostepnosc", "Dostępność"],
 ] as const;
 
-export function CatalogFilter({ values }: { values: Filters }) {
+export function CatalogFilter({
+  values,
+  categoryNames,
+}: {
+  values: Filters;
+  categoryNames: Record<string, string>;
+}) {
   const [expanded, setExpanded] = useState(false);
   return (
     <form className="catalog-filter" action="/kursy" method="get">
@@ -55,7 +61,9 @@ export function CatalogFilter({ values }: { values: Filters }) {
             {label}
             <select name={id} defaultValue={values[id] ?? ""}>
               <option value="">Wszystkie</option>
-              {Object.entries(filterOptions[id]).map(([value, name]) => (
+              {Object.entries(
+                id === "kategoria" ? categoryNames : filterOptions[id],
+              ).map(([value, name]) => (
                 <option key={value} value={value}>
                   {name}
                 </option>

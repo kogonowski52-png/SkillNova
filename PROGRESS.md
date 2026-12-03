@@ -1,5 +1,30 @@
 # Postęp projektu
 
+## Etap 2 · 3 grudnia 2026
+
+Katalog korzysta z PostgreSQL i Supabase. Trzy migracje tworzą katalog, wersje i treści kursów, produkty i ceny w groszach, konta z wersjonowanymi zgodami, role i audyt oraz zapisy, uprawnienia, postępy i prywatne materiały. Import objął 100 zapowiedzi, jedną publiczną lekcję, 10 kategorii, 8 ścieżek, 6 pakietów i dwa warianty Premium. Powtórny import zachował 101 pozycji oraz ręcznie zmienioną cenę.
+
+Audyt usunął osiem błędnych cen zerowych w danych Etapu 1B. Z aktualnych zapowiedzi 57 kosztuje planowo 29,99 zł, 40 kosztuje 39,99 zł, a trzy kosztują 49,99 zł. ChatGPT od podstaw i Excel od podstaw kosztują po 29,99 zł. Publiczna lekcja pozostaje bezpłatna. Zakup zapowiedzi jest zablokowany.
+
+Nowe widoki obsługują rejestrację, potwierdzenie adresu, reset hasła, sesje, ustawienia profilu i komunikacji, ulubione, eksport danych oraz wniosek o usunięcie konta. Pulpit pozwala otworzyć publiczną lekcję. Role nadaje uprawniony administrator według opisanej procedury, a kupione kursy, pełne postępy i certyfikaty pozostają osobnymi etapami.
+
+| Kontrola                                                       | Wynik                                |
+| -------------------------------------------------------------- | ------------------------------------ |
+| ESLint, TypeScript strict i kompilacja Next.js                 | Zaliczone                            |
+| Vitest                                                         | 13 z 13                              |
+| Playwright w Chromium, publiczny katalog z bazy i nawigacja    | 12 z 12                              |
+| Playwright, Supabase Auth, bezpośrednie API i Storage          | 5 z 5                                |
+| npm audit dla zależności produkcyjnych                         | 0 zgłoszonych podatności             |
+| Obraz Docker i test uruchomienia bez konfiguracji produkcyjnej | Zaliczone                            |
+| Chromium, zrzuty desktop i mobile                              | 11 plików, kontrola układu do 320 px |
+| Import do PostgreSQL i powtórzenie przy ręcznej zmianie ceny   | Zaliczone                            |
+
+Testy lokalne używały PostgreSQL 17, Supabase Auth, PostgREST, Supabase Storage i Mailpit. Sprawdzono potwierdzenie rejestracji, reset hasła i zmianę adresu z potwierdzeniem w obu skrzynkach. Bezpośrednie wywołania API potwierdziły izolację profili i ulubionych, blokadę samodzielnego nadania roli lub dostępu, odrzucenie rejestracji z nieaktualnymi dokumentami oraz ukrycie szkiców i treści lekcji. Właściciel nadał rolę redaktora. Powtórzenie operacji zachowało pojedynczy wpis w audycie dostępnym przez administracyjne połączenie SQL. Próba pobrania prywatnego pliku bez uprawnienia została odrzucona. Uprawnione konto pobrało plik przez podpisany link ważny 60 sekund. Weryfikacja obejmowała również ochronę prywatnych odpowiedzi przed współdzielonym cache oraz bezpieczne przekierowania.
+
+Pełne uruchomienie lokalnego Supabase CLI przekroczyło dostępne miejsce w Dockerze. Testy przeprowadzono na uruchomionych osobno usługach, z lokalnymi kontami i skrzynką Mailpit. Produkcja wymaga projektu Supabase w europejskim regionie, danych połączenia, Turnstile, SMTP z uwierzytelnioną domeną nadawcy, zatwierdzenia dokumentów i konfiguracji TLS na VPS. Szablony powitania i powiadomień bezpieczeństwa wymagają podpięcia do zdarzeń systemu pocztowego.
+
+[Zrzuty z Chromium](docs/screenshots/stage-2/) · [Schemat bazy](docs/DATABASE.md) · [Instrukcja uruchomienia](docs/SUPABASE_SETUP.md) · [Autoryzacja](docs/AUTHENTICATION.md)
+
 ## Etap 1B · 3 grudnia 2026
 
 Zakończono zmianę marki na **Kursavio**. Hasło „Wiedza, która otwiera możliwości.” oraz podtytuł „Akademia Kompetencji Online” są spójne z logo, faviconą, stopką i metadanymi. Kanonicznym adresem produkcyjnym jest `https://kursavio.pl`. Konfiguracja pozostawia domyślną blokadę indeksowania do czasu wdrożenia. Repozytorium zachowało dotychczasową nazwę. Ulubione zapisane poprzednio w tej samej przeglądarce nadal się wyświetlają.

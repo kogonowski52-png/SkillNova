@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { CatalogFilter } from "@/components/catalog-filter";
 import { CourseCard } from "@/components/course-card";
 import { Button } from "@/components/ui/button";
-import { publicCourses } from "@/data/catalog";
+import { getCatalog } from "@/lib/catalog";
 import {
   catalogHref,
   filterCourses,
@@ -35,8 +35,12 @@ export default async function Catalog({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  const filters = parseFilters(await searchParams);
-  const courses = filterCourses(publicCourses, filters);
+  const { courses: publicCourses, categories, mode } = await getCatalog();
+  const categoryNames = Object.fromEntries(
+    categories.map(({ id, name }) => [id, name]),
+  );
+  const filters = parseFilters(await searchParams, categoryNames);
+  const courses = filterCourses(publicCourses, filters, categoryNames);
   const pages = Math.ceil(courses.length / pageSize);
   const page = Math.min(Number(filters.strona ?? 1), Math.max(pages, 1));
   const records = courses.slice((page - 1) * pageSize, page * pageSize);
@@ -64,7 +68,11 @@ export default async function Catalog({
         aria-label="Wyniki katalogu"
       >
         <aside>
-          <CatalogFilter key={JSON.stringify(filters)} values={filters} />
+          <CatalogFilter
+            key={JSON.stringify(filters)}
+            values={filters}
+            categoryNames={categoryNames}
+          />
         </aside>
         <div className="catalog-results">
           <div className="result-header">
@@ -84,9 +92,11 @@ export default async function Catalog({
               aria-label="Aktywne filtry"
             >
               {chips.map(([key, value]) => {
-                const names = filterOptions[
-                  key as keyof typeof filterOptions
-                ] as Record<string, string> | undefined;
+                const names =
+                  key === "kategoria"
+                    ? categoryNames
+                    : (filterOptions[key as keyof typeof filterOptions] as
+                        Record<string, string> | undefined);
                 const label =
                   key === "darmowe"
                     ? "Bezpłatne"
@@ -121,7 +131,11 @@ export default async function Catalog({
           ) : (
             <div className="empty-state">
               <SearchX size={36} />
-              <h3>Brak kursów dla tych filtrów</h3>
+              <h3>
+                {mode === "unavailable"
+                  ? "Katalog chwilowo niedostępny"
+                  : "Brak kursów dla tych filtrów"}
+              </h3>
               <p>Zmień zapytanie lub usuń wybrane ograniczenia.</p>
               <Button asChild>
                 <Link href="/kursy">Wyczyść filtry</Link>

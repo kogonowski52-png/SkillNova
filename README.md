@@ -1,6 +1,6 @@
 # Kursavio
 
-Akademia Kompetencji Online. Wiedza, która otwiera możliwości. Początkowa wersja katalogu zawiera 100 zapowiedzi kursów i jedną dostępną lekcję próbną. Uczestnik może przeszukiwać katalog, zachować ulubione lokalnie i wypróbować interaktywny podgląd panelu kursanta.
+Akademia Kompetencji Online. Wiedza, która otwiera możliwości. Katalog obejmuje 100 zapowiedzi oraz bezpłatną lekcję próbną. Po konfiguracji Supabase można założyć konto, synchronizować ulubione i korzystać z prywatnego panelu.
 
 ## Uruchomienie
 
@@ -28,19 +28,22 @@ Playwright domyślnie buduje aplikację i uruchamia własny serwer produkcyjny n
 
 ## Trasy
 
-| Trasa                                     | Zawartość                                         |
-| ----------------------------------------- | ------------------------------------------------- |
-| `/`                                       | Strona główna akademii                            |
-| `/kursy`                                  | Wyszukiwanie, filtry w URL, sortowanie, paginacja |
-| `/kursy/[slug]`                           | Zapowiedź szkolenia lub opis dostępnej lekcji     |
-| `/kursy/pierwsze-polecenie-dla-ai/lekcja` | Bezpłatna treść i ćwiczenie bez konta             |
-| `/kategorie/[id]`                         | Dziesięć stron kategorii                          |
-| `/sciezki`, `/sciezki/[slug]`             | Osiem planowanych programów                       |
-| `/pakiety`, `/pakiety/[slug]`             | Sześć planowanych pakietów                        |
-| `/ulubione`                               | Kursy zapisane w przeglądarce                     |
-| `/blog`, `/blog/[slug]`                   | Czytelnia i trzy artykuły                         |
-| `/panel`                                  | Interaktywny podgląd panelu kursanta              |
-| `/akademia`                               | Informacje o akademii i status dostępności usług  |
+| Trasa                                                             | Zawartość                                         |
+| ----------------------------------------------------------------- | ------------------------------------------------- |
+| `/`                                                               | Strona główna akademii                            |
+| `/kursy`                                                          | Wyszukiwanie, filtry w URL, sortowanie, paginacja |
+| `/kursy/[slug]`                                                   | Zapowiedź szkolenia lub opis dostępnej lekcji     |
+| `/kursy/pierwsze-polecenie-dla-ai/lekcja`                         | Bezpłatna treść i ćwiczenie bez konta             |
+| `/kategorie/[id]`                                                 | Dziesięć stron kategorii                          |
+| `/sciezki`, `/sciezki/[slug]`                                     | Osiem planowanych programów                       |
+| `/pakiety`, `/pakiety/[slug]`                                     | Sześć planowanych pakietów                        |
+| `/ulubione`                                                       | Kursy zapisane w przeglądarce                     |
+| `/blog`, `/blog/[slug]`                                           | Czytelnia i trzy artykuły                         |
+| `/panel`, `/panel/kursy`, `/panel/ustawienia`                     | Prywatne konto i ustawienia                       |
+| `/panel-demo`                                                     | Demonstracja nauki                                |
+| `/logowanie`, `/rejestracja`, `/zapomniane-haslo`, `/reset-hasla` | Autoryzacja i odzyskiwanie dostępu                |
+| `/administracja`                                                  | Operacje dostępne dla administratorów             |
+| `/akademia`                                                       | Informacje o akademii i status dostępności usług  |
 
 ## Struktura
 
@@ -53,3 +56,7 @@ Playwright domyślnie buduje aplikację i uruchamia własny serwer produkcyjny n
 - `tests` przechowuje testy Vitest i Playwright.
 
 Więcej informacji znajdziesz w [architekturze](docs/ARCHITECTURE.md), [instrukcji wdrażania](docs/DEPLOYMENT.md), [planie](PLAN.md) i [raporcie postępu](PROGRESS.md).
+
+## Etap 2
+
+W produkcji używaj skonfigurowanej bazy. `npm run --silent catalog:seed` generuje powtarzalny import, a `npm run test:supabase` i `npm run screenshots:stage2` wymagają lokalnych usług i dokumentów testowych. Dla odtwarzania testów ustaw `KURSAVIO_TEST_AUTH=true` i adres Mailpit w `KURSAVIO_TEST_MAILPIT_URL`. Aktualne zrzuty Etapu 2 są w `docs/screenshots/stage-2/`. [Konfiguracja Supabase](docs/SUPABASE_SETUP.md) · [Baza danych](docs/DATABASE.md) · [Autoryzacja](docs/AUTHENTICATION.md)

@@ -25,3 +25,7 @@ Panel administracyjny ma docelowo zarządzać treścią, materiałami, egzaminam
 Autopay oraz HotPay są kandydatami na osobne adaptery kontraktu `PaymentProvider` w `src/domain/providers.ts`. Zamówienie pozostaje źródłem kwoty w groszach i waluty PLN. Po stronie serwera będą rozstrzygane sesja operatora, weryfikacja podpisu webhooka, zgodność kwoty i idempotencja zmiany stanu. Powrót klienta z bramki wyświetli stan zamówienia z serwera. Dostęp do materiałów zależy od zweryfikowanej płatności.
 
 Początkowy model Kursavio to działalność nierejestrowana. Przed wyborem operatora trzeba potwierdzić jego aktualne warunki dla takiej formy sprzedaży, wymagane dokumenty, identyfikację sprzedawcy, warunki umowy i metody rozliczenia. Etap 1B nie ustala, czy dany operator zaakceptuje ten model. Dane weryfikacyjne i sekrety trafiają wyłącznie do ustawień serwera i uzgodnionego procesu operatora. Pierwsze uruchomienie integracji powinno odbyć się w trybie testowym.
+
+## Etap 2
+
+Katalog pobiera dane przez publiczną projekcję PostgreSQL. Treść lekcji, role i dane konta używają osobnych kontraktów dostępu. Serwer odczytuje sesję przez Supabase SSR, a warstwa bazy wymusza RLS niezależnie od interfejsu. Konfiguracja katalogu i sesji jest odczytywana w runtime również w obrazie Docker. [Baza danych](DATABASE.md) · [Autoryzacja](AUTHENTICATION.md)

@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
-import { publishedCourses } from "@/data/catalog";
+import { getCatalog } from "@/lib/catalog";
 import { articles } from "@/data/editorial";
 import { siteIndexable, siteUrl } from "@/lib/seo";
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!siteIndexable) return [];
+  const { published: publishedCourses } = await getCatalog();
   return [
     "/",
     "/kursy",

@@ -134,3 +134,26 @@ it("mapuje 100 zapowiedzi na 100 odrębnych plików okładek WebP", async () => 
   );
   expect(new Set(assetHashes).size).toBe(planned.length);
 });
+
+it("wycenia wszystkie zapowiedzi według poziomu, podaje grosze i pozostawia jedną bezpłatną próbkę", () => {
+  const planned = allCourses.filter(
+    (course) => course.status === "coming_soon",
+  );
+  expect(planned).toHaveLength(100);
+  for (const course of planned) {
+    expect(course.price).toBe(
+      course.level === "podstawowy"
+        ? 2999
+        : course.level === "sredni"
+          ? 3999
+          : course.minutes >= 420
+            ? 5999
+            : 4999,
+    );
+  }
+  expect(
+    allCourses.filter((course) => course.price === 0).map(({ id }) => id),
+  ).toEqual(["SN-101"]);
+  expect(allCourses.find(({ id }) => id === "SN-001")?.price).toBe(2999);
+  expect(allCourses.find(({ id }) => id === "SN-016")?.price).toBe(2999);
+});

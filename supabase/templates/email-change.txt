@@ -1,0 +1,11 @@
+Kursavio
+Akademia Kompetencji Online
+
+Potwierdź zmianę adresu
+
+Złożono prośbę o zmianę adresu e-mail w Kursavio. Jeśli otrzymasz dwa potwierdzenia, otwórz odnośniki w obu skrzynkach.
+
+Potwierdź zmianę
+{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email_change
+
+Jeśli ta wiadomość Cię nie dotyczy, możesz ją zignorować.

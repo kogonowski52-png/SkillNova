@@ -109,5 +109,15 @@ export const categories = [
 export const categoryById = Object.fromEntries(
   categories.map((category) => [category.id, category]),
 ) as Record<CategoryId, Category>;
-export type Category = (typeof categories)[number];
+export type CategoryIconName = (typeof categories)[number]["icon"];
+export type Category = {
+  id: string;
+  name: string;
+  short: string;
+  description: string;
+  color: string;
+  tint: string;
+  icon: CategoryIconName;
+  subjects: readonly string[];
+};
 export type CategoryId = Category["id"];

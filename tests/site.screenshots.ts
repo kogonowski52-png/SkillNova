@@ -12,7 +12,7 @@ const shots = [
   ["mega-menu", "/", 1440, 900],
   ["career-paths", "/sciezki", 1440, 900],
   ["bundles", "/pakiety", 1440, 900],
-  ["student-panel", "/panel", 1440, 900],
+  ["student-panel", "/panel-demo", 1440, 900],
   ["certificate", "/#wzor-certyfikatu", 1440, 900],
 ] as const;
 

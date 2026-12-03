@@ -1,0 +1,11 @@
+Kursavio
+Akademia Kompetencji Online
+
+Ustaw nowe hasło
+
+Otwórz odnośnik, a potem wybierz nowe hasło do swojego konta Kursavio.
+
+Ustaw hasło
+{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=recovery
+
+Jeśli ta wiadomość Cię nie dotyczy, możesz ją zignorować.

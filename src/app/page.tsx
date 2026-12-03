@@ -13,15 +13,8 @@ import {
   Shapes,
 } from "lucide-react";
 import { brand } from "@/data/brand";
-import { categories, categoryById } from "@/data/categories";
-import {
-  featuredCourses,
-  publicCourses,
-  publishedCourses,
-} from "@/data/catalog";
+import { getCatalog } from "@/lib/catalog";
 import { articles, faq } from "@/data/editorial";
-import { bundles, paths } from "@/data/offers";
-import { pricing } from "@/data/pricing";
 import { courseCountLabel, priceLabel } from "@/domain/course";
 import { BrandMark } from "@/components/brand";
 import {
@@ -43,10 +36,13 @@ const benefits = [
   [Award, "Zaplanuj rozwój", "Zobacz, które programy obejmą certyfikat"],
 ] as const;
 
-function Hero() {
-  const plannedCount = publicCourses.filter(
-    (course) => course.status === "coming_soon",
-  ).length;
+function Hero({
+  plannedCount,
+  categoryCount,
+}: {
+  plannedCount: number;
+  categoryCount: number;
+}) {
   return (
     <>
       <section className="brand-hero" aria-labelledby="brand-hero-title">
@@ -78,7 +74,7 @@ function Hero() {
             </div>
             <p className="brand-hero-catalog">
               <strong>{plannedCount}</strong> zapowiedzi kursów{" "}
-              <span aria-hidden="true" /> <strong>{categories.length}</strong>{" "}
+              <span aria-hidden="true" /> <strong>{categoryCount}</strong>{" "}
               kategorii
             </p>
           </div>
@@ -122,7 +118,17 @@ function Hero() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const {
+    courses: publicCourses,
+    featured: featuredCourses,
+    published: publishedCourses,
+    categories,
+    categoryById,
+    bundles,
+    paths,
+    premium,
+  } = await getCatalog();
   const groups = [
     { label: "Wszystkie", courses: featuredCourses.slice(0, 4) },
     ...categories.slice(0, 6).map((category) => ({
@@ -144,7 +150,13 @@ export default function Home() {
 
   return (
     <>
-      <Hero />
+      <Hero
+        plannedCount={
+          publicCourses.filter((course) => course.status === "coming_soon")
+            .length
+        }
+        categoryCount={categories.length}
+      />
       <section
         className="section container"
         id="kategorie"
@@ -298,7 +310,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <Link className="text-link" href="/panel">
+            <Link className="text-link" href="/panel-demo">
               Zobacz panel demonstracyjny <ArrowRight size={17} />
             </Link>
           </div>
@@ -399,13 +411,17 @@ export default function Home() {
           <div className="two-grid premium-prices">
             {(
               [
-                [pricing.subscription.monthly, "Miesięcznie"],
-                [pricing.subscription.yearly, "Rocznie"],
+                [premium.monthly, "Miesięcznie"],
+                [premium.yearly, "Rocznie"],
               ] as const
             ).map(([price, period]) => (
               <div key={period}>
                 <small>{period} · cena planowana</small>
-                <strong>{priceLabel(price)}</strong>
+                <strong>
+                  {price === undefined
+                    ? "Cena w przygotowaniu"
+                    : priceLabel(price)}
+                </strong>
               </div>
             ))}
           </div>

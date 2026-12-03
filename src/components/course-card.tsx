@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, BarChart, BookOpen, Clock3 } from "lucide-react";
-import { categoryById } from "@/data/categories";
+import { getCatalog } from "@/lib/catalog";
 import {
   availability,
   duration,
@@ -45,15 +45,21 @@ export function CourseCover({
   );
 }
 
-export function CourseCard({ course }: { course: Course }) {
-  const category = categoryById[course.category];
+export async function CourseCard({ course }: { course: Course }) {
+  const category = (await getCatalog()).categoryById[course.category];
+  if (!category) return null;
   const published = course.status === "published";
+  const sample = published && course.access === "public_sample";
   return (
     <article className="course-card" style={categoryStyle(category)}>
       <div className="course-art">
         <CourseCover {...course.cover} />
         <span className={`course-status ${published ? "is-live" : ""}`}>
-          {published ? "Lekcja próbna" : availability.coming_soon}
+          {sample
+            ? "Lekcja próbna"
+            : published
+              ? "Opublikowano"
+              : availability.coming_soon}
         </span>
       </div>
       <FavoriteButton slug={course.slug} title={course.title} />

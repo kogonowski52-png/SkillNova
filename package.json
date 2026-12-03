@@ -15,10 +15,15 @@
     "test:e2e": "playwright test --project=functional",
     "screenshots": "playwright test --project=screenshots",
     "format": "prettier --write .",
-    "catalog:validate": "tsx scripts/validate-catalog.ts"
+    "catalog:validate": "tsx scripts/validate-catalog.ts",
+    "catalog:seed": "tsx scripts/catalog-seed.ts",
+    "test:supabase": "playwright test --project=supabase",
+    "screenshots:stage2": "playwright test --project=stage2-screenshots"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.86.0",
