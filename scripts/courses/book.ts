@@ -89,9 +89,10 @@ h4{font-size:11pt} a{color:${accent}} ul,ol{padding-left:19px;margin:6px 0 9px} 
 .brand{font-size:14pt;font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:12mm}.brand img{width:30px}
 .kicker{font-size:9pt;font-weight:800;letter-spacing:.065em;color:${accent};text-transform:uppercase}
 .legal{margin-top:7mm;font-size:9pt;color:#e3def1}
-.toc,.chapter,.lesson,.sources,.resource{break-before:page}.toc li{border-bottom:1px solid #e6e9f1;padding:2px 0}.toc>ol>li{padding-bottom:4px}
+.toc,.chapter[id],.sources,.resource-index{break-before:page}.toc li{border-bottom:1px solid #e6e9f1;padding:2px 0}.toc>ol>li{padding-bottom:4px}
 .chapter{background:${pale};border-left:3mm solid ${accent};padding:8mm;border-radius:0 3mm 3mm 0}
-.lesson header,.resource header,.sources header{border-bottom:1px solid #ccd4e5;margin-bottom:8mm;padding-bottom:4mm}
+.toc+.chapter,.lesson{margin-top:7mm}.lesson header,.sources header,.resource-index>header{border-bottom:1px solid #ccd4e5;margin-bottom:4mm;padding-bottom:3mm;break-after:avoid}
+.resource{margin:4mm 0;border-bottom:1px solid #e6e9f1;padding-bottom:2mm}.resource header{break-after:avoid}
 aside,figure{padding:9px 10px;background:${pale};border-radius:1.5mm;margin:9px 0;break-inside:avoid}
 aside p{margin:3px 0} figcaption,caption{font-weight:750;text-align:left}.illustration{display:block;width:100%;max-height:120mm;object-fit:contain}
 strong{font-weight:780} .diagram{color:${accent};font-weight:800;margin:4px 0}.bar{display:flex;align-items:center;gap:6px;font-size:9pt}
@@ -189,15 +190,19 @@ export async function renderBook(
       bookParts.push(`<section class="lesson" id="${id}"><header><p class="kicker">Moduł ${m + 1} · Lekcja ${l + 1}</p><h2>${html(lesson.title)}</h2></header>
         <h3>Cele</h3>${list(lesson.body.goals)}${core.map((item) => printBlock(item, image)).join("")}
         ${practice.length ? "<h3>Zeszyt ćwiczeń</h3>" + practice.map((item) => printBlock(item, image, includeSolutions)).join("") : ""}</section>`);
-      for (const resource of lesson.resources) {
-        resources.push(`<section class="resource" id="material-${resources.length}"><header><p class="kicker">Materiały do pracy własnej · ${m + 1}.${l + 1}</p>
-          <h2>${html(resource.title)}</h2><p>Do lekcji <a href="#${id}">${html(lesson.title)}</a></p></header>
+      for (const resource of [...lesson.resources].sort(
+        (a, b) =>
+          a.title.localeCompare(b.title, "pl") ||
+          a.description.localeCompare(b.description, "pl"),
+      )) {
+        resources.push(`<section class="resource"><header><p class="kicker">Lekcja ${m + 1}.${l + 1}</p>
+          <h3>${html(resource.title)}</h3><p>Do lekcji <a href="#${id}">${html(lesson.title)}</a></p></header>
           ${resource.description
             .split(/\r?\n/)
             .filter(Boolean)
             .map((text) => "<p>" + html(text) + "</p>")
             .join("")}
-          <aside><h3>Co przekazać do sprawdzenia</h3><p>Zapisz kopię po próbie, nazwij komórkę z wynikiem i podaj użyte dane. Dołącz jeden przykład potwierdzający zachowanie po zmianie wartości.</p></aside></section>`);
+          </section>`);
       }
     });
   });
@@ -211,11 +216,11 @@ export async function renderBook(
       <p>${html(data.fields?.summary ?? "")}</p><p class="legal">Wydanie ${html(data.version)} · rewizja ${data.revision} · Wydanie robocze</p></section>
     <section class="toc"><p class="kicker">Program</p><h2>Spis treści</h2>
       <ol>${data.modules.map((m, i) => `<li><b><a href="#mod-${i}">${html(m.title)}</a></b><ol>${m.lessons.map((l, n) => `<li><a href="#lek-${i}-${n}">${html(l.title)}</a></li>`).join("")}</ol></li>`).join("")}</ol>
-      ${resources.length ? '<p><a href="#material-0">Materiały do pracy własnej</a></p>' : ""}
+      ${resources.length ? '<p><a href="#materials">Materiały do pracy własnej</a></p>' : ""}
     </section>
     ${data.fields?.goals?.length ? `<section class="chapter"><p class="kicker">Przed nauką</p><h2>Umiejętności po kursie</h2>${list(data.fields.goals)}</section>` : ""}
     ${bookParts.join("")}
-    ${resources.join("")}
+    ${resources.length ? `<section class="resource-index" id="materials"><header><p class="kicker">Praktyka</p><h2>Materiały do pracy własnej</h2></header>${resources.join("")}</section>` : ""}
     <section class="sources"><header><p class="kicker">Materiały odniesienia</p><h2>Słownik i źródła</h2></header>
       <div class="glossary">${Array.from(glossary)
         .map(

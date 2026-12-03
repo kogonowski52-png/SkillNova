@@ -53,3 +53,7 @@ Cztery kursy Excel przygotowano kolejno jako prywatne wersje robocze. Zawartoś�
 ## Etap 7A.2
 
 Przygotować w kolejności Excel zaawansowany, Wykresy i wizualizację danych, Power Query, VBA od podstaw oraz Power BI od podstaw. Każdy kurs otrzymuje prywatny program, podręcznik, zadania, projekt, banki, lekcję próbną i ofertę roboczą. Wydania przeszły walidację, import z MFA i kontrolę prywatności. Niezależne sprawdzenie w Microsoft Excel i Power BI pozostaje przed decyzją o publikacji. [Raport i kryteria recenzji](docs/EXCEL_STAGE_7A2.md)
+
+## Etap 7A.3
+
+Przygotować sześć prywatnych kursów Word, PowerPoint, Outlook i Teams. Udokumentować próby pakietów, materiałów, kontroli układu PDF i zabezpieczeń. Uzgodnić stan piętnastu kursów oraz zależności i propozycje pakietów. Zamknięcie recenzji obejmuje stanowisko Microsoft, wyniki i decyzję właściciela. [Raport produkcji i wyniki](docs/OFFICE_STAGE_7A3.md)

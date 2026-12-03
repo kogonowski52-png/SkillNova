@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
+import { PDFArray, PDFDocument, PDFName } from "pdf-lib";
+import { renderBook } from "../scripts/courses/book";
 import {
   adminSql,
   adminTesting,
@@ -11,6 +13,48 @@ import {
 
 const studio = "/administracja/studio";
 test.skip(!adminTesting, "Studio wymaga lokalnej konfiguracji Supabase.");
+
+test("Podręcznik grupuje krótkie lekcje i materiały, zachowując odsyłacze", async () => {
+  const { bytes, pages } = await renderBook(
+    {
+      id: "SN-901",
+      title: "Test układu podręcznika",
+      version: "0.2.0",
+      revision: 1,
+      sources: [],
+      modules: [
+        {
+          title: "Praca własna",
+          lessons: Array.from({ length: 3 }, (_, i) => ({
+            title: "Lekcja " + (i + 1),
+            slug: "lekcja-" + (i + 1),
+            body: {
+              version: 1,
+              goals: ["Rozpoznaj właściwy sposób ustawienia tekstu."],
+              blocks: [
+                { type: "paragraph", text: "Treść kontrolna krótkiej lekcji." },
+              ],
+            },
+            images: [],
+            resources: Array.from({ length: 2 }, (_, j) => ({
+              title: "Materiał " + (j + 1),
+              description: "Otwórz plik ćwiczeniowy i popraw strukturę.",
+            })),
+          })),
+        },
+      ],
+    },
+    "emerald",
+    true,
+  );
+  expect(pages).toBeLessThan(8);
+  const document = await PDFDocument.load(bytes);
+  const annotations = document.getPages().flatMap((page) => {
+    const array = page.node.lookupMaybe(PDFName.of("Annots"), PDFArray);
+    return array?.asArray() ?? [];
+  });
+  expect(annotations.length).toBeGreaterThanOrEqual(10);
+});
 
 test("Studio chroni role, zapisuje rewizje i odrzuca utracone aktualizacje", async ({
   page,

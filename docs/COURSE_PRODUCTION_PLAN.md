@@ -344,104 +344,56 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 ## SN-024 · Microsoft Word od podstaw
 
 - Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · podstawowy. Slug `microsoft-word-od-podstaw`.
-- Cele — Używaj stylów i układu strony · Formatuj tabele i grafiki · Eksportuj dostępny dokument.
-- Program i zakres — 5 modułów, 20 lekcji, około 180 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: skład spójnych dokumentów · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Używaj stylów i układu strony — Analiza: używaj stylów i układu strony · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Formatuj tabele i grafiki — Analiza: formatuj tabele i grafiki · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Eksportuj dostępny dokument — Analiza: eksportuj dostępny dokument · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: skład spójnych dokumentów · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, wideo. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Microsoft Word od podstaw”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
+- Wydanie robocze — `0.2.0`, 7 modułów, 27 lekcji, 573 min. Cena zapowiedzi 29,99 zł.
+- Program — Podstawy pliku, akapity, style, tabele, dokumenty biurowe, kontrola PDF i raport Latarnia.
+- Materiały — 44 stron PDF, 7 ilustracji, 11 DOCX, 1 plik CSV. Pula quizowa 21, końcowa 53. Próg egzaminu 80%.
+- Zależności — Obsługa plików i Word desktop do pełnej próby układu oraz wydruku.
+- Etap — prywatny import lokalny. Niezależna recenzja oraz próba w odpowiednim Microsoft Office są nadal wymagane. [Raport](OFFICE_STAGE_7A3.md)
 
 ## SN-025 · Microsoft Word zaawansowany
 
 - Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · zaawansowany. Slug `microsoft-word-zaawansowany`.
-- Cele — Zarządzaj sekcjami i nagłówkami · Automatyzuj spis treści i podpisy · Przygotuj szablon z korespondencją seryjną.
-- Program i zakres — 5 modułów, 20 lekcji, około 330 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: utrzymanie długich dokumentów i szablonów · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Zarządzaj sekcjami i nagłówkami — Analiza: zarządzaj sekcjami i nagłówkami · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Automatyzuj spis treści i podpisy — Analiza: automatyzuj spis treści i podpisy · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Przygotuj szablon z korespondencją seryjną — Analiza: przygotuj szablon z korespondencją seryjną · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: utrzymanie długich dokumentów i szablonów · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf, pliki. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Microsoft Word zaawansowany”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-024 „Microsoft Word od podstaw”.
+- Wydanie robocze — `0.2.0`, 8 modułów, 28 lekcji, 673 min. Cena zapowiedzi 49,99 zł.
+- Program — Style dziedziczone, sekcje, TOC, REF, SEQ, formularze, korespondencja, recenzja i dokumentacja Odry Projektowej.
+- Materiały — 47 stron PDF, 7 ilustracji, 13 DOCX, 2 innych plików. Pula quizowa 24, końcowa 60. Próg egzaminu 80%.
+- Zależności — SN-024 lub równoważne, Word desktop do pól, kontrolek i lokalnego scalania.
+- Etap — prywatny import lokalny. Niezależna recenzja oraz próba w odpowiednim Microsoft Office są nadal wymagane. [Raport](OFFICE_STAGE_7A3.md)
 
 ## SN-026 · PowerPoint od podstaw
 
 - Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · podstawowy. Slug `powerpoint-od-podstaw`.
-- Cele — Planuj kolejność przekazu · Zachowuj hierarchię i czytelność · Przygotuj prezentację do udostępnienia.
-- Program i zakres — 5 modułów, 20 lekcji, około 240 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: tworzenie przejrzystych slajdów · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Planuj kolejność przekazu — Analiza: planuj kolejność przekazu · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Zachowuj hierarchię i czytelność — Analiza: zachowuj hierarchię i czytelność · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Przygotuj prezentację do udostępnienia — Analiza: przygotuj prezentację do udostępnienia · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: tworzenie przejrzystych slajdów · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf, wideo. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „PowerPoint od podstaw”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
+- Wydanie robocze — `0.2.0`, 7 modułów, 25 lekcji, 530 min. Cena zapowiedzi 29,99 zł.
+- Program — Storyboard, kompozycja, obrazy, edytowalne wykresy, ruch, pokaz i sześć slajdów Rowerowni.
+- Materiały — 41 stron PDF, 7 ilustracji, 8 PPTX, 2 innych plików. Pula quizowa 21, końcowa 50. Próg egzaminu 80%.
+- Zależności — Obsługa plików i PowerPoint desktop do próby efektów oraz widoku prezentera.
+- Etap — prywatny import lokalny. Niezależna recenzja oraz próba w odpowiednim Microsoft Office są nadal wymagane. [Raport](OFFICE_STAGE_7A3.md)
 
 ## SN-027 · Profesjonalne prezentacje PowerPoint
 
-- Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · sredni. Slug `profesjonalne-prezentacje-powerpoint`.
-- Cele — Stosuj wzorzec slajdów · Wizualizuj wnioski i dane · Przygotuj materiał do wystąpienia.
-- Program i zakres — 5 modułów, 20 lekcji, około 270 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: projektowanie narracji dla odbiorcy · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Stosuj wzorzec slajdów — Analiza: stosuj wzorzec slajdów · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Wizualizuj wnioski i dane — Analiza: wizualizuj wnioski i dane · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Przygotuj materiał do wystąpienia — Analiza: przygotuj materiał do wystąpienia · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: projektowanie narracji dla odbiorcy · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Profesjonalne prezentacje PowerPoint”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-024 „Microsoft Word od podstaw”.
+- Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · średni. Slug `profesjonalne-prezentacje-powerpoint`.
+- Wydanie robocze — `0.2.0`, 7 modułów, 28 lekcji, 684 min. Cena zapowiedzi 39,99 zł.
+- Program — Strategia, wzorzec, własne układy, KPI, sześć typów prezentacji i deck decyzyjny Linii Północ.
+- Materiały — 47 stron PDF, 8 ilustracji, 11 PPTX, 3 innych plików. Pula quizowa 21, końcowa 60. Próg egzaminu 80%.
+- Zależności — SN-026 lub równoważne, PowerPoint desktop do wzorca, efektów i pokazu.
+- Etap — prywatny import lokalny. Niezależna recenzja oraz próba w odpowiednim Microsoft Office są nadal wymagane. [Raport](OFFICE_STAGE_7A3.md)
 
 ## SN-028 · Microsoft Outlook
 
 - Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · podstawowy. Slug `microsoft-outlook`.
-- Cele — Porządkuj pocztę z regułami · Planuj spotkania i rezerwacje · Zarządzaj zadaniami i delegowaniem.
-- Program i zakres — 5 modułów, 20 lekcji, około 300 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: codzienna obsługa pracy w Outlooku · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Porządkuj pocztę z regułami — Analiza: porządkuj pocztę z regułami · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Planuj spotkania i rezerwacje — Analiza: planuj spotkania i rezerwacje · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Zarządzaj zadaniami i delegowaniem — Analiza: zarządzaj zadaniami i delegowaniem · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: codzienna obsługa pracy w Outlooku · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf, wideo, audio. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Microsoft Outlook”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — quizy modułowe i ocena projektu. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
+- Wydanie robocze — `0.2.0`, 7 modułów, 25 lekcji, 549 min. Cena zapowiedzi 29,99 zł.
+- Program — Obsługa poczty, reguły, kalendarz i strefy, zadania, bezpieczne przekazanie oraz symulacja Biura Przystań.
+- Materiały — 41 stron PDF, 7 ilustracji, 3 DOCX, 5 innych plików. Pula quizowa 21, końcowa 50. Próg egzaminu 80%.
+- Zależności — Symulacja offline. Test reguł, zasobów, To Do i delegowania na uprawnionym koncie.
+- Etap — prywatny import lokalny. Niezależna recenzja oraz próba w odpowiednim Microsoft Office są nadal wymagane. [Raport](OFFICE_STAGE_7A3.md)
 
 ## SN-029 · Microsoft Teams
 
 - Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · podstawowy. Slug `microsoft-teams`.
-- Cele — Organizuj zespoły i kanały · Planuj i prowadź spotkania · Udostępniaj pliki z właściwym dostępem.
-- Program i zakres — 5 modułów, 20 lekcji, około 330 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: współpraca zespołowa w Teams · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Organizuj zespoły i kanały — Analiza: organizuj zespoły i kanały · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Planuj i prowadź spotkania — Analiza: planuj i prowadź spotkania · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Udostępniaj pliki z właściwym dostępem — Analiza: udostępniaj pliki z właściwym dostępem · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: współpraca zespołowa w Teams · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Microsoft Teams”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
+- Wydanie robocze — `0.2.0`, 7 modułów, 25 lekcji, 568 min. Cena zapowiedzi 29,99 zł.
+- Program — Zespoły, kanały, role spotkań, dokumenty, tablica, goście i macierz Atlasu.
+- Materiały — 42 stron PDF, 7 ilustracji, 5 DOCX, 5 innych plików. Pula quizowa 21, końcowa 53. Próg egzaminu 80%.
+- Zależności — Symulacja offline. Do prób Teams, SharePoint, OneDrive i Planner potrzebne są odpowiednie konto i zasady organizacji.
+- Etap — prywatny import lokalny. Niezależna recenzja oraz próba w odpowiednim Microsoft Office są nadal wymagane. [Raport](OFFICE_STAGE_7A3.md)
 
 ## SN-030 · Power BI od podstaw
 

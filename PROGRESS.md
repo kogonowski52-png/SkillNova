@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 7A.3 · Word, PowerPoint, Outlook i Teams · 3 grudnia 2026
+
+Sześć prywatnych wydań w wersji `0.2.0` obejmuje 158 lekcji, sześć projektów i 262 strony PDF. Sprawdzono 32 edytowalne dokumenty DOCX i 19 edytowalnych prezentacji PPTX. Wszystkie paczki przeszły walidację i import z MFA. W katalogu zachowano zapowiedzi i ceny. Łącznie kategoria SN-016–SN-030 zawiera 15 szkiców z 417 lekcjami i 829 stronami. [Raport partii](docs/OFFICE_STAGE_7A3.md) · [Raport kategorii](docs/OFFICE_CATEGORY_REPORT.md)
+
+Generator PDF grupuje krótkie lekcje w rozdziałach i tworzy zbiorczy indeks materiałów. W próbie SN-018 liczba stron spadła z 83 i 84 do 56 na obu środowiskach. Zaliczone są lint, TypeScript, build, 30 testów Vitest, 12 testów publicznych tras i 27 testów Playwright z Supabase. Prywatne archiwum zawiera źródła, wyniki, zrzuty Chromium i wykaz wersji. Kursy oczekują na niezależną recenzję. [Checklista prób w Microsoft Office](docs/MICROSOFT_OFFICE_REVIEW_CHECKLIST.md)
+
 ## Etap 7A.2 · Zaawansowany Excel, automatyzacja i Power BI · 3 grudnia 2026
 
 Do lokalnego Studia trafiło pięć prywatnych szkiców w wersji `0.2.0`: Excel zaawansowany (SN-018), Wykresy i wizualizacja danych (SN-021), Power Query (SN-022), VBA od podstaw (SN-023) i Power BI od podstaw (SN-030). Partia obejmuje 149 lekcji i zadań praktycznych, 350 stron PDF A4 oraz pięć projektów z danymi syntetycznymi i rozwiązaniami. Każda wersja ma osobną lekcję próbną, program i ofertę roboczą. Po imporcie z MFA katalog pokazuje dotychczasowe zapowiedzi i ceny.

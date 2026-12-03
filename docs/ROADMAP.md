@@ -28,3 +28,5 @@ Dalsze sesje mogą przygotować kolejne wydania zapowiedzi według [kart 100 kur
 Partia Excel 7A.1 obejmuje SN-016, SN-017, SN-019 i SN-020. Wydania robocze są gotowe do niezależnego sprawdzenia. Ważne etapy przed publikacją to zgodność stron z materiałami, próby w aplikacji Microsoft Excel, konfiguracja egzaminu i decyzja o udostępnieniu. [Raport partii](EXCEL_STAGE_7A1.md)
 
 Partia 7A.2 dodaje pięć prywatnych szkiców, które obejmują zaawansowane modelowanie w Excelu, wizualizację danych, Power Query, VBA i Power BI. Po recenzji oba zestawy mogą tworzyć cztery ścieżki pakietowe opisane w planie partii. [Raport partii](EXCEL_STAGE_7A2.md)
+
+Partia 7A.3 domyka produkcję prywatnych szkiców kategorii Office. Przed publikacją przewidziane są próby w odpowiednich aplikacjach Microsoft i niezależna recenzja każdego wydania. [Stan 15 szkoleń](OFFICE_CATEGORY_REPORT.md) · [Checklista recenzenta](MICROSOFT_OFFICE_REVIEW_CHECKLIST.md)
