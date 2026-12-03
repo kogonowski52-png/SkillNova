@@ -49,3 +49,7 @@ Kryterium odbioru to działający katalog bez zakupów, czytelne rozróżnienie 
 ## Etap 7A.1
 
 Cztery kursy Excel przygotowano kolejno jako prywatne wersje robocze. Zawartość opisuje [raport partii](docs/EXCEL_STAGE_7A1.md). Przed publikacją sprawdź działanie odpowiednich wersji Excela, źródła, egzaminy oraz bezpłatne lekcje próbne. Proces wymaga aktywnej recenzji i decyzji właściciela.
+
+## Etap 7A.2
+
+Przygotować w kolejności Excel zaawansowany, Wykresy i wizualizację danych, Power Query, VBA od podstaw oraz Power BI od podstaw. Każdy kurs otrzymuje prywatny program, podręcznik, zadania, projekt, banki, lekcję próbną i ofertę roboczą. Wydania przeszły walidację, import z MFA i kontrolę prywatności. Niezależne sprawdzenie w Microsoft Excel i Power BI pozostaje przed decyzją o publikacji. [Raport i kryteria recenzji](docs/EXCEL_STAGE_7A2.md)

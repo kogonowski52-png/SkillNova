@@ -269,7 +269,6 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i dopuszczenie do publikacji.
 - Źródła — dokumentacja Microsoft i własne scenariusze na syntetycznych danych. Wersję programu oraz aktualność funkcji potwierdzi recenzja.
 
-
 ## SN-017 · Excel średniozaawansowany
 
 - Kategoria i poziom — Excel i Microsoft Office · Arkusze i formuły · sredni. Slug `excel-sredniozaawansowany`.
@@ -282,23 +281,14 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i dopuszczenie do publikacji.
 - Źródła — dokumentacja Microsoft i własne scenariusze na syntetycznych danych. Wersję programu oraz aktualność funkcji potwierdzi recenzja.
 
-
 ## SN-018 · Excel zaawansowany
 
 - Kategoria i poziom — Excel i Microsoft Office · Arkusze i formuły · zaawansowany. Slug `excel-zaawansowany`.
-- Cele — Projektuj dynamiczne tablice · Porównuj scenariusze przy różnych założeniach · Zoptymalizuj złożony skoroszyt.
-- Program i zakres — 5 modułów, 20 lekcji, około 360 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: budowa modeli do analiz biznesowych · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Projektuj dynamiczne tablice — Analiza: projektuj dynamiczne tablice · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Porównuj scenariusze przy różnych założeniach — Analiza: porównuj scenariusze przy różnych założeniach · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Zoptymalizuj złożony skoroszyt — Analiza: zoptymalizuj złożony skoroszyt · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: budowa modeli do analiz biznesowych · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, wideo. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Excel zaawansowany”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-016 „Excel od podstaw”.
+- Wydanie robocze — `0.2.0`, 8 modułów, 35 lekcji, 832 min. Cena zapowiedzi 49,99 zł.
+- Program — architektura i integralność, tablice dynamiczne, złożone formuły, model biznesowy, scenariusze, raportowanie, audyt i projekt finansowo-sprzedażowy.
+- Materiały — 12 XLSX, CSV projektu, protokół DOCX, 9 ilustracji i podręcznik A4. Egzamin losuje 28 z 78 pozycji przy progu 80%. Osobna pula quizów zawiera 24 pytania.
+- Zależności — zalecany poziom SN-017 lub SN-019. Excel desktop w aktualnym Microsoft 365 z funkcjami dynamicznymi. Starsze warianty i zgodność dodatków wymagają próby.
+- Etap — prywatny import lokalny. Oczekuje na niezależną recenzję, w tym na test w Excelu. [Raport](EXCEL_STAGE_7A2.md)
 
 ## SN-019 · Formuły i funkcje Excel
 
@@ -312,7 +302,6 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i dopuszczenie do publikacji.
 - Źródła — dokumentacja Microsoft i własne scenariusze na syntetycznych danych. Wersję programu oraz aktualność funkcji potwierdzi recenzja.
 
-
 ## SN-020 · Tabele przestawne
 
 - Kategoria i poziom — Excel i Microsoft Office · Analiza danych · sredni. Slug `tabele-przestawne`.
@@ -325,57 +314,32 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i dopuszczenie do publikacji.
 - Źródła — dokumentacja Microsoft i własne scenariusze na syntetycznych danych. Wersję programu oraz aktualność funkcji potwierdzi recenzja.
 
-
 ## SN-021 · Wykresy i wizualizacja danych
 
-- Kategoria i poziom — Excel i Microsoft Office · Analiza danych · sredni. Slug `wykresy-i-wizualizacja-danych`.
-- Cele — Dobieraj wykres do pytania analitycznego · Ustawiaj osie i etykiety · Komponuj pulpit raportowy.
-- Program i zakres — 5 modułów, 20 lekcji, około 330 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: projektowanie czytelnych wykresów · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Dobieraj wykres do pytania analitycznego — Analiza: dobieraj wykres do pytania analitycznego · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Ustawiaj osie i etykiety — Analiza: ustawiaj osie i etykiety · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Komponuj pulpit raportowy — Analiza: komponuj pulpit raportowy · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: projektowanie czytelnych wykresów · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, audio. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Wykresy i wizualizacja danych”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — quizy modułowe i ocena projektu. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-023 „VBA od podstaw”.
+- Kategoria i poziom — Excel i Microsoft Office · Analiza danych · średni. Slug `wykresy-i-wizualizacja-danych`.
+- Wydanie robocze — `0.2.0`, 6 modułów, 25 lekcji, 507 min. Cena zapowiedzi 39,99 zł.
+- Program — Dobór i formatowanie wykresów, osie, czytelność, rozkłady, odchylenia i projekt miesięcznego dashboardu.
+- Materiały — 8 XLSX, 13 natywnych wykresów w skoroszytach, 16 ilustracji, dane CSV i ściąga doboru wykresów. Bank 18 pytań quizowych i 51 końcowych. Egzamin losuje 25 pytań przy progu 80%.
+- Zależności — Podstawy tabel i filtrów, SN-016 lub SN-017. VBA jest zbędne.
+- Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i testy w aplikacji Microsoft. [Raport](EXCEL_STAGE_7A2.md)
 
 ## SN-022 · Power Query
 
-- Kategoria i poziom — Excel i Microsoft Office · Analiza danych · sredni. Slug `power-query`.
-- Cele — Importuj pliki w zbliżonych formatach · Przekształcaj i łącz zestawy danych · Zautomatyzuj odświeżanie zapytań.
-- Program i zakres — 5 modułów, 20 lekcji, około 360 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: przygotowanie danych do raportowania · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Importuj pliki w zbliżonych formatach — Analiza: importuj pliki w zbliżonych formatach · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Przekształcaj i łącz zestawy danych — Analiza: przekształcaj i łącz zestawy danych · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Zautomatyzuj odświeżanie zapytań — Analiza: zautomatyzuj odświeżanie zapytań · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: przygotowanie danych do raportowania · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf, wideo. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Power Query”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-023 „VBA od podstaw”.
+- Kategoria i poziom — Excel i Microsoft Office · Analiza danych · średni. Slug `power-query`.
+- Wydanie robocze — `0.2.0`, 8 modułów, 29 lekcji, 632 min. Cena zapowiedzi 39,99 zł.
+- Program — ETL, pliki i kultura, kwarantanna, przekształcenia, złączenia, M, odświeżanie i projekt 12 źródeł.
+- Materiały — 32 pliki, w tym 12 eksportów i 12 plików M, oraz 7 ilustracji. Pula 24 pytań quizowych i 60 końcowych. Egzamin losuje 25 pytań przy progu 80%.
+- Zależności — Podstawy tabel i typów danych, SN-016 lub SN-017. Excel z Power Query i połączeniami z folderem; VBA jest zbędne.
+- Etap — prywatny import lokalny. Oczekuje na niezależną recenzję i testy w aplikacji Microsoft. [Raport](EXCEL_STAGE_7A2.md)
 
 ## SN-023 · VBA od podstaw
 
 - Kategoria i poziom — Excel i Microsoft Office · Analiza danych · podstawowy. Slug `vba-od-podstaw`.
-- Cele — Zapisz i przeczytaj pierwsze makro · Stosuj obiekty arkusza i pętle · Zabezpiecz obsługę błędów.
-- Program i zakres — 5 modułów, 20 lekcji, około 390 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: automatyzacja prostych czynności w Excelu · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Zapisz i przeczytaj pierwsze makro — Analiza: zapisz i przeczytaj pierwsze makro · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Stosuj obiekty arkusza i pętle — Analiza: stosuj obiekty arkusza i pętle · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Zabezpiecz obsługę błędów — Analiza: zabezpiecz obsługę błędów · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: automatyzacja prostych czynności w Excelu · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, pdf. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „VBA od podstaw”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
+- Wydanie robocze — `0.2.0`, 7 modułów, 28 lekcji, 583 min. Cena zapowiedzi 29,99 zł.
+- Program — Edytor VBA, model obiektowy, warunki, pętle, procedury i funkcje, diagnostyka, obsługa błędów oraz powtarzalny raport z rejestrem błędów.
+- Materiały — 28 plików, w tym 3 skoroszyty XLSX i 23 pliki z kodem, oraz 6 ilustracji. Pula 21 pytań quizowych i 60 końcowych. Egzamin losuje 25 pytań przy progu 80%.
+- Zależności — Podstawy tabel w Excelu, np. SN-016. Desktopowy Excel z edytorem VBA i możliwość uruchomienia własnego makra zgodnie z zasadami organizacji.
+- Etap — prywatny import lokalny. Oczekuje na test kompilacji i wykonania w Excelu oraz niezależną recenzję. [Raport](EXCEL_STAGE_7A2.md)
 
 ## SN-024 · Microsoft Word od podstaw
 
@@ -481,20 +445,12 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 ## SN-030 · Power BI od podstaw
 
-- Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · sredni. Slug `power-bi-od-podstaw`.
-- Cele — Wczytaj i przekształć dane · Zbuduj relacje i podstawowe miary · Przygotuj interaktywny raport.
-- Program i zakres — 5 modułów, 20 lekcji, około 360 min z aktualnej zapowiedzi.
-  - Punkt wyjścia i zakres pracy — Wprowadzenie: przygotowanie pierwszego raportu BI · Przygotowanie środowiska lub materiałów · Analiza przypadku do ćwiczeń · Kryteria oceny wyniku
-  - Wczytaj i przekształć dane — Analiza: wczytaj i przekształć dane · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Zbuduj relacje i podstawowe miary — Analiza: zbuduj relacje i podstawowe miary · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Przygotuj interaktywny raport — Analiza: przygotuj interaktywny raport · Przykład z omówieniem decyzji · Ćwiczenie na nowych danych · Sprawdzenie i omówienie wyniku
-  - Samodzielny projekt i sprawdzenie wiedzy — Projekt: przygotowanie pierwszego raportu BI · Przegląd wyniku według kryteriów · Sprawdzenie wiedzy na scenariuszu · Dalsze kroki i materiały uzupełniające
-- Materiały — tekst, cwiczenia, quiz, wideo, pliki. Przygotuj dane wejściowe i rozwiązanie do samodzielnej pracy.
-- Grafiki i ćwiczenia — schemat zakresu, dane wejściowe i czytelny wycinek raportu. Ćwiczenie: skoroszyt startowy, zmiana wartości testowej i porównanie wyniku. Wszystkie przykłady odnoszą się do tematu „Power BI od podstaw”.
-- Podręcznik — osobna część do każdego modułu, przykład od początku do sprawdzenia, materiały źródłowe i kryteria projektu.
-- Bank i recenzja — plan 40–70 pytań oraz osobne quizy modułowe. Recenzja redakcyjna i sprawdzenie zadania przez drugą osobę.
-- Źródła — Dokumentacja Microsoft dla wskazanej wersji aplikacji i test na danych syntetycznych.
-- Partia 1 — zalecana znajomość treści SN-024 „Microsoft Word od podstaw”.
+- Kategoria i poziom — Excel i Microsoft Office · Microsoft 365 · średni. Slug `power-bi-od-podstaw`.
+- Wydanie robocze — `0.2.0`, 8 modułów, 32 lekcje, 694 min. Cena zapowiedzi 39,99 zł.
+- Program — Import, Power Query, model gwiazdy, kontekst DAX, kalendarz, dashboard sprzedaży, serwis Power BI, role i projekt z kontrolą wyniku.
+- Materiały — 11 plików, w tym dane CSV i XLSX, kod DAX i ZIP projektu, oraz 7 ilustracji. Pula 24 pytań quizowych i 70 końcowych. Egzamin losuje 28 pytań przy progu 80%.
+- Zależności — Podstawy tabel i Power BI Desktop na Windows. SN-022 ułatwia pracę z importem. Ćwiczenia w Power BI Service zależą od konta, uprawnień i licencji.
+- Etap — prywatny import lokalny. Projekt do odtworzenia według instrukcji. Wymaga uruchomienia miar, raportu i ról w Desktop oraz niezależnej recenzji. [Raport](EXCEL_STAGE_7A2.md)
 
 ## SN-031 · Canva od podstaw
 

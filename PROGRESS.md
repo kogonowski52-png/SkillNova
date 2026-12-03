@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 7A.2 · Zaawansowany Excel, automatyzacja i Power BI · 3 grudnia 2026
+
+Do lokalnego Studia trafiło pięć prywatnych szkiców w wersji `0.2.0`: Excel zaawansowany (SN-018), Wykresy i wizualizacja danych (SN-021), Power Query (SN-022), VBA od podstaw (SN-023) i Power BI od podstaw (SN-030). Partia obejmuje 149 lekcji i zadań praktycznych, 350 stron PDF A4 oraz pięć projektów z danymi syntetycznymi i rozwiązaniami. Każda wersja ma osobną lekcję próbną, program i ofertę roboczą. Po imporcie z MFA katalog pokazuje dotychczasowe zapowiedzi i ceny.
+
+Kontrola objęła 116 zapisanych wyników formuł, składnię 12 plików M i 23 plików VBA, analizę leksykalną 16 wyrażeń DAX oraz niezależne przeliczenia projektów. Zaliczone są lint, TypeScript, build, 30 testów Vitest, 12 testów scenariuszy publicznych i 26 testów Chromium z lokalnym Supabase. Prywatne wersje oczekują na niezależną recenzję i testy w aplikacjach Microsoft. [Raport produkcji 7A.2](docs/EXCEL_STAGE_7A2.md)
+
 ## Etap 7A.1 · Cztery kursy Excel · 3 grudnia 2026
 
 Do lokalnego Studia trafiły cztery prywatne szkice. Excel od podstaw (SN-016, `0.2.3`) przeszedł audyt wszystkich 31 lekcji. Excel średniozaawansowany (SN-017), Formuły i funkcje Excel (SN-019) i Tabele przestawne (SN-020) mają wydania `0.2.1`. Partia zawiera 110 lekcji z ćwiczeniami oraz projekt w każdym kursie. Zweryfikowano dane w 33 skoroszytach i wkład do 217 stron podręczników. Wszystkie wydania oczekują na niezależną recenzję, w tym test w desktopowym Excelu. W katalogu są cztery zapowiedzi z dotychczasowymi cenami. [Raport produkcji kursów Excel](docs/EXCEL_STAGE_7A1.md)
