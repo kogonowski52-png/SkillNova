@@ -39,12 +39,19 @@ export const loginFields = z.object({
 const privatePaths = new Set([
   "/panel",
   "/panel/kursy",
+  "/panel/notatki",
+  "/panel/zakladki",
   "/panel/ustawienia",
   "/ulubione",
   "/administracja",
 ]);
 export function safeReturnPath(value: unknown) {
-  return typeof value === "string" && privatePaths.has(value)
+  return typeof value === "string" &&
+    (privatePaths.has(value) ||
+      (/^\/nauka\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(
+        value,
+      ) &&
+        value.length <= 208))
     ? value
     : "/panel";
 }

@@ -7,3 +7,7 @@ Każdy moduł powinien łączyć instrukcję krok po kroku, poprawny merytoryczn
 Kursy prawne, podatkowe, księgowe, z obszaru RODO i inne regulowane wymagają aktualnych źródeł oraz zatwierdzenia przez eksperta przed publikacją. Sprawdź poziom trudności, spójność języka polskiego, prawa do materiałów, działanie plików i możliwość ukończenia ćwiczenia. Pole `expertReview` blokuje publikację, dopóki potrzeba recenzji jest aktywna.
 
 Plan katalogowy opisuje tematy oraz zamierzenia. Treść, ćwiczenia i zaliczenie trzeba opracować oraz przetestować przed otwarciem kursu.
+
+## Kursy blokowe
+
+Strukturyzuj każdą lekcję jako cele, treść, przykład, praktykę i podsumowanie. Dobieraj tabele, ilustracje i interakcje do zadania. Kurs pilotażowy może mieć krótszy zakres, jeśli prowadzi do kompletnego rezultatu. Przygotuj składaną z tych samych treści wersję PDF i rzeczywiste pliki ćwiczeń. [Format treści](LESSON_CONTENT_FORMAT.md) · [Lista kontroli](COURSE_QUALITY_CHECKLIST.md)

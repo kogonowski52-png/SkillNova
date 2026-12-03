@@ -15,3 +15,9 @@ Limiter aplikacyjny ogranicza próby per adres i per zaufany adres klienta lub g
 Role są odczytywane z tabeli, a nie z edytowalnych metadanych. RLS oraz prawa kolumn ograniczają profil, ulubione i pozostałe dane prywatne do aktualnego użytkownika. Zapytania do danych używają projekcji SQL lub parametrów Supabase. React renderuje wprowadzone dane jako tekst. Wersje regulaminów renderują się bez wstawiania HTML do strony.
 
 Prywatny magazyn korzysta z RLS. Podpisany odnośnik jest ważny 60 sekund i działa jak poświadczenie do chwili wygaśnięcia. Serwer sprawdza potwierdzone konto, publikację, wersję, widoczność materiału i uprawnienie. Przyznanie dla płatnego kursu pochodzi z zapisu bazy z ważnością i możliwością odwołania. Publiczna próbka nie odblokowuje innych materiałów.
+
+## Dostęp do LMS
+
+Funkcje LMS wymagają potwierdzonego konta, bieżącej wersji, widocznej kategorii, aktywnego uprawnienia i publikacji materiału. RPC nie przyjmuje identyfikatora właściciela dla postępu, notatek ani zakładek. Kluczem jest `auth.uid()`. RLS ogranicza odczyt do własnych rekordów, a prawa do bezpośredniego zapisu zostały odebrane. Odczyt pliku, także z pominięciem aplikacji, korzysta z tej samej polityki. Każde żądanie zakresu PDF ponownie weryfikuje dostęp. Wydany wcześniej podpisany URL Storage działa do upływu ważności.
+
+Zod sprawdza typ i strukturę bloków. Tekst renderuje React, kod i formuły są danymi, a obrazy wspierają dozwolone lokalne ścieżki lub pliki przypisane do lekcji. Operacje po stronie Next.js weryfikują origin. Odpowiedzi prywatne i zapytania sesyjne mają `no-store`. [Materiały PDF](PDF_GENERATION.md)

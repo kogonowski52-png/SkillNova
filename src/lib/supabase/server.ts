@@ -25,6 +25,9 @@ export async function authDatabase(writable = false) {
   const store = await cookies();
   return createServerClient<Database>(config.url, config.key, {
     cookieOptions: authCookieOptions(),
+    global: {
+      fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
+    },
     cookies: {
       getAll: () => store.getAll(),
       setAll: (

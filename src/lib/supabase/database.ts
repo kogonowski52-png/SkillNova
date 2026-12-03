@@ -1,3 +1,5 @@
+import type { LessonKey } from "@/domain/learning";
+
 export type Role = "student" | "editor" | "support" | "admin" | "superadmin";
 export const roles = [
   "student",
@@ -70,6 +72,22 @@ export type Database = {
     };
     Views: Empty;
     Functions: {
+      lms_library: Rpc<Empty, unknown>;
+      lms_outline: Rpc<{ course_slug: string }, unknown>;
+      lms_enroll_free: Rpc<{ course_slug: string }, boolean>;
+      lms_lesson: Rpc<LessonKey, unknown>;
+      lms_progress: Rpc<
+        LessonKey & { event: "open" | "complete" | "undo" },
+        boolean
+      >;
+      lms_save_note: Rpc<
+        LessonKey & { note_body: string; expected: number },
+        unknown
+      >;
+      lms_bookmark: Rpc<LessonKey & { wanted: boolean }, boolean>;
+      lms_report: Rpc<LessonKey & { report_body: string }, boolean>;
+      lms_personal: Rpc<Empty, unknown>;
+      lms_material_info: Rpc<{ material_id: string }, unknown>;
       get_public_catalog: Rpc<Empty, unknown>;
       get_public_sample: Rpc<{ course_slug: string }, string | null>;
       get_entitled_lesson: Rpc<{ course_slug: string }, string | null>;

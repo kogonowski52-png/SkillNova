@@ -60,3 +60,7 @@ Więcej informacji znajdziesz w [architekturze](docs/ARCHITECTURE.md), [instrukc
 ## Etap 2
 
 W produkcji używaj skonfigurowanej bazy. `npm run --silent catalog:seed` generuje powtarzalny import, a `npm run test:supabase` i `npm run screenshots:stage2` wymagają lokalnych usług i dokumentów testowych. Dla odtwarzania testów ustaw `KURSAVIO_TEST_AUTH=true` i adres Mailpit w `KURSAVIO_TEST_MAILPIT_URL`. Aktualne zrzuty Etapu 2 są w `docs/screenshots/stage-2/`. [Konfiguracja Supabase](docs/SUPABASE_SETUP.md) · [Baza danych](docs/DATABASE.md) · [Autoryzacja](docs/AUTHENTICATION.md)
+
+## Etap 3
+
+Po zalogowaniu otwórz „Moje kursy”, aby dołączyć do dostępnej nauki. Interfejs lekcji działa pod `/nauka/[course]/[lesson]`. Prywatne notatki i zakładki znajdziesz pod `/panel/notatki` oraz `/panel/zakladki`. Podręczniki i dwa pilotaże przygotowuje się poleceniami opisanymi w [LMS](docs/LMS.md). Aktualne zrzuty znajdują się w [Etapie 3](docs/screenshots/stage-3/).

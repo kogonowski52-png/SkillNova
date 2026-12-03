@@ -34,3 +34,7 @@ Ikony kategorii mają kod kolorystyczny niezależny od koloru okładki. Karty za
 | Certyfikat        | Wzór ma oznaczenie dokumentu i przykładowe pola. Tekst obok opisuje warunki uzyskania certyfikatu po wdrożeniu.                                      |
 
 Raport techniczny i wyniki weryfikacji znajdują się w [PROGRESS.md](../PROGRESS.md).
+
+## Środowisko nauki
+
+Panel lekcji ma oddzielną ramę z granatowym tekstem, jasnym papierowym tłem i lawendowymi stanami interakcji. Lewa kolumna prowadzi po modułach, środkowa ma ograniczoną szerokość czytania, a prawa mieści zadania pomocnicze. Na telefonie program staje się wysuwanym dialogiem. Narzędzia trafiają pod lekcję i mają skrót z nagłówka. Tryb ciemny zachowuje hierarchię i wyraźny fokus, a tryb skupienia redukuje nawigację. Tabele przewijają się w obrębie komponentu. [Zrzuty Etapu 3](screenshots/stage-3/)

@@ -41,3 +41,7 @@ docker build --network=none \
 ## Runtime Etapu 2
 
 Przekaż serwerowi konfigurację z [SUPABASE_SETUP.md](SUPABASE_SETUP.md) przez sekrety usługi lub plik środowiskowy poza repozytorium. Obraz korzysta z katalogu i Auth po uruchomieniu, bez przekazywania kluczy do kompilacji i bez publicznego klucza serwerowego. Ustaw proxy HTTPS na origin autoryzacji i ogranicz logowanie do metadanych żądań. Bez Supabase produkcja pokazuje komunikat o niedostępności. W izolowanych testach użyj jawnego trybu `KURSAVIO_CATALOG_MODE=demo` lub testowego projektu Supabase.
+
+## LMS
+
+Wdróż dodatkowe migracje przed uruchomieniem nowej wersji aplikacji. Prosty serwer reverse proxy przekazuje żądania Range i wyłącza buforowanie prywatnego ruchu na `/nauka`, `/panel` i `/materialy`. Kontroluj typy plików, rozmiary i prywatną konfigurację Storage. Utrzymuj osobne środowisko lokalne dla pilotaży i testów cofnięcia uprawnień. Instalacja Chromium potrzebna do generowania PDF jest odrębnym zadaniem od produkcyjnego obrazu Node. [Przewodnik LMS](LMS.md)

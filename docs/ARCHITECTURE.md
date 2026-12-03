@@ -29,3 +29,7 @@ Początkowy model Kursavio to działalność nierejestrowana. Przed wyborem oper
 ## Etap 2
 
 Katalog pobiera dane przez publiczną projekcję PostgreSQL. Treść lekcji, role i dane konta używają osobnych kontraktów dostępu. Serwer odczytuje sesję przez Supabase SSR, a warstwa bazy wymusza RLS niezależnie od interfejsu. Konfiguracja katalogu i sesji jest odczytywana w runtime również w obrazie Docker. [Baza danych](DATABASE.md) · [Autoryzacja](AUTHENTICATION.md)
+
+## Etap 3
+
+Grupa tras publicznych renderuje nagłówek i stopkę po odczycie katalogu. Środowisko nauki ma własną ramę pod `/nauka` i pobiera jedynie metadane kursu oraz bieżącą lekcję. Używa zapytań bez współdzielonego cache, a treść pochodzi z walidowanego JSON lub starszego Markdown. PDF.js jest ładowany w osobnym pakiecie dopiero na żądanie. Postęp i notatki korzystają z server actions i wersjonowanej projekcji Supabase. [LMS](LMS.md) · [Format lekcji](LESSON_CONTENT_FORMAT.md)

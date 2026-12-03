@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { Button } from "@/components/ui/button";
 import {
@@ -7,6 +7,7 @@ import {
   getPublicSample,
   getEntitledLesson,
 } from "@/lib/catalog";
+import { getOutline, learningHref } from "@/lib/lms/server";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta(
@@ -25,6 +26,7 @@ export default async function Lesson({
   const course = await catalogReader.findBySlug(slug);
   if (course?.status !== "published") notFound();
   const sample = course.access === "public_sample";
+  if (!sample && (await getOutline(slug))) redirect(learningHref(slug));
   const lesson = await (sample
     ? getPublicSample(slug)
     : getEntitledLesson(slug));

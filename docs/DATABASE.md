@@ -20,3 +20,7 @@ Planowane szkolenia podstawowe kosztują 29,99 zł, średniozaawansowane 39,99 z
 Funkcja wewnętrzna `grant_course_access` obsługuje nadanie dostępu z jednoznacznym źródłem i identyfikatorem zdarzenia. W przyszłości zweryfikowany webhook płatności może skorzystać z tej funkcji transakcyjnie. Abonament i ręczne nadanie nie wymagają zmiany klucza kursu.
 
 Dziennik `admin_audit` odczytuje właściciel bazy przez połączenie administracyjne. Operacja nadania tej samej roli lub tego samego dostępu zapisana ponownie jako identyczne żądanie nie duplikuje wpisu w audycie.
+
+## Rozszerzenie LMS
+
+Migracje `202612030004_lms.sql` i `202612030005_lms_integrity.sql` dodają pola publikacji, slug i parametry lekcji, walidowaną obudowę JSON, metadane materiałów oraz znaczniki otwarcia. Tabele `lms_notes`, `lms_bookmarks` i `lms_feedback` wiążą konto z konkretną wersją i lekcją. RLS umożliwia odczyt własnych wpisów, a zapisy przechodzą przez funkcje RPC. Indeksy obsługują kurs z wersją, ostatnie otwarcia i opublikowane materiały. Odczyt programu nie zwraca treści lekcji. Rejestracje testowe i oba pilotaże są odrębnymi fixture. [Postępy i wersje](LEARNING_PROGRESS.md)

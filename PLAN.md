@@ -23,3 +23,10 @@ Kryterium odbioru to działający katalog bez zakupów, czytelne rozróżnienie 
 2. Uruchomić sesję Supabase, potwierdzenia poczty, rejestrację, logowanie i reset. Utrzymać blokadę rejestracji bez zatwierdzonych dokumentów.
 3. Udostępnić panel konta, lokalną i serwerową listę ulubionych, obsługę ról i prywatnych materiałów.
 4. Sprawdzić polityki na PostgreSQL i API, uruchomić testy przeglądarkowe, zrzuty oraz test obrazu Docker.
+
+## Etap 3
+
+1. Dodać migracje lekcji, postępów, notatek i metadanych plików. Zachować wcześniejsze kursy i historię.
+2. Udostępnić dedykowany LMS, wznowienie nauki, statusy kursów, dostępność mobilną i czytnik materiałów.
+3. Przygotować dwa pilotaże z ćwiczeniami, arkuszem XLSX, zestawem promptów i podręcznikami PDF. Załadować je wyłącznie lokalnie.
+4. Sprawdzić polityki na PostgreSQL i API, Chromium od 320 px, osiemnaście widoków, wszystkie strony obu PDF i obraz Docker.

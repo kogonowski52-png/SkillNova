@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import {
   Award,
   BookOpen,
+  Bookmark,
+  NotebookPen,
   ChartNoAxesColumn,
   CircleHelp,
   Heart,
@@ -17,8 +19,10 @@ import { signOut } from "@/lib/auth/actions";
 const menu = [
   ["Pulpit", "/panel", LayoutDashboard],
   ["Moje kursy", "/panel/kursy", BookOpen],
-  ["Kontynuuj naukę", "/panel/kursy#darmowa-lekcja", PlayCircle],
+  ["Kontynuuj naukę", "/panel/kursy?stan=w-trakcie", PlayCircle],
   ["Ulubione", "/ulubione", Heart],
+  ["Notatki", "/panel/notatki", NotebookPen],
+  ["Zakładki", "/panel/zakladki", Bookmark],
   ["Postępy", "/panel#postepy", ChartNoAxesColumn],
   ["Certyfikaty", "/panel#certyfikaty", Award],
   ["Zamówienia", "/panel#zamowienia", ShoppingBag],

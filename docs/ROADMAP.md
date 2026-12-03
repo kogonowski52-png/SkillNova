@@ -3,7 +3,7 @@
 1. Fundamenty, profesjonalny design, strona główna, katalog i strony kursów.
 2. Baza danych, autoryzacja, rejestracja i konta użytkowników.
 3. Kompletny system nauki LMS i panel kursanta.
-4. Quizy, egzaminy, śledzenie postępu i certyfikaty PDF z kodem QR.
+4. Oceniane quizy, egzaminy i certyfikaty PDF z kodem QR.
 5. Rozbudowany panel administracyjny.
 6. System tworzenia, edycji i masowego importowania kursów.
 7. Przygotowanie 100 pełnowartościowych kursów wraz z materiałami edukacyjnymi.
@@ -14,3 +14,5 @@
 12. Bezpieczeństwo, testy produkcyjne, kopie zapasowe i wdrożenie.
 
 W Etapie 2 lekcja próbna pozostaje publiczna. Dostęp do prywatnej treści i role są podstawą Etapu 3. Płatności, egzaminy, certyfikaty i pełny LMS są następnymi modułami.
+
+Etap 3 wprowadza automatyczny zapis otwarcia, świadome ukończenie, narzędzia uczącego się i dwa lokalne pilotaże. Praktyka w lekcji pozostaje samooceną. [LMS](LMS.md)

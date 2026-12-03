@@ -26,3 +26,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - W tym środowisku pracuj na istniejącym checkoutcie. Prowadź postęp w `PROGRESS.md`, zakres w `PLAN.md` oraz kolejność rozwoju w `docs/ROADMAP.md`.
 - Przed oddaniem zmian uruchom `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` oraz odpowiednie testy Playwright. Raportuj odrębnie wykonane i pominięte kontrole.
 - Produkcyjny katalog czyta zapowiedzi z bazy. Brak bazy wyłącza konta. Tryb demo musi być oznaczony. Zachowuj UUID konta, identyfikatory SN-xxx i wersjonowane zgody. RLS testuj na rzeczywistym połączeniu, także poza interfejsem.
+- Lekcje LMS importuj w formacie `src/domain/learning.ts`. Wersjonuj program i stabilne slugi. Weryfikuj konkretną lekcję, stan publikacji i uprawnienie po stronie PostgreSQL. Pilotaże i prywatne zasoby nie trafiają do publicznego katalogu.

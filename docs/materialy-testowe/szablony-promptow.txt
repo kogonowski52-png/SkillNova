@@ -1,0 +1,18 @@
+Kursavio · Skuteczne prompty AI · materiał testowy v1.0.0
+
+A. Zespół strony internetowej
+Ola przygotuje nową listę pytań do klientów do piątku. Trzeba uzgodnić nazwy sekcji. Osobę odpowiedzialną ustalimy jutro.
+
+B. Warsztaty dla początkujących
+Tomek zarezerwuje salę we wtorek. Agata przygotuje instrukcję dla uczestników. Termin instrukcji zależy od potwierdzenia programu.
+
+C. Szablon
+Cel: wypisz działania z notatki.
+Kontekst: odbiorcą jest zespół realizujący ustalenia.
+Ograniczenia: trzymaj się informacji wejściowych. Dla brakującego pola wpisz „do ustalenia”.
+Format: tabela Zadanie | Osoba | Termin, a pod nią pytania do wyjaśnienia.
+
+D. Kontrola jakości
+1. Odczytaj każdą decyzję w notatce.
+2. Porównaj imiona i terminy z oryginałem.
+3. Sprawdź, czy pola bez terminu są jawnie oznaczone.

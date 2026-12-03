@@ -18,7 +18,10 @@
     "catalog:validate": "tsx scripts/validate-catalog.ts",
     "catalog:seed": "tsx scripts/catalog-seed.ts",
     "test:supabase": "playwright test --project=supabase",
-    "screenshots:stage2": "playwright test --project=stage2-screenshots"
+    "screenshots:stage2": "playwright test --project=stage2-screenshots",
+    "lms:materials": "tsx scripts/lms/build-materials.ts",
+    "lms:seed": "tsx scripts/lms/seed-pilots.ts",
+    "screenshots:stage3": "playwright test --project=stage3-screenshots"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
@@ -28,6 +31,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.86.0",
     "next": "16.5.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "^3.0.0",
@@ -41,6 +45,7 @@
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.0",
+    "jszip": "^3.10.2",
     "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",

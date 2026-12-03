@@ -1,5 +1,26 @@
 # Postęp projektu
 
+## Etap 3 · 3 grudnia 2026
+
+Dodano dedykowane środowisko nauki z rozwijanym programem, nawigacją lekcji, trybem skupienia i ciemnym, notatkami, zakładkami, plikami oraz zgłaszaniem błędów. Panel kursanta pokazuje wznowienie ostatniej lekcji, kolejną wymaganą lekcję, zakończone materiały, aktywność i kursy z wygasłym dostępem. Dwie nowe migracje stosują uprawnienia do konkretnej opublikowanej lekcji w bieżącej wersji. Po zmianie wersji historia pozostaje na koncie. Cena, status i treści wcześniejszych 100 zapowiedzi oraz publiczna lekcja próbna pozostają dostępne według dotychczasowych zasad.
+
+Domowy budżet w Excelu i Skuteczne prompty AI mają po trzy moduły i sześć lekcji. Obejmują symulatory, ćwiczenia, zadania końcowe, arkusz z rozwiązaniem i zestaw promptów. Podręczniki PDF po pięć stron wygenerowano z opisów lekcji. Sprawdzono wszystkich dziesięć stron, klikalne źródła, osadzone fonty, polskie znaki i struktury arkuszy XLSX. Pilotaże zostały załadowane wyłącznie w lokalnym Supabase.
+
+| Kontrola                                                   | Wynik                                                                    |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ESLint, TypeScript i build Next.js                         | Zaliczone                                                                |
+| Vitest                                                     | 18 z 18                                                                  |
+| Playwright Chromium, publiczne trasy                       | 12 z 12                                                                  |
+| Playwright, Supabase Auth, PostgreSQL, PostgREST i Storage | 10 z 10, w tym 5 scenariuszy LMS                                         |
+| Materiały przetestowane w PDF.js                           | Strony, zoom, pełny ekran, żądanie Range, pobranie i wygaśnięcie podpisu |
+| Chromium i kontrola wizualna                               | 18 zrzutów, sześć szerokości od 320 do 1920 px                           |
+| Docker standalone                                          | Zaliczone z lokalnym Supabase i bez bazy                                 |
+| npm audit dla zależności produkcyjnych                     | 0 zgłoszonych podatności                                                 |
+
+Testy bezpośrednio przez API objęły odrzucenie zapisu na kurs płatny, blokadę szkicu, obcy klucz lekcji i izolację postępów, notatek, zakładek i zgłoszeń. Dostęp po wygaśnięciu i cofnięciu został odrzucony. Ukończenie powtórzone przez równoległe żądania pozostało jednym rekordem. Przegląd SSR obejmował sesję, brak współdzielonego cache, projekcję programu i dozwolone bloki tekstu. Kontrola dostępności objęła klawiaturę, fokus dialogów, ograniczenie animacji i kontrast głównych kolorów. Czytnik przeglądarkowy pozostaje alternatywą dla canvasu w PDF.js. W kontenerze 25 zapytań katalogu zwróciło HTTP 200. Proces Next.js miał po próbie około 258 MiB RSS, bez restartu i OOM. To pomiar lokalnej próby uruchomieniowej.
+
+[Zrzuty](docs/screenshots/stage-3/) · [Podręczniki testowe](docs/materialy-testowe/) · [Przewodnik LMS](docs/LMS.md) · [Format bloków](docs/LESSON_CONTENT_FORMAT.md)
+
 ## Etap 2 · 3 grudnia 2026
 
 Katalog korzysta z PostgreSQL i Supabase. Trzy migracje tworzą katalog, wersje i treści kursów, produkty i ceny w groszach, konta z wersjonowanymi zgodami, role i audyt oraz zapisy, uprawnienia, postępy i prywatne materiały. Import objął 100 zapowiedzi, jedną publiczną lekcję, 10 kategorii, 8 ścieżek, 6 pakietów i dwa warianty Premium. Powtórny import zachował 101 pozycji oraz ręcznie zmienioną cenę.
