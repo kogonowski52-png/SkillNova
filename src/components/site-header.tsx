@@ -6,8 +6,10 @@ import {
   Heart,
   ShoppingBag,
 } from "lucide-react";
+import { platformSettings } from "@/lib/website";
 import { getCatalog } from "@/lib/catalog";
-import { getAccount, mayAdminister } from "@/lib/auth/session";
+import { getAccount } from "@/lib/auth/session";
+import { can } from "@/lib/admin/access";
 import { signOut } from "@/lib/auth/actions";
 import { normalize } from "@/domain/text";
 import { Brand } from "./brand";
@@ -25,8 +27,11 @@ const navigation = [
 ];
 
 export async function SiteHeader() {
-  const [{ categories, courses, featured: featuredCourses }, account] =
-    await Promise.all([getCatalog(), getAccount()]);
+  const [
+    { categories, courses, featured: featuredCourses },
+    account,
+    settings,
+  ] = await Promise.all([getCatalog(), getAccount(), platformSettings()]);
   const searchItems = courses.map(({ title, slug, tags }) => ({
     title,
     slug,
@@ -38,7 +43,7 @@ export async function SiteHeader() {
       <Link href="/panel/kursy">Moje kursy</Link>
       <Link href="/ulubione">Ulubione</Link>
       <Link href="/panel/ustawienia">Ustawienia konta</Link>
-      {account && mayAdminister(account.role) && (
+      {account && can(account.role, "desk") && (
         <Link href="/administracja">Administracja</Link>
       )}
       <form action={signOut}>
@@ -52,7 +57,7 @@ export async function SiteHeader() {
         Przejdź do treści
       </a>
       <div className="header-main container">
-        <Brand />
+        <Brand name={settings.brand.name} logo={settings.brand.logo} />
         <HeaderSearch items={searchItems} />
         <div className="header-user">
           <Link

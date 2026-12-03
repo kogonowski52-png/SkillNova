@@ -111,6 +111,8 @@ export const categoryById = Object.fromEntries(
 ) as Record<CategoryId, Category>;
 export type CategoryIconName = (typeof categories)[number]["icon"];
 export type Category = {
+  image?: string | null;
+  seo?: { title?: string | null; description?: string | null };
   id: string;
   name: string;
   short: string;

@@ -15,7 +15,7 @@ import { SectionIntro } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { getCatalog } from "@/lib/catalog";
 import { getOfferType } from "@/lib/offer-pages";
-import { meta } from "@/lib/seo";
+import { pageMeta, redirectOldPath } from "@/lib/website";
 import type { OfferType } from "@/data/offers";
 import { courseCountLabel, priceLabel } from "@/domain/course";
 
@@ -23,14 +23,19 @@ export async function offerMetadata(oferta: OfferType, slug: string) {
   const offer = (await getOfferType(oferta)).offers.find(
     (item) => item.slug === slug,
   );
-  if (!offer) notFound();
-  return meta(
-    offer.title,
-    `Program obejmuje ${offer.skills.join(", ")}.`,
+  if (!offer) {
+    await redirectOldPath("/" + oferta + "/" + slug);
+    notFound();
+  }
+  return pageMeta(
+    offer.seo?.title || offer.title,
+    offer.seo?.description ||
+      offer.description ||
+      `Program obejmuje ${offer.skills.join(", ")}.`,
     `/${oferta}/${slug}`,
     {
       index: false,
-      image: coverSource(offer.art),
+      image: offer.image ?? coverSource(offer.art),
     },
   );
 }
@@ -45,7 +50,10 @@ export async function OfferPage({
   const { title, offers, type } = await getOfferType(oferta);
   const { courses: publicCourses, categoryById } = await getCatalog();
   const offer = offers.find((item) => item.slug === slug);
-  if (!offer) notFound();
+  if (!offer) {
+    await redirectOldPath("/" + oferta + "/" + slug);
+    notFound();
+  }
   const courses = offer.courses.flatMap((id) =>
     publicCourses.filter((course) => Number(course.id.slice(3)) === id),
   );
@@ -71,7 +79,7 @@ export async function OfferPage({
                 {isPath ? "Ścieżka zawodowa" : "Pakiet edukacyjny"}
               </span>
               <h1>{offer.title}</h1>
-              <p>{offer.skills.join(" · ")}</p>
+              <p>{offer.description || offer.skills.join(" · ")}</p>
               <div className="detail-meta">
                 <span>
                   <Layers3 size={17} />
@@ -101,7 +109,11 @@ export async function OfferPage({
             >
               <div className="purchase-panel">
                 <div className="course-stage-cover">
-                  <CourseCover art={offer.art} priority />
+                  <CourseCover
+                    source={offer.image ?? undefined}
+                    art={offer.art}
+                    priority
+                  />
                   <span className="course-status">W przygotowaniu</span>
                 </div>
                 <div className="course-purchase-info">

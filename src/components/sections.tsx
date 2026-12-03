@@ -71,7 +71,11 @@ export async function OfferCard({
       style={categoryStyle(category)}
     >
       <div className="offer-art">
-        <CourseCover art={offer.art} variant={type === "pakiety" ? 4 : 0} />
+        <CourseCover
+          source={offer.image ?? undefined}
+          art={offer.art}
+          variant={type === "pakiety" ? 4 : 0}
+        />
         <span className="course-status">Zapowiedź</span>
       </div>
       <div className="offer-body">

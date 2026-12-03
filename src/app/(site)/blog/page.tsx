@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CourseCover } from "@/components/course-card";
-import { articles } from "@/data/editorial";
-import { meta } from "@/lib/seo";
+import { getArticles, pageMeta } from "@/lib/website";
 
-export const metadata = meta(
-  "Blog edukacyjny",
-  "Praktyczne poradniki Kursavio o AI, Excelu i nauce w pracy.",
-  "/blog",
-);
+export const generateMetadata = () =>
+  pageMeta(
+    "Blog edukacyjny",
+    "Praktyczne poradniki Kursavio o AI, Excelu i nauce w pracy.",
+    "/blog",
+  );
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const articles = await getArticles();
   return (
     <>
       <div className="page-banner">
@@ -24,7 +25,7 @@ export default function BlogPage() {
       <section className="section container three-grid">
         {articles.map((article) => (
           <article className="editorial-card" key={article.slug}>
-            <CourseCover art={article.image} />
+            <CourseCover source={article.imagePath} art={article.image} />
             <div>
               <span className="eyebrow">
                 {article.category} · {article.minutes} min

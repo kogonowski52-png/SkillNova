@@ -1,17 +1,27 @@
 import type { MetadataRoute } from "next";
 import { getCatalog } from "@/lib/catalog";
-import { articles } from "@/data/editorial";
+import { getArticles, getSeo } from "@/lib/website";
 import { siteIndexable, siteUrl } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!siteIndexable) return [];
-  const { published: publishedCourses } = await getCatalog();
-  return [
+  const [{ published: publishedCourses }, articles] = await Promise.all([
+    getCatalog(),
+    getArticles(),
+  ]);
+  const paths = [
     "/",
     "/kursy",
     "/blog",
     "/akademia",
     ...articles.map((article) => `/blog/${article.slug}`),
     ...publishedCourses.map((course) => `/kursy/${course.slug}`),
-  ].map((path) => ({ url: new URL(path, siteUrl).href }));
+  ];
+  const overrides = await Promise.all(paths.map((path) => getSeo(path)));
+  return paths.flatMap((path, index) =>
+    overrides[index]?.index === false ||
+    (overrides[index]?.canonical && overrides[index].canonical !== path)
+      ? []
+      : [{ url: new URL(path, siteUrl).href }],
+  );
 }

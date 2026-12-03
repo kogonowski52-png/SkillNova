@@ -49,3 +49,7 @@ Wdróż dodatkowe migracje przed uruchomieniem nowej wersji aplikacji. Prosty se
 ## Egzaminy i certyfikaty
 
 Zastosuj migracje Etapu 4 przed aktualizacją obrazu i skonfiguruj prywatny Storage. Utrzymuj osobne banki produkcyjne i testowe. Zatwierdzenie wystawcy i domeny weryfikacji jest wymagane do wydawania certyfikatów. Po wdrożeniu sprawdź generowanie dokumentu i otwarcie linku QR. [Konfiguracja certyfikatów](CERTIFICATES.md)
+
+## Administracja Etapu 5
+
+Zastosuj migracje `202612030009`–`202612030015` przed przełączeniem aplikacji. Właściciel musi potwierdzić TOTP dla krytycznych operacji. Skonfiguruj atestację biblioteki i limit reverse proxy przed włączeniem przesyłania plików. Ustaw `KURSAVIO_RELEASE` na identyfikator publikowanego wydania. Weryfikuj TLS, wysyłkę poczty i kopie zapasowe przez właściwe narzędzia dostawcy. Produkcyjne operacje wydawania certyfikatów wymagają zatwierdzonego wystawcy, adresu weryfikacji i serwerowego klucza z Etapu 4. [Biblioteka](MEDIA_LIBRARY.md) · [Uprawnienia](ADMIN_PERMISSIONS.md)

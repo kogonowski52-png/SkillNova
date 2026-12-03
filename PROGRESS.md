@@ -1,5 +1,32 @@
 # Postęp projektu
 
+## Etap 5 · 3 grudnia 2026
+
+Dodano odrębne centrum administracji z pulpitem PostgreSQL, nawigacją według uprawnień, filtrami okresu, widokiem mobilnym i trybem ciemnym. Siedem nowych migracji rozszerza istniejący katalog, konta, egzaminy, certyfikaty i audyt. Identyfikatory kursów i migracje Etapów 1–4 zachowano.
+
+Administracja obejmuje katalog z eksportem CSV, centrum gotowości, recenzję, wersje programu, kategorie, prywatne materiały, cennik z historią, pakiety i ścieżki. Publikacja wymaga pozytywnej recenzji innego operatora i spełnienia warunków sprawdzanych w bazie. Archiwizacja ukrywa ofertę i zachowuje aktywne uprawnienia. Test z pełnym kursem, publikacją i archiwizacją zakończono lokalnie w wycofanej transakcji.
+
+Banki pytań i egzaminy używają migawek Etapu 4. Wydanie egzaminu przypina zatwierdzone pytania po sprawdzeniu puli, modułów i progów. Raporty pokazują rzeczywiste próby, rozkłady i obszary trudności. Dostęp do banku, klucza, klientów, cen i ustawień rozstrzyga PostgreSQL. Potwierdzenie TOTP w Supabase Auth jest wymagane dla krytycznych zmian. Katalog, ceny, wersje egzaminów, CMS i zgłoszenia zachowują kontrolę równoczesnej edycji.
+
+Panel klientów obsługuje nadawanie i cofanie niezależnych źródeł dostępu, przydzielanie ról, zawieszenia i kolejkę spraw. Notatki wewnętrzne pozostają dostępne obsłudze. CMS publikuje wersje strony głównej i artykułów. Harmonogram bloga wybiera zatwierdzoną wersję zgodnie z jej datą wejścia w życie. Dokumenty prawne zachowują poprzednie wersje i zgodę przypisaną do konkretnego wydania.
+
+| Kontrola                                                                                           | Wynik                                                                                      |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| ESLint, TypeScript, build Next.js i walidacja 101 rekordów                                         | Zaliczone                                                                                  |
+| Vitest                                                                                             | 26 z 26                                                                                    |
+| Playwright Chromium, publiczne trasy                                                               | 12 z 12                                                                                    |
+| Playwright w produkcyjnym obrazie Docker z lokalnym PostgreSQL, Auth, PostgREST, Storage i Mailpit | 22 z 22, w tym 7 scenariuszy Etapu 5                                                       |
+| Czysta baza PostgreSQL z infrastrukturą Auth i Storage                                             | Zastosowano wszystkie 15 migracji                                                          |
+| Realne zrzuty Chromium                                                                             | 30 ekranów, układ sprawdzony przy 320, 390, 768, 1024, 1440 i 1920 px                      |
+| Próba na 1200 syntetycznych szkicach w transakcji                                                  | Wyszukiwanie i paginacja około 16 ms. Przeliczenie gotowości z filtrem braków około 708 ms |
+| npm audit dla zależności produkcyjnych                                                             | 0 zgłoszonych podatności                                                                   |
+
+W kontenerze potwierdzono sesję AAL2, uprawnienia pięciu ról, odrzucenie fałszywej sygnatury i nieuprawnionego potwierdzenia materiału. Operator pobrał automatycznie wygenerowany PDF certyfikatu z prywatnego Storage. Sprawdzono również odmowę redaktora, prywatne odpowiedzi obsługi, historię cen, formuły w eksporcie oraz zachowanie wcześniejszych wyników i zapisów nauki.
+
+Wdrożenie produkcyjne wymaga migracji, bieżącej konfiguracji Supabase, oddzielnego klucza atestacji biblioteki, MFA operatorów, zatwierdzenia dokumentów i wystawcy oraz kontroli domeny, poczty i kopii. Pełny edytor bloków i masowy import są w zakresie Etapu 6. Moduł sprzedaży pokazuje stan przygotowania do integracji. Procedura faktycznego usuwania danych konta oraz pełne monitorowanie SEO wymagają odrębnych działań operatorskich.
+
+[Zrzuty z Chromium](docs/screenshots/stage-5/) · [Instrukcja właściciela i trasy](docs/ADMINISTRATION.md) · [Macierz uprawnień](docs/ADMIN_PERMISSIONS.md) · [Publikacja](docs/COURSE_PUBLICATION_WORKFLOW.md) · [Biblioteka](docs/MEDIA_LIBRARY.md) · [CMS](docs/CMS.md)
+
 ## Etap 4 · 3 grudnia 2026
 
 Trzy migracje dodają prywatny bank pytań, wersjonowane quizy i egzaminy, historię podejść, wydawanie certyfikatów i audyt decyzji administracyjnych. Panel kursanta i LMS prowadzą od quizu w module do egzaminu, analizy wyniku i pobrania certyfikatu. PostgreSQL losuje pytania według limitów modułu i opcjonalnie poziomu trudności, zapisuje migawkę każdego podejścia, pilnuje czasu i oblicza wynik. Uczeń może zapisać odpowiedzi, wznowić próbę i oznaczyć pytanie do powtórki.
@@ -8,16 +35,16 @@ Pilotaże „Domowy budżet w Excelu” i „Skuteczne prompty AI” mają łąc
 
 Wydanie certyfikatu kursu wymaga zaliczenia programu i egzaminu, aktywnego dostępu oraz potwierdzenia imienia i nazwiska. PDF trafia do prywatnego Storage. QR prowadzi do publicznego statusu dokumentu. Opcjonalne sprawdzenie nazwiska zwraca jedynie informację o zgodności i podlega limitowi prób. Korekta wystawia nowy numer i odsyłacz po zatwierdzeniu przez uprawnionego administratora. Dostarczono osobne szablony PDF kursu i ścieżki.
 
-| Kontrola | Wynik |
-| --- | --- |
-| ESLint, TypeScript, build Next.js, walidacja katalogu | Zaliczone, 101 poprawnych rekordów katalogu |
-| Vitest | 23 z 23 |
-| Playwright Chromium, publiczne trasy | 12 z 12 |
-| Playwright, lokalne PostgreSQL, Supabase Auth, PostgREST i Storage | 15 z 15, w tym 5 scenariuszy egzaminów i certyfikatów |
-| Chromium, kontrola wizualna | 17 zrzutów, sześć szerokości od 320 do 1920 px, klawiatura i tryb ciemny |
-| PDF kursu i ścieżki | Dwa wzory A4, sprawdzone polskie znaki, długie nazwisko i tytuł oraz odczyt QR z renderów |
-| Produkcyjny obraz Docker z lokalnym Supabase | Wydano i pobrano PDF z prywatnego Storage. Odczytany QR prowadził do adresu weryfikacji dokumentu |
-| npm audit dla zależności produkcyjnych | 0 zgłoszonych podatności |
+| Kontrola                                                           | Wynik                                                                                             |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| ESLint, TypeScript, build Next.js, walidacja katalogu              | Zaliczone, 101 poprawnych rekordów katalogu                                                       |
+| Vitest                                                             | 23 z 23                                                                                           |
+| Playwright Chromium, publiczne trasy                               | 12 z 12                                                                                           |
+| Playwright, lokalne PostgreSQL, Supabase Auth, PostgREST i Storage | 15 z 15, w tym 5 scenariuszy egzaminów i certyfikatów                                             |
+| Chromium, kontrola wizualna                                        | 17 zrzutów, sześć szerokości od 320 do 1920 px, klawiatura i tryb ciemny                          |
+| PDF kursu i ścieżki                                                | Dwa wzory A4, sprawdzone polskie znaki, długie nazwisko i tytuł oraz odczyt QR z renderów         |
+| Produkcyjny obraz Docker z lokalnym Supabase                       | Wydano i pobrano PDF z prywatnego Storage. Odczytany QR prowadził do adresu weryfikacji dokumentu |
+| npm audit dla zależności produkcyjnych                             | 0 zgłoszonych podatności                                                                          |
 
 Bezpośrednie próby przez API potwierdziły izolację cudzych podejść, ukrycie klucza odpowiedzi, brak możliwości wpisania własnej punktacji oraz odmowę przedwczesnego wydania i pobrania cudzego pliku. Sprawdzono upływ czasu, równoczesny zapis, zakończenie, wydanie i pobieranie, a także zachowanie wyników po zmianie wersji egzaminu. Próbki PDF zawierają fikcyjne dane. Jakość wydruku oceniono na renderach.
 

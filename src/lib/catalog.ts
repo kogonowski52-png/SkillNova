@@ -10,6 +10,13 @@ import { authDatabase, publicDatabase } from "./supabase/server";
 import { getAccount } from "./auth/session";
 import { demoCatalogEnabled } from "./supabase/config";
 
+const publicImage = z
+  .string()
+  .regex(/^\/images\/[a-zA-Z0-9._/-]+\.(png|jpe?g|webp|avif)$/)
+  .refine((value) => !/(?:^|\/)\.\.?(?:\/|$)/.test(value));
+const optionalSeo = z
+  .object({ title: z.string().nullish(), description: z.string().nullish() })
+  .optional();
 const categorySchema = z.object({
   id: slugSchema,
   name: z.string().min(1),
@@ -19,6 +26,8 @@ const categorySchema = z.object({
   tint: z.string().regex(/^#[0-9a-f]{6}$/i),
   icon: z.enum(categories.map((c) => c.icon)),
   subjects: z.array(z.string()),
+  image: publicImage.nullish(),
+  seo: optionalSeo,
 });
 const offerSchema = z.object({
   slug: slugSchema,
@@ -30,6 +39,9 @@ const offerSchema = z.object({
   hours: z.number(),
   level: z.string(),
   skills: z.array(z.string()),
+  description: z.string().optional(),
+  image: publicImage.nullish(),
+  seo: optionalSeo,
 });
 const snapshot = z.object({
   categories: z.array(categorySchema),

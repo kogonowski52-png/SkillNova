@@ -73,6 +73,62 @@ export type Database = {
     };
     Views: Empty;
     Functions: {
+      admin_capabilities: Rpc<Empty, unknown>;
+      admin_catalog: Rpc<
+        { section: string; filters?: Record<string, unknown> },
+        unknown
+      >;
+      admin_desk: Rpc<
+        { section: string; filters?: Record<string, unknown> },
+        unknown
+      >;
+      admin_content: Rpc<
+        { section: string; filters?: Record<string, unknown> },
+        unknown
+      >;
+      admin_assessments: Rpc<
+        { section: string; filters?: Record<string, unknown> },
+        unknown
+      >;
+      admin_media: Rpc<
+        { section: string; filters?: Record<string, unknown> },
+        unknown
+      >;
+      admin_catalog_update: Rpc<
+        { operation: string; payload: Record<string, unknown> },
+        unknown
+      >;
+      admin_desk_update: Rpc<
+        { operation: string; payload: Record<string, unknown> },
+        unknown
+      >;
+      admin_content_update: Rpc<
+        { operation: string; payload: Record<string, unknown> },
+        unknown
+      >;
+      admin_assessments_update: Rpc<
+        { operation: string; payload: Record<string, unknown> },
+        unknown
+      >;
+      admin_media_update: Rpc<
+        { operation: string; payload: Record<string, unknown> },
+        unknown
+      >;
+      admin_certificate_file: Rpc<{ document: string }, unknown>;
+      website_seo: Rpc<{ path: string }, unknown>;
+      platform_public_settings: Rpc<Empty, unknown>;
+      website_public: Rpc<{ content_kind: string; target?: string }, unknown>;
+      website_redirect: Rpc<{ path: string }, string | null>;
+      support_self: Rpc<{ case_id?: string }, unknown>;
+      support_self_send: Rpc<
+        {
+          case_id: string | null;
+          category: string | null;
+          title: string | null;
+          body: string;
+        },
+        string
+      >;
       assessments_for_course: Rpc<{ course_slug: string }, unknown>;
       assessment_overview: Rpc<Empty, unknown>;
       assessment_attempt: Rpc<{ attempt: string }, unknown>;

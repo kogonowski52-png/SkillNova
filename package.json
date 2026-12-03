@@ -26,6 +26,7 @@
     "assessments:validate": "tsx scripts/assessments/import-bank.ts",
     "certificates:examples": "tsx scripts/assessments/example-certificates.ts",
     "screenshots:stage4": "playwright test --project=stage4-screenshots",
+    "screenshots:stage5": "playwright test --project=stage5-screenshots",
     "certificates:check": "node scripts/assessments/check-pdf.mjs"
   },
   "dependencies": {

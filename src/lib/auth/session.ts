@@ -16,11 +16,12 @@ export const getAccount = cache(async () => {
     error,
   } = await db.auth.getUser();
   if (error || !user?.email_confirmed_at) return null;
-  const [profile, membership] = await Promise.all([
+  const [profile, membership, capability] = await Promise.all([
     db.from("profiles").select("*").eq("user_id", user.id).single(),
     db.from("user_roles").select("role").eq("user_id", user.id).single(),
+    db.rpc("admin_capabilities"),
   ]);
-  if (!profile.data || !membership.data) return null;
+  if (!profile.data || !membership.data || !capability.data) return null;
   return {
     id: user.id,
     email: user.email ?? "",

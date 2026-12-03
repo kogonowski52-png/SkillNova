@@ -18,15 +18,18 @@ import { Button } from "@/components/ui/button";
 import { catalogReader, getCatalog } from "@/lib/catalog";
 import { categoryStyle } from "@/components/category-visual";
 import { duration, formats, levels, priceLabel } from "@/domain/course";
-import { meta } from "@/lib/seo";
+import { pageMeta, redirectOldPath } from "@/lib/website";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const course = await catalogReader.findBySlug(slug);
-  if (!course) notFound();
-  return meta(course.seo.title, course.seo.description, `/kursy/${slug}`, {
+  if (!course) {
+    await redirectOldPath("/kursy/" + slug);
+    notFound();
+  }
+  return pageMeta(course.seo.title, course.seo.description, `/kursy/${slug}`, {
     index: course.status === "published",
     image: coverSource(course.cover.art, course.cover.asset),
   });
@@ -35,10 +38,14 @@ export async function generateMetadata({ params }: Props) {
 export default async function CoursePage({ params }: Props) {
   const { slug } = await params;
   const course = await catalogReader.findBySlug(slug);
-  if (!course) notFound();
+  if (!course) {
+    await redirectOldPath("/kursy/" + slug);
+    notFound();
+  }
   const { courses: publicCourses, categoryById, bundles } = await getCatalog();
-  const published =
-    course.status === "published" && course.access === "public_sample";
+  const live = course.status === "published";
+  const published = live && course.access === "public_sample";
+  const freeCourse = live && course.access === "account_free";
   const category = categoryById[course.category];
   const related = publicCourses
     .filter((item) => item.category === course.category && item.slug !== slug)
@@ -46,33 +53,49 @@ export default async function CoursePage({ params }: Props) {
   const relatedBundles = bundles.filter((bundle) =>
     bundle.courses.includes(Number(course.id.slice(3))),
   );
-  const courseFaq = published
-    ? [
-        [
-          "Czy potrzebuję konta?",
-          "Darmowa lekcja i ćwiczenie są dostępne bez logowania.",
-        ],
-        [
-          "Czy otrzymam certyfikat?",
-          "Ta lekcja próbna nie kończy się certyfikatem.",
-        ],
-      ]
-    : [
-        [
-          "Kiedy kurs będzie dostępny?",
-          "Program i cena są planowane. Materiały zostaną udostępnione po opracowaniu i przeglądzie.",
-        ],
-        [
-          "Czy mogę kupić kurs?",
-          "Kurs jest w przygotowaniu. Wpłaty i rezerwacje będą możliwe po uruchomieniu sprzedaży.",
-        ],
-        [
-          "Czy kurs obejmuje certyfikat?",
-          course.certificate
-            ? "Certyfikat ukończenia akademii jest przewidziany w programie."
-            : "Obecny plan kursu nie obejmuje certyfikatu.",
-        ],
-      ];
+  const courseFaq =
+    live && !published
+      ? [
+          [
+            "Jak otworzyć kurs?",
+            freeCourse
+              ? "Zaloguj się i zapisz na kurs w panelu nauki."
+              : "Zaloguj się na konto z aktywnym dostępem. Sprzedaż kursów pozostaje wyłączona.",
+          ],
+          [
+            "Jak uzyskam certyfikat?",
+            course.certificate
+              ? "Ukończ wymagane lekcje, zalicz egzamin i potwierdź dane do dokumentu."
+              : "Program nie obejmuje certyfikatu.",
+          ],
+        ]
+      : published
+        ? [
+            [
+              "Czy potrzebuję konta?",
+              "Darmowa lekcja i ćwiczenie są dostępne bez logowania.",
+            ],
+            [
+              "Czy otrzymam certyfikat?",
+              "Ta lekcja próbna nie kończy się certyfikatem.",
+            ],
+          ]
+        : [
+            [
+              "Kiedy kurs będzie dostępny?",
+              "Program i cena są planowane. Materiały zostaną udostępnione po opracowaniu i przeglądzie.",
+            ],
+            [
+              "Czy mogę kupić kurs?",
+              "Kurs jest w przygotowaniu. Wpłaty i rezerwacje będą możliwe po uruchomieniu sprzedaży.",
+            ],
+            [
+              "Czy kurs obejmuje certyfikat?",
+              course.certificate
+                ? "Certyfikat ukończenia akademii jest przewidziany w programie."
+                : "Obecny plan kursu nie obejmuje certyfikatu.",
+            ],
+          ];
   return (
     <>
       <section className="course-stage" style={categoryStyle(category)}>
@@ -103,7 +126,11 @@ export default async function CoursePage({ params }: Props) {
                 <span>
                   <BookOpen size={17} />
                   {course.lessonCount}{" "}
-                  {published ? "lekcja" : "planowanych lekcji"}
+                  {published
+                    ? "lekcja"
+                    : live
+                      ? "lekcji"
+                      : "planowanych lekcji"}
                 </span>
                 <span>
                   <Clock3 size={17} />
@@ -127,10 +154,12 @@ export default async function CoursePage({ params }: Props) {
               <div className="purchase-panel">
                 <div className="course-stage-cover">
                   <CourseCover {...course.cover} priority />
-                  <span
-                    className={`course-status ${published ? "is-live" : ""}`}
-                  >
-                    {published ? "Dostępna lekcja" : "W przygotowaniu"}
+                  <span className={`course-status ${live ? "is-live" : ""}`}>
+                    {published
+                      ? "Dostępna lekcja"
+                      : live
+                        ? "Kurs opublikowany"
+                        : "W przygotowaniu"}
                   </span>
                 </div>
                 <div className="course-purchase-info">
@@ -139,16 +168,28 @@ export default async function CoursePage({ params }: Props) {
                       <span className="eyebrow">
                         {published
                           ? "Dostęp bez konta"
-                          : "Planowana cena kursu"}
+                          : freeCourse
+                            ? "Dostęp po zalogowaniu"
+                            : live
+                              ? "Cena kursu"
+                              : "Planowana cena kursu"}
                       </span>
                       <strong className="purchase-price">
-                        {published ? "Bezpłatnie" : priceLabel(course.price)}
+                        {published || freeCourse
+                          ? "Bezpłatnie"
+                          : priceLabel(course.price)}
                       </strong>
                     </div>
                     {published ? (
                       <Button asChild>
                         <Link href={`/kursy/${slug}/lekcja`}>
                           <Play size={16} /> Otwórz lekcję
+                        </Link>
+                      </Button>
+                    ) : live ? (
+                      <Button asChild>
+                        <Link href={`/nauka/${slug}`}>
+                          <BookOpen size={16} /> Otwórz panel nauki
                         </Link>
                       </Button>
                     ) : (
@@ -158,7 +199,11 @@ export default async function CoursePage({ params }: Props) {
                     )}
                   </div>
                   <h2>
-                    {published ? "W lekcji znajdziesz" : "Co przewiduje cena?"}
+                    {published
+                      ? "W lekcji znajdziesz"
+                      : live
+                        ? "W programie kursu"
+                        : "Co przewiduje cena?"}
                   </h2>
                   <ul className="purchase-facts">
                     {course.formats.map((format) => (
@@ -223,7 +268,13 @@ export default async function CoursePage({ params }: Props) {
             </section>
           </div>
           <section id="program">
-            <h2>{published ? "Program lekcji" : "Planowany program"}</h2>
+            <h2>
+              {published
+                ? "Program lekcji"
+                : live
+                  ? "Program kursu"
+                  : "Planowany program"}
+            </h2>
             <p>
               {course.moduleCount}{" "}
               {course.moduleCount === 1 ? "moduł" : "modułów"} ·{" "}
@@ -242,7 +293,9 @@ export default async function CoursePage({ params }: Props) {
           </section>
           <section id="materialy">
             <h2>
-              {published ? "Materiały" : "Planowane materiały i zaliczenie"}
+              {live
+                ? "Materiały i zaliczenie"
+                : "Planowane materiały i zaliczenie"}
             </h2>
             <ul className="pill-row tag-list">
               {course.formats.map((format) => (
@@ -253,7 +306,9 @@ export default async function CoursePage({ params }: Props) {
             </ul>
             <p>
               {course.certificate
-                ? "Aby otrzymać certyfikat Kursavio, po uruchomieniu programu ukończ lekcje i zalicz końcowe sprawdzenie wiedzy."
+                ? live
+                  ? "Ukończ wymagane lekcje i zalicz egzamin, aby otrzymać certyfikat Kursavio."
+                  : "Aby otrzymać certyfikat Kursavio, po uruchomieniu programu ukończ lekcje i zalicz końcowe sprawdzenie wiedzy."
                 : published
                   ? "Lekcja zawiera przykład i zadanie do samodzielnego wykonania."
                   : "Plan przewiduje sprawdzenie wiedzy na praktycznym scenariuszu."}

@@ -40,6 +40,7 @@ const privatePaths = new Set([
   "/panel",
   "/panel/kursy",
   "/panel/egzaminy",
+  "/panel/zgloszenia",
   "/panel/certyfikaty",
   "/administracja/certyfikaty",
   "/panel/notatki",
@@ -51,6 +52,8 @@ const privatePaths = new Set([
 export function safeReturnPath(value: unknown) {
   return typeof value === "string" &&
     (privatePaths.has(value) ||
+      (value.length <= 210 &&
+        /^\/administracja(?:\/[a-z0-9-]+){1,2}$/.test(value)) ||
       (/^\/(?:nauka|egzaminy)\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(
         value,
       ) &&

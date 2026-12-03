@@ -37,3 +37,7 @@ Grupa tras publicznych renderuje nagłówek i stopkę po odczycie katalogu. Śro
 ## Etap 4
 
 Osobne trasy egzaminu renderują przypiętą projekcję migawek z PostgreSQL. Interfejs obsługuje odpowiedzi i wznowienie. Baza decyduje o czasie, punktach, zaliczeniu i wystawieniu dokumentu. PDF powstaje w procesie Node.js i trafia do prywatnego magazynu. Publiczny rejestr zwraca minimalny zestaw pól. [Egzaminy](ASSESSMENTS.md) · [Certyfikaty](CERTIFICATES.md)
+
+## Centrum zarządzania
+
+Trasy administracji używają odrębnego AdminShell oraz wspólnych tabel, filtrów i formularzy. Server Actions używają sesji operatora. Warstwa SQL rozstrzyga dostęp i zatwierdza zmiany w istniejących tabelach domenowych. CMS publikuje wyłącznie ustrukturyzowane projekcje treści. Biblioteka edukacyjna używa prywatnego Storage oraz potwierdzania integralności pomiędzy zapisem obiektu i metadanych. [Narzędzia właściciela](ADMINISTRATION.md)

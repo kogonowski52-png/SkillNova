@@ -1,0 +1,19 @@
+# Role w administracji
+
+Macierz po stronie aplikacji znajduje się w `src/lib/admin/access.ts`. W PostgreSQL rozstrzyga `app_private.admin_can`. Zmiany kontraktu sprawdzaj w obu miejscach i testuj bezpośrednio przez PostgREST.
+
+| Operacja                                                         | Kursant | Redaktor | Obsługa | Administrator | Właściciel |
+| ---------------------------------------------------------------- | ------- | -------- | ------- | ------------- | ---------- |
+| Własne konto i nauka                                             | tak     | tak      | tak     | tak           | tak        |
+| Pulpit i raporty zbiorcze                                        |         | tak      | tak     | tak           | tak        |
+| Robocze kursy, kategorie, materiały i CMS                        |         | tak      |         | tak           | tak        |
+| Robocze egzaminy i banki                                         |         | tak      |         | tak           | tak        |
+| Odczyt i zapis klucza odpowiedzi po MFA                          |         | tak      |         | tak           | tak        |
+| Obsługa spraw i podstawowe dane klientów                         |         |          | tak     | tak           | tak        |
+| Wyniki indywidualne, certyfikaty i dostępy                       |         |          |         | tak           | tak        |
+| Publikacja po kontroli, cennik i audyt                           |         |          |         | tak           | tak        |
+| Zmiana ról, zawieszenie, dokumenty prawne, wystawca i ustawienia |         |          |         |               | tak        |
+
+Krytyczne operacje sprawdzają w JWT podpisanym przez Supabase Auth poziom `aal2`. Kod TOTP jest weryfikowany przez Supabase. Główna macierz działa również po zmianie roli w tej samej sesji, ponieważ serwer odczytuje rolę z bazy. Użytkownik nie może zmienić swojej roli ani zawiesić samego siebie. Roli właściciela nie można zawiesić. Odebranie roli drugiemu właścicielowi wymaga pozostającego aktywnego właściciela jako operatora. Pierwsze nadanie uprawnień jest oddzielną operacją SQL z audytem.
+
+Uprawnienie do recenzji eksperckiej nadaje właściciel konta innej, kwalifikowanej osobie po sprawdzeniu kompetencji i zapisaniu uzasadnienia. Uprawnienie dotyczy administratorów i właścicieli. Recenzent zatwierdzający kurs musi być inną osobą niż ta, która przekazała go do recenzji. Sama zmiana roli nie zatwierdza kursów ani dokumentów.

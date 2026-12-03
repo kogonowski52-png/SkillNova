@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingIncludes: {
     "/certyfikaty/pliki/**": ["./src/lib/assessment/font-assets/*.ttf"],
+    "/administracja/certyfikaty/**/plik": [
+      "./src/lib/assessment/font-assets/*.ttf",
+    ],
   },
   poweredByHeader: false,
   devIndicators: false,

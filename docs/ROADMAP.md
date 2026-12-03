@@ -18,3 +18,5 @@ W Etapie 2 lekcja próbna pozostaje publiczna. Dostęp do prywatnej treści i ro
 Etap 3 wprowadza automatyczny zapis otwarcia, świadome ukończenie, narzędzia uczącego się i dwa lokalne pilotaże. Praktyka w lekcji pozostaje samooceną. [LMS](LMS.md)
 
 Etap 4 obejmuje ocenę, historię podejść oraz prywatne certyfikaty kursowe. Rozbudowa edytora banku i certyfikowanie całych ścieżek mają odrębny zakres. [Egzaminy](ASSESSMENTS.md) · [Certyfikaty](CERTIFICATES.md)
+
+Etap 5 rozbudowuje narzędzia właściciela, przygotowanie do publikacji, bibliotekę plików, banki pytań, cennik, klientów, zgłoszenia i CMS. W Etapie 6 rozwijamy wizualną edycję 33 rodzajów bloków, zintegrowany import całego kursu oraz proces produkcji materiałów. [Instrukcja administracji](ADMINISTRATION.md)

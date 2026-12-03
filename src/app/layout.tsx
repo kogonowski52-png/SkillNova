@@ -1,3 +1,4 @@
+import { platformSettings } from "@/lib/website";
 import { brand } from "@/data/brand";
 import type { Metadata } from "next";
 import "./fonts.css";
@@ -9,7 +10,7 @@ import "./assessment.css";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   ...meta(
     `${brand.name} – ${brand.subtitle}`,
     `${brand.tagline} Przeglądaj praktyczne kursy i skorzystaj z bezpłatnej lekcji próbnej.`,
@@ -21,6 +22,14 @@ export const metadata: Metadata = {
     template: `%s | ${brand.name}`,
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { brand: current } = await platformSettings();
+  return {
+    ...baseMetadata,
+    ...(current.favicon ? { icons: { icon: current.favicon } } : {}),
+  };
+}
 
 export default async function RootLayout({
   children,

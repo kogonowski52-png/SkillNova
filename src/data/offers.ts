@@ -179,5 +179,9 @@ export const bundles = [
   ),
 ];
 
-export type Offer = (typeof paths)[number];
+export type Offer = (typeof paths)[number] & {
+  description?: string;
+  image?: string | null;
+  seo?: { title?: string | null; description?: string | null };
+};
 export type OfferType = "sciezki" | "pakiety";

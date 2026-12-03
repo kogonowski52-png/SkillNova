@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/data/brand";
 
@@ -14,12 +15,24 @@ export function BrandMark() {
   );
 }
 
-export function Brand({ dark = false }: { dark?: boolean }) {
+export function Brand({
+  dark = false,
+  name = brand.name,
+  logo,
+}: {
+  dark?: boolean;
+  name?: string;
+  logo?: string;
+}) {
   return (
     <Link href="/" className={dark ? "brand brand-dark" : "brand"}>
-      <BrandMark />
+      {logo ? (
+        <Image src={logo} alt="" width={40} height={40} />
+      ) : (
+        <BrandMark />
+      )}
       <span>
-        {brand.name}
+        {name}
         <small>{brand.subtitle}</small>
       </span>
       <span className="sr-only"> — strona główna</span>

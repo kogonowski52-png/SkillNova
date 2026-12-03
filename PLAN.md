@@ -37,3 +37,11 @@ Kryterium odbioru to działający katalog bez zakupów, czytelne rozróżnienie 
 2. Połączyć quizy i egzaminy z LMS. Oddzielić ukończenie materiałów od zaliczenia i wystawienia dokumentu.
 3. Dodać prywatny dokument A4, QR, publiczną weryfikację, korekty i unieważnienia.
 4. Sprawdzić dwa lokalne pilotaże, prawdziwy Supabase, obraz Docker, dwa PDF i siedemnaście zrzutów Chromium.
+
+## Etap 5
+
+1. Oddzielić administrację od panelu kursanta i oprzeć operacje na centralnych uprawnieniach oraz Supabase Auth MFA.
+2. Dodać katalog administracyjny, workflow recenzji i bramkę publikacji, historię cen oraz bezpieczną bibliotekę prywatną.
+3. Połączyć istniejące mechanizmy egzaminów, certyfikatów, kont i dostępu z raportami i audytem.
+4. Wdrożyć wersjonowane CMS, blog, dokumenty prawne, zgłoszenia i chronione ustawienia.
+5. Sprawdzić scenariusze na rzeczywistych usługach, produkcyjny Docker i widoki Chromium. Pełny edytor bloków i masowy import przenieść do Etapu 6.

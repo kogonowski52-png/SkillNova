@@ -28,3 +28,7 @@ Migracje `202612030004_lms.sql` i `202612030005_lms_integrity.sql` dodają pola 
 ## Rozszerzenie egzaminów i certyfikatów
 
 Trzy migracje Etapu 4 dodają prywatne banki, wydania pytań, pule egzaminów, migawki pytań i punktacji, podejścia, rewizje odpowiedzi, zaliczenia i zdarzenia. W osobnej części są programy certyfikacji, wystawcy, szablony, liczniki, dokumenty, korekty i limity sprawdzania nazwiska. PostgreSQL obsługuje losowanie, ocenę, uprawnienie do certyfikatu, numerację i publiczną projekcję po tokenie. [Procedury i ograniczenia](EXAM_SECURITY.md)
+
+## Administracja Etapu 5
+
+Nowe struktury prywatne obejmują recenzje wersji, kwalifikacje recenzentów, zawieszenia, biblioteki i rezerwacje plików, sprawy klientów, wiadomości, ustawienia oraz edycje treści i przekierowania. Widoczność katalogu nadal wynika z tabel kursów. Kursy archiwizowane zachowują uprawnienia. Istniejące tabele kursów, cen, użytkowników, egzaminów, certyfikatów i audytu pozostają podstawą operacji. RLS oraz statyczne projekcje RPC ograniczają dane do przypisanej roli. [Bezpieczeństwo administracji](ADMIN_SECURITY.md)

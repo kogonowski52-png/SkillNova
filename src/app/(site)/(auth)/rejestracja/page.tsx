@@ -4,6 +4,7 @@ import { AuthForm } from "@/components/auth/forms";
 import { signUp } from "@/lib/auth/actions";
 import { legalDocuments } from "@/lib/auth/session";
 import { authCanRun, captchaSiteKey } from "@/lib/supabase/config";
+import { platformSettings } from "@/lib/website";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta(
@@ -13,10 +14,13 @@ export const metadata = meta(
   { index: false },
 );
 export default async function Registration() {
-  const docs = await legalDocuments();
+  const [docs, settings] = await Promise.all([
+    legalDocuments(),
+    platformSettings(),
+  ]);
   const terms = docs.find((doc) => doc.kind === "terms");
   const privacy = docs.find((doc) => doc.kind === "privacy");
-  const enabled = authCanRun() && !!terms && !!privacy;
+  const enabled = authCanRun() && settings.registration && !!terms && !!privacy;
   return (
     <AuthFrame
       title="Załóż konto"

@@ -2,10 +2,17 @@ import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { brand } from "@/data/brand";
 import { getCatalog } from "@/lib/catalog";
+import { getHomepage, platformSettings, publicContent } from "@/lib/website";
 import { Brand } from "./brand";
 
 export async function SiteFooter() {
-  const { categories } = await getCatalog();
+  const [{ categories }, homepage, settings, policies] = await Promise.all([
+    getCatalog(),
+    getHomepage(),
+    platformSettings(),
+    publicContent("policy"),
+  ]);
+  const contact = homepage.email ?? settings.brand.contact;
   const groups = [
     {
       title: "Katalog",
@@ -39,9 +46,13 @@ export async function SiteFooter() {
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <Brand dark />
-            <p>{brand.tagline}</p>
-            <span>Praktyczna edukacja zawodowa w języku polskim.</span>
+            <Brand dark name={settings.brand.name} logo={settings.brand.logo} />
+            <p>{settings.brand.tagline ?? brand.tagline}</p>
+            <span>
+              {homepage.footer ??
+                "Praktyczna edukacja zawodowa w języku polskim."}
+            </span>
+            {contact && <a href={"mailto:" + contact}>{contact}</a>}
           </div>
           {groups.map(({ title, items }) => (
             <div key={title}>
@@ -66,11 +77,20 @@ export async function SiteFooter() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {brand.name}
+            © {new Date().getFullYear()} {settings.brand.name ?? brand.name}
           </span>
           <div>
             <Link href="/polityka-prywatnosci">Prywatność</Link>
             <Link href="/regulamin">Regulamin</Link>
+            {policies
+              .filter(
+                (row) => row.active && !row.archived && row.slug === "cookies",
+              )
+              .map((row) => (
+                <Link key={row.slug} href="/informacje/cookies">
+                  Cookies
+                </Link>
+              ))}
           </div>
           <span>Polski · PLN</span>
         </div>

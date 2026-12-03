@@ -22,11 +22,13 @@ export function CourseCover({
   variant = 0,
   asset,
   priority = false,
+  source,
 }: {
   art: number;
   variant?: number;
   asset?: string;
   priority?: boolean;
+  source?: string;
 }) {
   return (
     <div
@@ -35,7 +37,7 @@ export function CourseCover({
       }
     >
       <Image
-        src={coverSource(art, asset)}
+        src={source ?? coverSource(art, asset)}
         alt=""
         fill
         sizes="(max-width: 550px) 90vw, (max-width: 900px) 45vw, 360px"

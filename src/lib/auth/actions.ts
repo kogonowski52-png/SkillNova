@@ -1,5 +1,6 @@
 "use server";
 
+import { platformSettings } from "@/lib/website";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { authDatabase } from "@/lib/supabase/server";
@@ -45,7 +46,8 @@ export async function signUp(
   form: FormData,
 ): Promise<ActionState> {
   const db = await actionDb();
-  if (!db) return { error: serviceError };
+  if (!db || !(await platformSettings()).registration)
+    return { error: serviceError };
   const parsed = registerFields.safeParse(Object.fromEntries(form));
   if (!parsed.success)
     return {

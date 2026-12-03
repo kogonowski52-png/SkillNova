@@ -1,0 +1,9 @@
+# Biblioteka prywatnych materiałów
+
+Prześlij PDF, XLSX, DOCX, PPTX, CSV, TXT, ZIP, PNG, JPEG, WebP, MP3 lub MP4. Limit aplikacji wynosi 25 MiB na plik. Powiązanie wymaga istniejącej lekcji i wersji programu. Datę, rozmiar, format i status odczytasz w bibliotece. Bezpieczne obrazy rastrowe mają osobny podgląd. Pozostałe pliki można pobrać. Publiczne ścieżki grafik marketingowych są odrębne od zasobnika szkoleniowego.
+
+Next.js weryfikuje bajty, rozszerzenie i ograniczenia archiwów. RLS pozwala zalogowanemu operatorowi utworzyć obiekt wyłącznie w zarezerwowanym miejscu. Zatwierdzenie wymaga HMAC z serwera, odpowiadającego rozmiaru, typu i istniejącego obiektu w prywatnym Storage. Uczniowie mają dostęp tylko po udostępnieniu i zgodnie z uprawnieniami lekcji. Serwis jest oparty na uwierzytelnionej sesji operatora. Klucz serwisowy katalogu lub Storage nie jest używany do dodawania materiałów.
+
+Operator infrastruktury generuje 32 losowe bajty i zapisuje je jako 64 małe znaki szesnastkowe. Wprowadza tę samą wartość do chronionej konfiguracji runtime `KURSAVIO_ADMIN_MEDIA_ATTESTATION` i do pojedynczego wiersza `app_private.media_attestation.hmac_key` przez uprawnione połączenie SQL. W komunikacji i repozytorium pozostają tylko nazwy ustawień. Wartość rotuj po zakończeniu bieżących przesłań. Ustaw limit żądania reverse proxy odrobinę powyżej 25 MiB z uwagi na obudowę multipart.
+
+Ponowienie z identycznym identyfikatorem i plikiem wykorzystuje zapisany obiekt. Rezerwacja wygasa po 30 minutach. Biblioteka umożliwia oczyszczenie starych rezerwacji należących do operatora. Wydane materiały są wycofywane przez zmianę statusu. Wycofanie pliku z używanej opublikowanej lekcji wymaga przygotowania nowej wersji. Zajętość w interfejsie jest sumą znanych rozmiarów plików edukacyjnych z rejestru.

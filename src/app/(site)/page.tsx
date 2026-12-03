@@ -14,7 +14,13 @@ import {
 } from "lucide-react";
 import { brand } from "@/data/brand";
 import { getCatalog } from "@/lib/catalog";
-import { articles, faq } from "@/data/editorial";
+import { faq } from "@/data/editorial";
+import {
+  getArticles,
+  getHomepage,
+  pageMeta,
+  type HomeSettings,
+} from "@/lib/website";
 import { courseCountLabel, priceLabel } from "@/domain/course";
 import { BrandMark } from "@/components/brand";
 import {
@@ -28,6 +34,22 @@ import { Accordion, OfferCard, SectionIntro } from "@/components/sections";
 import { Reviews } from "@/components/reviews";
 import { Button } from "@/components/ui/button";
 
+export async function generateMetadata() {
+  const defaultTitle = "Kursavio – Akademia Kompetencji Online";
+  const metadata = await pageMeta(
+    defaultTitle,
+    "Wiedza, która otwiera możliwości. Przeglądaj praktyczne kursy i skorzystaj z bezpłatnej lekcji próbnej.",
+    "/",
+  );
+  return {
+    ...metadata,
+    title: {
+      absolute:
+        typeof metadata.title === "string" ? metadata.title : defaultTitle,
+    },
+  };
+}
+
 const sampleHref = "/kursy/pierwsze-polecenie-dla-ai/lekcja";
 const benefits = [
   [Shapes, "Znajdź swój kierunek", "Przejrzyj kursy w 10 kategoriach"],
@@ -39,9 +61,11 @@ const benefits = [
 function Hero({
   plannedCount,
   categoryCount,
+  settings,
 }: {
   plannedCount: number;
   categoryCount: number;
+  settings: HomeSettings;
 }) {
   return (
     <>
@@ -53,22 +77,27 @@ function Hero({
               {brand.subtitle}
             </p>
             <h1 id="brand-hero-title">
-              Wiedza, która <em>otwiera możliwości.</em>
+              {settings.headline ?? (
+                <>
+                  Wiedza, która <em>otwiera możliwości.</em>
+                </>
+              )}
             </h1>
             <p className="brand-hero-description">
-              Rozwijaj praktyczne umiejętności w pracy i poza nią. Poznaj
-              programy od Excela i AI po marketing i projektowanie. Zacznij od
-              bezpłatnej lekcji.
+              {settings.description ??
+                "Rozwijaj praktyczne umiejętności w pracy i poza nią. Poznaj programy od Excela i AI po marketing i projektowanie. Zacznij od bezpłatnej lekcji."}
             </p>
             <div className="brand-hero-actions">
               <Button asChild>
-                <Link href="/kursy">
-                  Przeglądaj kursy <ArrowRight size={18} />
+                <Link href={settings.primary_href ?? "/kursy"}>
+                  {settings.primary_label ?? "Przeglądaj kursy"}{" "}
+                  <ArrowRight size={18} />
                 </Link>
               </Button>
               <Button asChild variant="glass">
-                <Link href={sampleHref}>
-                  <CirclePlay size={19} /> Darmowa lekcja
+                <Link href={settings.secondary_href ?? sampleHref}>
+                  <CirclePlay size={19} />{" "}
+                  {settings.secondary_label ?? "Darmowa lekcja"}
                 </Link>
               </Button>
             </div>
@@ -81,7 +110,7 @@ function Hero({
           <div className="brand-hero-media">
             <div className="brand-hero-photo">
               <Image
-                src="/images/hero.webp"
+                src={settings.image ?? "/images/hero.webp"}
                 alt=""
                 fill
                 sizes="(max-width: 760px) 92vw, (max-width: 1200px) 47vw, 600px"
@@ -103,7 +132,13 @@ function Hero({
       </section>
       <div className="benefit-wrap">
         <ul className="container benefits">
-          {benefits.map(([Icon, title, copy]) => (
+          {(settings.benefits
+            ? settings.benefits.map(
+                ([title, copy], index) =>
+                  [benefits[index % benefits.length][0], title, copy] as const,
+              )
+            : benefits
+          ).map(([Icon, title, copy]) => (
             <li key={title}>
               <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
               <div>
@@ -119,16 +154,57 @@ function Hero({
 }
 
 export default async function Home() {
+  const [catalog, settings, articles] = await Promise.all([
+    getCatalog(),
+    getHomepage(),
+    getArticles(),
+  ]);
   const {
     courses: publicCourses,
-    featured: featuredCourses,
+    featured: originalFeatured,
     published: publishedCourses,
-    categories,
+    categories: originalCategories,
     categoryById,
-    bundles,
-    paths,
+    bundles: originalBundles,
+    paths: originalPaths,
     premium,
-  } = await getCatalog();
+  } = catalog;
+  const curated = <T,>(
+    keys: string[] | undefined,
+    all: readonly T[],
+    fallback: readonly T[],
+    id: (item: T) => string,
+  ) => {
+    if (!keys?.length) return fallback;
+    const found = keys.flatMap(
+      (key) => all.find((item) => id(item) === key) ?? [],
+    );
+    return found.length ? found : fallback;
+  };
+  const featuredCourses = curated(
+    settings.courses,
+    publicCourses,
+    originalFeatured,
+    (course) => course.id,
+  );
+  const categories = curated(
+    settings.categories,
+    originalCategories,
+    originalCategories,
+    (category) => category.id,
+  );
+  const bundles = curated(
+    settings.bundles,
+    originalBundles,
+    originalBundles,
+    (offer) => offer.slug,
+  );
+  const paths = curated(
+    settings.paths,
+    originalPaths,
+    originalPaths,
+    (offer) => offer.slug,
+  );
   const groups = [
     { label: "Wszystkie", courses: featuredCourses.slice(0, 4) },
     ...categories.slice(0, 6).map((category) => ({
@@ -155,8 +231,12 @@ export default async function Home() {
           publicCourses.filter((course) => course.status === "coming_soon")
             .length
         }
-        categoryCount={categories.length}
+        categoryCount={originalCategories.length}
+        settings={settings}
       />
+      {settings.notice && (
+        <p className="container public-cms-notice">{settings.notice}</p>
+      )}
       <section
         className="section container"
         id="kategorie"
@@ -456,7 +536,7 @@ export default async function Home() {
           <div className="three-grid">
             {articles.map((article) => (
               <article className="editorial-card" key={article.slug}>
-                <CourseCover art={article.image} />
+                <CourseCover source={article.imagePath} art={article.image} />
                 <div>
                   <span className="eyebrow">
                     {article.category} · {article.minutes} min
@@ -486,7 +566,7 @@ export default async function Home() {
           title="Najczęściej zadawane pytania"
           id="pytania"
         />
-        <Accordion items={faq} />
+        <Accordion items={settings.faq ?? faq} />
       </section>
     </>
   );

@@ -68,3 +68,9 @@ Po zalogowaniu otwórz „Moje kursy”, aby dołączyć do dostępnej nauki. In
 ## Etap 4
 
 Quizy i egzaminy są dostępne z programu kursu pod `/egzaminy/[course]`. Historia znajduje się pod `/panel/egzaminy`, dokumenty pod `/panel/certyfikaty`, a publiczny rejestr pod `/weryfikacja`. Lokalne banki przygotowuje `npm run assessments:seed`. Produkcyjne wydawanie dokumentów wymaga zatwierdzonego wystawcy, domeny weryfikacyjnej i serwerowego klucza prywatnego Storage. [Egzaminy](docs/ASSESSMENTS.md) · [Certyfikaty](docs/CERTIFICATES.md) · [Zrzuty](docs/screenshots/stage-4/)
+
+## Etap 5 · administracja
+
+Panel `/administracja` ma oddzielną nawigację, raporty i operacje katalogowe, egzaminacyjne, obsługowe i redakcyjne. Wymaga aktualnych migracji, potwierdzonego konta z przypisaną rolą i MFA przy krytycznych zapisach. [Instrukcja administratora](docs/ADMINISTRATION.md) · [Macierz uprawnień](docs/ADMIN_PERMISSIONS.md)
+
+Testy Etapu 5 uruchamia się z lokalnym Supabase i `KURSAVIO_TEST_ADMIN=true` po ustawieniu lokalnego kontenera PostgreSQL i atestacji plików. `npm run screenshots:stage5` zapisuje widoki w [docs/screenshots/stage-5](docs/screenshots/stage-5/). Skrypt `scripts/admin/benchmark.sql` mierzy wyszukiwanie i gotowość na 1200 tymczasowych szkicach w lokalnej transakcji.

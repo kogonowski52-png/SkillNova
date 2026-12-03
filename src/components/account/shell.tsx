@@ -29,7 +29,7 @@ const menu = [
   ["Certyfikaty", "/panel/certyfikaty", Award],
   ["Zamówienia", "/panel#zamowienia", ShoppingBag],
   ["Ustawienia konta", "/panel/ustawienia", Settings2],
-  ["Pomoc", "/akademia#pomoc", CircleHelp],
+  ["Zgłoszenia", "/panel/zgloszenia", CircleHelp],
 ] as const;
 
 export function AccountShell({
