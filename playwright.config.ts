@@ -26,8 +26,17 @@ export default defineConfig({
     { name: "functional", testMatch: "**/site.e2e.ts" },
     {
       name: "supabase",
-      testMatch: ["**/supabase.e2e.ts", "**/lms.e2e.ts"],
+      testMatch: [
+        "**/supabase.e2e.ts",
+        "**/lms.e2e.ts",
+        "**/assessment.e2e.ts",
+      ],
       use: { trace: "off" },
+    },
+    {
+      name: "stage4-screenshots",
+      testMatch: "**/stage4.capture.ts",
+      use: { reducedMotion: "reduce", trace: "off" },
     },
     {
       name: "stage3-screenshots",

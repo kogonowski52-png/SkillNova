@@ -6,6 +6,12 @@ import { Outline } from "@/components/lms/outline";
 import { LessonCompletion, Workspace } from "@/components/lms/workspace";
 import { lmsSlug } from "@/domain/learning";
 import { requireAccount } from "@/lib/auth/session";
+import {
+  getCourseExams,
+  getCertificates,
+  examHref,
+} from "@/lib/assessment/server";
+import Link from "next/link";
 import { getLesson, getOutline, learningHref } from "@/lib/lms/server";
 
 export default async function LessonPage({
@@ -38,7 +44,21 @@ export default async function LessonPage({
     section: current.module,
     item: current.number,
   };
-  const entry = await getLesson(key);
+  const [entry, program] = await Promise.all([
+    getLesson(key),
+    getCourseExams(course),
+  ]);
+  const certificates = program?.assessments.some(
+    (exam) => exam.passed && exam.certificate,
+  )
+    ? await getCertificates()
+    : [];
+  const earned = certificates.find(
+    (document) =>
+      !document.revoked &&
+      document.courseId === outline.id &&
+      document.version === outline.version,
+  );
   if (!entry) notFound();
   const neighbor = (i: number) =>
     lessons[i]
@@ -53,7 +73,13 @@ export default async function LessonPage({
       name={account.profile.first_name}
       done={outline.completed}
       total={outline.total}
-      sidebar={<Outline course={outline} current={lesson} />}
+      sidebar={
+        <Outline
+          course={outline}
+          current={lesson}
+          exams={program?.assessments}
+        />
+      }
       tools={
         <LessonTools
           key={`${outline.version}/${lesson}`}
@@ -100,6 +126,28 @@ export default async function LessonPage({
           blocks={entry.content.blocks}
           materials={entry.materials}
         />
+        {program?.assessments
+          .filter(
+            (exam) =>
+              exam.module === current.module && exam.lesson === current.number,
+          )
+          .map((exam) => (
+            <Link
+              className="lms-assessment"
+              key={exam.slug}
+              href={examHref(course, exam.slug)}
+            >
+              {exam.title} · {exam.passed ? "zaliczony" : "przejdź do quizu"}
+            </Link>
+          ))}
+        {earned && (
+          <Link
+            className="lms-assessment"
+            href={`/panel/certyfikaty/${earned.id}`}
+          >
+            Certyfikat tego kursu jest gotowy
+          </Link>
+        )}
         <LessonCompletion
           key={`${outline.version}/${lesson}`}
           lesson={key}

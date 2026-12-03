@@ -38,3 +38,7 @@ Raport techniczny i wyniki weryfikacji znajdują się w [PROGRESS.md](../PROGRES
 ## Środowisko nauki
 
 Panel lekcji ma oddzielną ramę z granatowym tekstem, jasnym papierowym tłem i lawendowymi stanami interakcji. Lewa kolumna prowadzi po modułach, środkowa ma ograniczoną szerokość czytania, a prawa mieści zadania pomocnicze. Na telefonie program staje się wysuwanym dialogiem. Narzędzia trafiają pod lekcję i mają skrót z nagłówka. Tryb ciemny zachowuje hierarchię i wyraźny fokus, a tryb skupienia redukuje nawigację. Tabele przewijają się w obrębie komponentu. [Zrzuty Etapu 3](screenshots/stage-3/)
+
+## Egzaminy i certyfikaty
+
+Egzamin ma neutralną przestrzeń pracy, duże warianty odpowiedzi, numerowaną nawigację, flagę powtórki i wskaźnik zapisu. Statusy są opisane tekstem, z kolorem jako dodatkową informacją. Tryb ciemny zachowuje tę samą hierarchię. Wydruk certyfikatu korzysta z osobnej palety i typografii. [Szablony PDF](CERTIFICATE_DESIGN.md)

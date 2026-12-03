@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   Award,
   BookOpen,
+  ClipboardCheck,
   Bookmark,
   Heart,
   NotebookPen,
@@ -12,6 +13,12 @@ import { LearningCard, ResumeLearning } from "@/components/lms/library";
 import { Button } from "@/components/ui/button";
 import { requireAccount } from "@/lib/auth/session";
 import { getLearningLibrary } from "@/lib/lms/server";
+import {
+  certificateHref,
+  examHref,
+  getAssessmentOverview,
+  getCertificates,
+} from "@/lib/assessment/server";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta(
@@ -22,7 +29,15 @@ export const metadata = meta(
 );
 export default async function Panel() {
   const { profile } = await requireAccount();
-  const { courses, unavailable } = await getLearningLibrary();
+  const [{ courses, unavailable }, exams, certificates] = await Promise.all([
+    getLearningLibrary(),
+    getAssessmentOverview(),
+    getCertificates(),
+  ]);
+  const latest = certificates.find((item) => !item.revoked);
+  const nextExam = exams.find(
+    ({ final }) => !final.passed && final.lessonsReady && final.quizzesReady,
+  );
   const enrolled = courses.filter((course) => course.enrolled);
   const recent = [...enrolled]
     .filter((course) => course.activity)
@@ -128,6 +143,28 @@ export default async function Panel() {
       <div className="account-summary-grid">
         <section className="account-card">
           <h2>
+            <ClipboardCheck size={20} /> Sprawdź swoją wiedzę
+          </h2>
+          <p>
+            {exams.filter(({ final }) => final.passed).length} zaliczonych
+            egzaminów · {exams.filter(({ final }) => !final.passed).length} do
+            ukończenia
+          </p>
+          <Link
+            className="text-link"
+            href={
+              nextExam
+                ? examHref(nextExam.course, nextExam.final.slug)
+                : "/panel/egzaminy"
+            }
+          >
+            {nextExam
+              ? `Rozpocznij egzamin · ${nextExam.title}`
+              : "Egzaminy i wyniki"}
+          </Link>
+        </section>
+        <section className="account-card">
+          <h2>
             <Heart size={20} /> Ulubione
           </h2>
           <p>Twoja lista kursów z katalogu.</p>
@@ -152,7 +189,17 @@ export default async function Panel() {
           <h2>
             <Award size={20} /> Certyfikaty
           </h2>
-          <p>Nie masz jeszcze certyfikatów.</p>
+          <p>
+            {latest
+              ? `Ostatnie osiągnięcie · ${latest.title}`
+              : "Po zaliczeniu egzaminu dokument pojawi się w sekcji certyfikatów."}
+          </p>
+          <Link
+            className="text-link"
+            href={latest ? certificateHref(latest.id) : "/panel/certyfikaty"}
+          >
+            {latest ? "Otwórz ostatni certyfikat" : "Moje certyfikaty"}
+          </Link>
         </section>
         <section id="zamowienia" className="account-card">
           <h2>

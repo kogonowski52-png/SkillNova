@@ -30,3 +30,10 @@ Kryterium odbioru to działający katalog bez zakupów, czytelne rozróżnienie 
 2. Udostępnić dedykowany LMS, wznowienie nauki, statusy kursów, dostępność mobilną i czytnik materiałów.
 3. Przygotować dwa pilotaże z ćwiczeniami, arkuszem XLSX, zestawem promptów i podręcznikami PDF. Załadować je wyłącznie lokalnie.
 4. Sprawdzić polityki na PostgreSQL i API, Chromium od 320 px, osiemnaście widoków, wszystkie strony obu PDF i obraz Docker.
+
+## Etap 4
+
+1. Dodać banki i wersje, losowanie, zapis, limity, ocenę i historię podejść.
+2. Połączyć quizy i egzaminy z LMS. Oddzielić ukończenie materiałów od zaliczenia i wystawienia dokumentu.
+3. Dodać prywatny dokument A4, QR, publiczną weryfikację, korekty i unieważnienia.
+4. Sprawdzić dwa lokalne pilotaże, prawdziwy Supabase, obraz Docker, dwa PDF i siedemnaście zrzutów Chromium.

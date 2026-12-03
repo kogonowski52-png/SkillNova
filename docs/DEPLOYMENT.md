@@ -45,3 +45,7 @@ Przekaż serwerowi konfigurację z [SUPABASE_SETUP.md](SUPABASE_SETUP.md) przez 
 ## LMS
 
 Wdróż dodatkowe migracje przed uruchomieniem nowej wersji aplikacji. Prosty serwer reverse proxy przekazuje żądania Range i wyłącza buforowanie prywatnego ruchu na `/nauka`, `/panel` i `/materialy`. Kontroluj typy plików, rozmiary i prywatną konfigurację Storage. Utrzymuj osobne środowisko lokalne dla pilotaży i testów cofnięcia uprawnień. Instalacja Chromium potrzebna do generowania PDF jest odrębnym zadaniem od produkcyjnego obrazu Node. [Przewodnik LMS](LMS.md)
+
+## Egzaminy i certyfikaty
+
+Zastosuj migracje Etapu 4 przed aktualizacją obrazu i skonfiguruj prywatny Storage. Utrzymuj osobne banki produkcyjne i testowe. Zatwierdzenie wystawcy i domeny weryfikacji jest wymagane do wydawania certyfikatów. Po wdrożeniu sprawdź generowanie dokumentu i otwarcie linku QR. [Konfiguracja certyfikatów](CERTIFICATES.md)

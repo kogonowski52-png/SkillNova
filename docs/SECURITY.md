@@ -21,3 +21,7 @@ Prywatny magazyn korzysta z RLS. Podpisany odnośnik jest ważny 60 sekund i dzi
 Funkcje LMS wymagają potwierdzonego konta, bieżącej wersji, widocznej kategorii, aktywnego uprawnienia i publikacji materiału. RPC nie przyjmuje identyfikatora właściciela dla postępu, notatek ani zakładek. Kluczem jest `auth.uid()`. RLS ogranicza odczyt do własnych rekordów, a prawa do bezpośredniego zapisu zostały odebrane. Odczyt pliku, także z pominięciem aplikacji, korzysta z tej samej polityki. Każde żądanie zakresu PDF ponownie weryfikuje dostęp. Wydany wcześniej podpisany URL Storage działa do upływu ważności.
 
 Zod sprawdza typ i strukturę bloków. Tekst renderuje React, kod i formuły są danymi, a obrazy wspierają dozwolone lokalne ścieżki lub pliki przypisane do lekcji. Operacje po stronie Next.js weryfikują origin. Odpowiedzi prywatne i zapytania sesyjne mają `no-store`. [Materiały PDF](PDF_GENERATION.md)
+
+## Etap 4
+
+RLS i prywatny schemat chronią banki oraz klucze odpowiedzi. Otwarte podejścia i odpowiedzi należą do jednego konta. Próby zapisu oraz końcowa ocena używają tej samej blokady. Dokument dostępny jest właścicielowi przez osobny prywatny bucket. Publiczny QR zawiera wyłącznie losowy identyfikator dokumentu. [Bezpieczeństwo oceniania](EXAM_SECURITY.md) · [Prywatność certyfikatów](CERTIFICATES.md)

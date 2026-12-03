@@ -16,3 +16,5 @@
 W Etapie 2 lekcja próbna pozostaje publiczna. Dostęp do prywatnej treści i role są podstawą Etapu 3. Płatności, egzaminy, certyfikaty i pełny LMS są następnymi modułami.
 
 Etap 3 wprowadza automatyczny zapis otwarcia, świadome ukończenie, narzędzia uczącego się i dwa lokalne pilotaże. Praktyka w lekcji pozostaje samooceną. [LMS](LMS.md)
+
+Etap 4 obejmuje ocenę, historię podejść oraz prywatne certyfikaty kursowe. Rozbudowa edytora banku i certyfikowanie całych ścieżek mają odrębny zakres. [Egzaminy](ASSESSMENTS.md) · [Certyfikaty](CERTIFICATES.md)

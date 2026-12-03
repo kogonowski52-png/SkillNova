@@ -1,5 +1,30 @@
 # Postęp projektu
 
+## Etap 4 · 3 grudnia 2026
+
+Trzy migracje dodają prywatny bank pytań, wersjonowane quizy i egzaminy, historię podejść, wydawanie certyfikatów i audyt decyzji administracyjnych. Panel kursanta i LMS prowadzą od quizu w module do egzaminu, analizy wyniku i pobrania certyfikatu. PostgreSQL losuje pytania według limitów modułu i opcjonalnie poziomu trudności, zapisuje migawkę każdego podejścia, pilnuje czasu i oblicza wynik. Uczeń może zapisać odpowiedzi, wznowić próbę i oznaczyć pytanie do powtórki.
+
+Pilotaże „Domowy budżet w Excelu” i „Skuteczne prompty AI” mają łącznie 60 pytań egzaminacyjnych oraz 18 quizowych. Każdy pilot ma trzy quizy modułowe. Egzamin losuje po pięć pytań z trzech modułów, trwa 25 minut i wymaga 80% punktów. Bank obsługuje sześć mechanik odpowiedzi oraz pięć rodzajów materiałów kontekstowych.
+
+Wydanie certyfikatu kursu wymaga zaliczenia programu i egzaminu, aktywnego dostępu oraz potwierdzenia imienia i nazwiska. PDF trafia do prywatnego Storage. QR prowadzi do publicznego statusu dokumentu. Opcjonalne sprawdzenie nazwiska zwraca jedynie informację o zgodności i podlega limitowi prób. Korekta wystawia nowy numer i odsyłacz po zatwierdzeniu przez uprawnionego administratora. Dostarczono osobne szablony PDF kursu i ścieżki.
+
+| Kontrola | Wynik |
+| --- | --- |
+| ESLint, TypeScript, build Next.js, walidacja katalogu | Zaliczone, 101 poprawnych rekordów katalogu |
+| Vitest | 23 z 23 |
+| Playwright Chromium, publiczne trasy | 12 z 12 |
+| Playwright, lokalne PostgreSQL, Supabase Auth, PostgREST i Storage | 15 z 15, w tym 5 scenariuszy egzaminów i certyfikatów |
+| Chromium, kontrola wizualna | 17 zrzutów, sześć szerokości od 320 do 1920 px, klawiatura i tryb ciemny |
+| PDF kursu i ścieżki | Dwa wzory A4, sprawdzone polskie znaki, długie nazwisko i tytuł oraz odczyt QR z renderów |
+| Produkcyjny obraz Docker z lokalnym Supabase | Wydano i pobrano PDF z prywatnego Storage. Odczytany QR prowadził do adresu weryfikacji dokumentu |
+| npm audit dla zależności produkcyjnych | 0 zgłoszonych podatności |
+
+Bezpośrednie próby przez API potwierdziły izolację cudzych podejść, ukrycie klucza odpowiedzi, brak możliwości wpisania własnej punktacji oraz odmowę przedwczesnego wydania i pobrania cudzego pliku. Sprawdzono upływ czasu, równoczesny zapis, zakończenie, wydanie i pobieranie, a także zachowanie wyników po zmianie wersji egzaminu. Próbki PDF zawierają fikcyjne dane. Jakość wydruku oceniono na renderach.
+
+Testy używały lokalnych usług. Produkcja wymaga wdrożenia migracji i prywatnego zasobnika, serwerowego klucza zapisu dokumentów, weryfikowalnego adresu HTTPS, danych zatwierdzonego wystawcy oraz zatwierdzenia i publikacji właściwych banków pytań.
+
+[Zrzuty z Chromium](docs/screenshots/stage-4/) · [Certyfikaty testowe](docs/certyfikaty-testowe/) · [Egzaminy i quizy](docs/ASSESSMENTS.md) · [Format i import banku](docs/QUESTION_BANK_FORMAT.md) · [Bezpieczeństwo](docs/EXAM_SECURITY.md) · [Certyfikaty](docs/CERTIFICATES.md) · [Projekt PDF](docs/CERTIFICATE_DESIGN.md)
+
 ## Etap 3 · 3 grudnia 2026
 
 Dodano dedykowane środowisko nauki z rozwijanym programem, nawigacją lekcji, trybem skupienia i ciemnym, notatkami, zakładkami, plikami oraz zgłaszaniem błędów. Panel kursanta pokazuje wznowienie ostatniej lekcji, kolejną wymaganą lekcję, zakończone materiały, aktywność i kursy z wygasłym dostępem. Dwie nowe migracje stosują uprawnienia do konkretnej opublikowanej lekcji w bieżącej wersji. Po zmianie wersji historia pozostaje na koncie. Cena, status i treści wcześniejszych 100 zapowiedzi oraz publiczna lekcja próbna pozostają dostępne według dotychczasowych zasad.

@@ -64,3 +64,7 @@ W produkcji używaj skonfigurowanej bazy. `npm run --silent catalog:seed` generu
 ## Etap 3
 
 Po zalogowaniu otwórz „Moje kursy”, aby dołączyć do dostępnej nauki. Interfejs lekcji działa pod `/nauka/[course]/[lesson]`. Prywatne notatki i zakładki znajdziesz pod `/panel/notatki` oraz `/panel/zakladki`. Podręczniki i dwa pilotaże przygotowuje się poleceniami opisanymi w [LMS](docs/LMS.md). Aktualne zrzuty znajdują się w [Etapie 3](docs/screenshots/stage-3/).
+
+## Etap 4
+
+Quizy i egzaminy są dostępne z programu kursu pod `/egzaminy/[course]`. Historia znajduje się pod `/panel/egzaminy`, dokumenty pod `/panel/certyfikaty`, a publiczny rejestr pod `/weryfikacja`. Lokalne banki przygotowuje `npm run assessments:seed`. Produkcyjne wydawanie dokumentów wymaga zatwierdzonego wystawcy, domeny weryfikacyjnej i serwerowego klucza prywatnego Storage. [Egzaminy](docs/ASSESSMENTS.md) · [Certyfikaty](docs/CERTIFICATES.md) · [Zrzuty](docs/screenshots/stage-4/)

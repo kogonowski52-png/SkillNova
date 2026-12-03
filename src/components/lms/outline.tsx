@@ -1,3 +1,5 @@
+import type { ExamCard } from "@/domain/assessment";
+import { examHref } from "@/lib/assessment/server";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -5,6 +7,7 @@ import {
   BookOpen,
   Check,
   ClipboardList,
+  ClipboardCheck,
   Film,
   LockKeyhole,
 } from "lucide-react";
@@ -32,9 +35,11 @@ export function coursePicture(cover: string | null) {
 export function Outline({
   course,
   current,
+  exams = [],
 }: {
   course: LearningOutline;
   current: string;
+  exams?: ExamCard[];
 }) {
   return (
     <>
@@ -130,9 +135,53 @@ export function Outline({
                   );
                 })}
               </ol>
+              {exams
+                .filter((exam) => exam.module === module.number)
+                .map((exam) => (
+                  <Link
+                    className="lms-assessment"
+                    key={exam.slug}
+                    href={examHref(course.slug, exam.slug)}
+                  >
+                    <ClipboardCheck size={16} />
+                    <span>
+                      {exam.title}
+                      <small>
+                        {exam.passed
+                          ? `Zaliczone · ${exam.best ?? 0}%`
+                          : exam.resume
+                            ? "W trakcie"
+                            : exam.requiredQuiz
+                              ? "Wymagany do egzaminu"
+                              : "Do rozpoczęcia"}
+                      </small>
+                    </span>
+                  </Link>
+                ))}
             </details>
           );
         })}
+        {exams
+          .filter((exam) => exam.module === null)
+          .map((exam) => (
+            <Link
+              className="lms-assessment"
+              key={exam.slug}
+              href={examHref(course.slug, exam.slug)}
+            >
+              <ClipboardCheck size={16} />
+              <span>
+                {exam.title}
+                <small>
+                  {exam.passed
+                    ? `Zaliczone · ${exam.best ?? 0}%`
+                    : exam.lessonsReady && exam.quizzesReady
+                      ? "Możesz rozpocząć"
+                      : "Sprawdź wymagania"}
+                </small>
+              </span>
+            </Link>
+          ))}
       </nav>
     </>
   );

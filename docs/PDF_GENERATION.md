@@ -11,3 +11,5 @@ W widoku materiałów przycisk „Otwórz PDF” ładuje czytnik PDF.js i jego w
 ## Magazyn
 
 Metadane obejmują nazwę, opis, wersję, MIME, wielkość do 50 MiB, stan publikacji i klucz powiązanej lekcji. Dozwolone rozszerzenia to PDF, XLSX, DOCX, PPTX, CSV, TXT, ZIP, PNG, JPEG, WebP, MP3 i MP4. Tylko PDF, obrazy, MP3 i MP4 mają podgląd w aplikacji, z dodatkową kontrolą MIME i polityką CSP. Inne pliki są pobierane jako załączniki z prywatnego Storage. Komercyjne dokumenty umieszczaj wyłącznie w prywatnym magazynie. Przyszłe znakowanie dokumentów może używać identyfikatora zamówienia z operacji wykonywanej po kontroli dostępu. Podpisany adres ogranicza czas pobrania. Po pobraniu odbiorca dysponuje kopią.
+
+Certyfikaty z Etapu 4 korzystają z odrębnego generatora PDF-lib uruchamianego w Node.js wewnątrz obrazu aplikacji. [Skład certyfikatu](CERTIFICATE_DESIGN.md)

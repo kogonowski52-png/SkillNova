@@ -1,3 +1,4 @@
+import type { AnswerValue, ExamState } from "@/domain/assessment";
 import type { LessonKey } from "@/domain/learning";
 
 export type Role = "student" | "editor" | "support" | "admin" | "superadmin";
@@ -72,6 +73,57 @@ export type Database = {
     };
     Views: Empty;
     Functions: {
+      assessments_for_course: Rpc<{ course_slug: string }, unknown>;
+      assessment_overview: Rpc<Empty, unknown>;
+      assessment_attempt: Rpc<{ attempt: string }, unknown>;
+      assessment_start: Rpc<
+        { course_slug: string; assessment_slug: string },
+        string
+      >;
+      assessment_save: Rpc<
+        {
+          attempt: string;
+          question: number;
+          response: AnswerValue;
+          marked: boolean;
+          expected: number;
+        },
+        unknown
+      >;
+      assessment_finish: Rpc<{ attempt: string }, ExamState>;
+      assessment_history: Rpc<
+        {
+          course_filter: string | null;
+          status_filter: string | null;
+          page_after: number;
+        },
+        unknown
+      >;
+      certificate_status: Rpc<{ attempt: string }, unknown>;
+      certificate_claim: Rpc<
+        { attempt: string; given: string; family: string; confirmed: boolean },
+        string
+      >;
+      certificate_list: Rpc<Empty, unknown>;
+      certificate_detail: Rpc<{ document: string }, unknown>;
+      certificate_verify: Rpc<{ token: string }, unknown>;
+      certificate_check_surname: Rpc<
+        { token: string; candidate: string },
+        "match" | "no_match" | "limited" | "unavailable"
+      >;
+      certificate_request_change: Rpc<
+        { document: string; given: string; family: string; reason: string },
+        boolean
+      >;
+      certificate_admin_queue: Rpc<Empty, unknown>;
+      certificate_admin_change: Rpc<
+        { request_id: string; decision: "accept" | "decline"; reason: string },
+        boolean
+      >;
+      certificate_admin_revoke: Rpc<
+        { document: string; reason: string },
+        boolean
+      >;
       lms_library: Rpc<Empty, unknown>;
       lms_outline: Rpc<{ course_slug: string }, unknown>;
       lms_enroll_free: Rpc<{ course_slug: string }, boolean>;

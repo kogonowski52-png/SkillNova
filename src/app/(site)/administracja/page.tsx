@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AccountShell } from "@/components/account/shell";
 import { AdminForms } from "@/components/account/settings";
@@ -20,6 +21,9 @@ export default async function AdminPage() {
       name={account.profile.first_name}
       intro="Zarządzaj dostępem i rolami. Zmiany są rejestrowane."
     >
+      <Link href="/administracja/certyfikaty" className="exam-link">
+        Administracja certyfikatami
+      </Link>
       <AdminForms canChangeRoles={account.role === "superadmin"} />
     </AccountShell>
   );

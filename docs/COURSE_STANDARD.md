@@ -11,3 +11,7 @@ Plan katalogowy opisuje tematy oraz zamierzenia. Treść, ćwiczenia i zaliczeni
 ## Kursy blokowe
 
 Strukturyzuj każdą lekcję jako cele, treść, przykład, praktykę i podsumowanie. Dobieraj tabele, ilustracje i interakcje do zadania. Kurs pilotażowy może mieć krótszy zakres, jeśli prowadzi do kompletnego rezultatu. Przygotuj składaną z tych samych treści wersję PDF i rzeczywiste pliki ćwiczeń. [Format treści](LESSON_CONTENT_FORMAT.md) · [Lista kontroli](COURSE_QUALITY_CHECKLIST.md)
+
+## Ocenianie w kursie
+
+Przypisz pytania do konkretnych celów i materiałów do powtórzenia. Quiz edukacyjny wyjaśnia odpowiedzi, a egzamin korzysta z osobnego banku przypiętego do wersji kursu. Sprawdź trudność, jednoznaczność kluczy i prawidłowe źródła przed publikacją. [Standard pytań](QUESTION_BANK_FORMAT.md)

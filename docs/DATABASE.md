@@ -24,3 +24,7 @@ Dziennik `admin_audit` odczytuje właściciel bazy przez połączenie administra
 ## Rozszerzenie LMS
 
 Migracje `202612030004_lms.sql` i `202612030005_lms_integrity.sql` dodają pola publikacji, slug i parametry lekcji, walidowaną obudowę JSON, metadane materiałów oraz znaczniki otwarcia. Tabele `lms_notes`, `lms_bookmarks` i `lms_feedback` wiążą konto z konkretną wersją i lekcją. RLS umożliwia odczyt własnych wpisów, a zapisy przechodzą przez funkcje RPC. Indeksy obsługują kurs z wersją, ostatnie otwarcia i opublikowane materiały. Odczyt programu nie zwraca treści lekcji. Rejestracje testowe i oba pilotaże są odrębnymi fixture. [Postępy i wersje](LEARNING_PROGRESS.md)
+
+## Rozszerzenie egzaminów i certyfikatów
+
+Trzy migracje Etapu 4 dodają prywatne banki, wydania pytań, pule egzaminów, migawki pytań i punktacji, podejścia, rewizje odpowiedzi, zaliczenia i zdarzenia. W osobnej części są programy certyfikacji, wystawcy, szablony, liczniki, dokumenty, korekty i limity sprawdzania nazwiska. PostgreSQL obsługuje losowanie, ocenę, uprawnienie do certyfikatu, numerację i publiczną projekcję po tokenie. [Procedury i ograniczenia](EXAM_SECURITY.md)

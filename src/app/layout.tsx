@@ -5,6 +5,7 @@ import { meta, siteUrl, structuredData } from "@/lib/seo";
 import "./globals.css";
 import "./experience.css";
 import "./account.css";
+import "./assessment.css";
 
 export const dynamic = "force-dynamic";
 

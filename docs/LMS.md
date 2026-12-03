@@ -22,3 +22,5 @@ psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -v ON_ERROR_STOP=
 ```
 
 Ustaw `KURSAVIO_TEST_AUTH=true` i `PLAYWRIGHT_BASE_URL` jak dla Etapu 2. Test mutacji wersji i wygaśnięcia wymaga wskazania własnego lokalnego kontenera w `KURSAVIO_TEST_LMS_DATABASE_CONTAINER` z dozwoloną nazwą `supabase_db_kursavio-local` lub `kursavio-e2e-db`. Uruchom `npm run test:supabase` i `npm run screenshots:stage3`. Kursy pilotażowe możesz otworzyć z działu „Bezpłatne kursy z zapisem” w „Moich kursach”.
+
+W Etapie 4 widok nauki pokazuje przypisane quizy, wymagania egzaminu i dostępny certyfikat. Postęp lekcji, zaliczenie i wystawienie dokumentu są zapisywane jako osobne zdarzenia. [Quizy i egzaminy](ASSESSMENTS.md)

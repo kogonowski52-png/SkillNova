@@ -33,3 +33,7 @@ Katalog pobiera dane przez publiczną projekcję PostgreSQL. Treść lekcji, rol
 ## Etap 3
 
 Grupa tras publicznych renderuje nagłówek i stopkę po odczycie katalogu. Środowisko nauki ma własną ramę pod `/nauka` i pobiera jedynie metadane kursu oraz bieżącą lekcję. Używa zapytań bez współdzielonego cache, a treść pochodzi z walidowanego JSON lub starszego Markdown. PDF.js jest ładowany w osobnym pakiecie dopiero na żądanie. Postęp i notatki korzystają z server actions i wersjonowanej projekcji Supabase. [LMS](LMS.md) · [Format lekcji](LESSON_CONTENT_FORMAT.md)
+
+## Etap 4
+
+Osobne trasy egzaminu renderują przypiętą projekcję migawek z PostgreSQL. Interfejs obsługuje odpowiedzi i wznowienie. Baza decyduje o czasie, punktach, zaliczeniu i wystawieniu dokumentu. PDF powstaje w procesie Node.js i trafia do prywatnego magazynu. Publiczny rejestr zwraca minimalny zestaw pól. [Egzaminy](ASSESSMENTS.md) · [Certyfikaty](CERTIFICATES.md)
