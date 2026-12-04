@@ -57,3 +57,7 @@ Przygotować w kolejności Excel zaawansowany, Wykresy i wizualizację danych, P
 ## Etap 7A.3
 
 Przygotować sześć prywatnych kursów Word, PowerPoint, Outlook i Teams. Udokumentować próby pakietów, materiałów, kontroli układu PDF i zabezpieczeń. Uzgodnić stan piętnastu kursów oraz zależności i propozycje pakietów. Zamknięcie recenzji obejmuje stanowisko Microsoft, wyniki i decyzję właściciela. [Raport produkcji i wyniki](docs/OFFICE_STAGE_7A3.md)
+
+## Etap 7B.1
+
+Opracować pięć kolejnych kursów AI, z osobnym odbiorem technicznym i archiwum po każdym wydaniu. Zabezpieczyć starsze paczki, sprawdzić prywatny import, wyeksportować podręczniki, zebrać zrzuty i porównać powtórzenia w stosunku do Office. Przed dopuszczeniem przeprowadzić sprawdzenie funkcji konta, recenzję bezpieczeństwa i niezależną ocenę egzaminów. [Raport pięciu wydań](docs/AI_STAGE_7B1.md)

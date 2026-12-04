@@ -1,8 +1,10 @@
 # Plan produkcji 100 zapowiedzi Kursavio
 
-Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
+Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
 
 ## SN-001 · ChatGPT od podstaw
+
+**Prywatne wydanie `0.3.0`.** 7 modułów, 25 lekcji, 44 strony podręcznika, 60 promptów i projekt Pracowni Opal. Zaimportowane lokalnie i gotowe do niezależnej recenzji. Zapowiedź pozostaje w cenie 29,99 zł. [Odbiór Etapu 7B.1](AI_STAGE_7B1.md)
 
 - Kategoria i poziom — Sztuczna inteligencja · Modele językowe · podstawowy. Slug `chatgpt-od-podstaw`.
 - Cele — Konstruuj polecenia z kontekstem i formatem odpowiedzi · Sprawdzaj źródła i poprawiaj błędne odpowiedzi · Utwórz zestaw poleceń do codziennej pracy.
@@ -21,6 +23,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 ## SN-002 · ChatGPT dla zaawansowanych
 
+**Prywatne wydanie `0.2.0`.** 8 modułów, 28 lekcji, 51 stron podręcznika, 60 kart procedur i projekt analizy Półtonu. Zaimportowane lokalnie i gotowe do niezależnej recenzji. Zapowiedź pozostaje w cenie 39,99 zł. [Odbiór Etapu 7B.1](AI_STAGE_7B1.md)
+
 - Kategoria i poziom — Sztuczna inteligencja · Modele językowe · sredni. Slug `chatgpt-dla-zaawansowanych`.
 - Cele — Dziel złożone zadania na kontrolowane etapy · Porównuj wyniki według kryteriów jakości · Zaprojektuj proces z ręcznym zatwierdzaniem.
 - Program i zakres — 5 modułów, 20 lekcji, około 240 min z aktualnej zapowiedzi.
@@ -38,6 +42,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 ## SN-003 · Sztuka tworzenia skutecznych promptów
 
+**Prywatne wydanie `0.2.0`.** 8 modułów, 25 lekcji, 47 stron podręcznika, 100 kart i projekt Mikromost. Zaimportowane lokalnie i gotowe do niezależnej recenzji. Zapowiedź pozostaje w cenie 39,99 zł. [Odbiór Etapu 7B.1](AI_STAGE_7B1.md)
+
 - Kategoria i poziom — Sztuczna inteligencja · Modele językowe · sredni. Slug `sztuka-tworzenia-skutecznych-promptow`.
 - Cele — Określ rolę, cel i ograniczenia · Dodawaj przykłady i kontrprzykłady · Testuj polecenia na różnych danych.
 - Program i zakres — 5 modułów, 20 lekcji, około 270 min z aktualnej zapowiedzi.
@@ -54,6 +60,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Partia 1 — zalecana znajomość treści SN-001 „ChatGPT od podstaw”.
 
 ## SN-004 · AI w pracy biurowej
+
+**Prywatne wydanie `0.2.0`.** 7 modułów, 25 lekcji, 45 stron podręcznika, 80 promptów i 17 edytowalnych szablonów Biura Miraż. Zaimportowane lokalnie i gotowe do niezależnej recenzji. Zapowiedź pozostaje w cenie 29,99 zł. [Odbiór Etapu 7B.1](AI_STAGE_7B1.md)
 
 - Kategoria i poziom — Sztuczna inteligencja · AI w pracy · podstawowy. Slug `ai-w-pracy-biurowej`.
 - Cele — Porządkuj ustalenia ze spotkań · Redaguj wiadomości bez ujawniania danych · Przygotuj szablon cyklicznego raportu.
@@ -241,6 +249,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Partia 1 — zalecana znajomość treści SN-015 „Bezpieczne korzystanie ze sztucznej inteligencji”.
 
 ## SN-015 · Bezpieczne korzystanie ze sztucznej inteligencji
+
+**Prywatne wydanie `0.2.0`.** 6 modułów, 20 lekcji, 37 stron podręcznika, 20 scenariuszy Iskry Serwis i macierz ryzyka. Zaimportowane lokalnie i gotowe do niezależnej recenzji. Zapowiedź pozostaje w cenie 29,99 zł. [Odbiór Etapu 7B.1](AI_STAGE_7B1.md)
 
 - Kategoria i poziom — Sztuczna inteligencja · Automatyzacja · podstawowy. Slug `bezpieczne-korzystanie-ze-sztucznej-inteligencji`.
 - Cele — Rozróżniaj dane publiczne i poufne · Wykrywaj potencjalnie błędne wnioski · Przygotuj zasady pracy w zespole.

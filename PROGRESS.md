@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 7B.1 · Pięć kursów AI · 4 grudnia 2026
+
+SN-001, SN-015, SN-003, SN-002 i SN-004 trafiły kolejno do prywatnych wersji Studia po kontroli materiałów. Łącznie przygotowano 123 lekcje, 224 strony podręczników, 314 oryginalnych kart promptów, 108 pytań quizowych i 296 pytań egzaminacyjnych. Stan produkcji to 20 ze 100 zapowiedzi. Dotychczasowe identyfikatory, slugi, ceny i wcześniejsze wersje zachowano. [Szczegółowy raport produkcji](docs/AI_STAGE_7B1.md)
+
+Sprawdzono sumy trzech archiwów Office oraz poprzednią paczkę próbną ChatGPT. Każde nowe wydanie ma osobny dry run, odbiór importu z MFA, sprawdzenie powtórzenia i kontrolę prywatności w Chromium. W repozytorium zapisano zasady produkcji, aktualizacji i recenzji. Raporty z prób modelowych mają pochodzenie redakcyjne. Funkcje konkretnego konta oraz recenzja ekspercka wymagają potwierdzenia przed dopuszczeniem.
+
 ## Etap 7A.3 · Word, PowerPoint, Outlook i Teams · 3 grudnia 2026
 
 Sześć prywatnych wydań w wersji `0.2.0` obejmuje 158 lekcji, sześć projektów i 262 strony PDF. Sprawdzono 32 edytowalne dokumenty DOCX i 19 edytowalnych prezentacji PPTX. Wszystkie paczki przeszły walidację i import z MFA. W katalogu zachowano zapowiedzi i ceny. Łącznie kategoria SN-016–SN-030 zawiera 15 szkiców z 417 lekcjami i 829 stronami. [Raport partii](docs/OFFICE_STAGE_7A3.md) · [Raport kategorii](docs/OFFICE_CATEGORY_REPORT.md)
