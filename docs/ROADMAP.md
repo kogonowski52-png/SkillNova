@@ -8,7 +8,7 @@
 6. System tworzenia, edycji i masowego importowania kursów.
 7. Przygotowanie 100 pełnowartościowych kursów wraz z materiałami edukacyjnymi.
 8. Etap 8A obejmuje koszyk, zamówienia i płatności testowe. Etapy 8B i 8B.1 przygotowują integrację operatora, a 8C dotyczy obsługi rozliczeń i zwrotów.
-9. Pakiety, ścieżki zawodowe i abonamenty.
+9. Pakiety kursów, ścieżki zawodowe i jednorazowe okresy Premium.
 10. Newsletter, promocje, program poleceń i narzędzia marketingowe.
 11. SEO, blog, analityka i optymalizacja konwersji.
 12. Bezpieczeństwo, testy produkcyjne, kopie zapasowe i wdrożenie.
@@ -59,3 +59,7 @@ Wersja HotPay obsługuje inicjalizację, notyfikacje i odczyt według przekazane
 ## Etap 8C
 
 Etap 8C dodaje lokalną obsługę zwrotów, zgłoszeń, dokumentów i rozliczeń. Produkcyjne operacje oraz niezależny odbiór prawny i rozliczeniowy pozostają oddzielne. Następny etap ma plan sprzedaży pakietów, ścieżek i dostępu Premium. [Raport](COMMERCE_STAGE_8C_REPORT.md) · [Plan Etapu 9](PACKAGES_STAGE_9_PLAN.md)
+
+## Etap 9
+
+Pakiety, ścieżki i Premium korzystają z odseparowanego checkoutu. Prace marketingowe pozostają w planie do odrębnego odbioru. [Raport](PACKAGES_STAGE_9_REPORT.md) · [Plan Etapu 10](MARKETING_STAGE_10_PLAN.md)

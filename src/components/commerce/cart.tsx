@@ -318,15 +318,34 @@ export function CartContent() {
                   <span className="commerce-meta">{line.category}</span>
                   <h3>
                     <Link
-                      href={`/${line.kind === "course" ? "kursy" : "pakiety"}/${line.slug}`}
+                      href={
+                        line.kind.startsWith("premium")
+                          ? "/premium"
+                          : `/${line.kind === "course" ? "kursy" : line.kind === "path" ? "sciezki" : "pakiety"}/${line.slug}`
+                      }
                     >
                       {line.title}
                     </Link>
                   </h3>
                   <p>{accessPolicy(line.accessDays)}</p>
+                  {line.plannedStart && (
+                    <p>
+                      Przewidywany start kolejnego okresu{" "}
+                      {new Date(line.plannedStart).toLocaleString("pl-PL", {
+                        timeZone: "Europe/Warsaw",
+                      })}
+                      . Termin jest ustalany przy realizacji.
+                    </p>
+                  )}
+                  {line.allOwned && !line.owned && (
+                    <p className="commerce-warning">
+                      <CircleAlert size={16} /> Masz już bezterminowy dostęp do
+                      wszystkich kursów z tej pozycji. Cena pozostaje bez zmian.
+                    </p>
+                  )}
                   {line.courses.map((course) => (
                     <div key={course.id} className="commerce-course-in-line">
-                      {line.kind === "bundle" && (
+                      {line.kind !== "course" && (
                         <strong>{course.title}</strong>
                       )}
                       <span>

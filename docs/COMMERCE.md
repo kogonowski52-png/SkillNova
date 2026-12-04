@@ -41,3 +41,7 @@ Etap 8B dodaje `/platnosc-laboratoryjna/[id]`, `POST /api/platnosci/laboratorium
 ## Etap 8C
 
 Panel testowy przyjmuje zgłoszenia i wnioski, wystawia prywatne dokumenty oraz prowadzi rozliczenia i ewidencję zdarzeń. Zwroty rozlicza miejscowy symulator bez połączenia z operatorem. Produkcja, zatwierdzenie prawne, rzeczywiste wypłaty i zwroty nadal wymagają osobnego odbioru. [Raport Etapu 8C](COMMERCE_STAGE_8C_REPORT.md)
+
+## Etap 9
+
+Wspólny checkout przyjmuje cztery rodzaje produktów testowych. Premium 30 i 365 to dwa warianty jednorazowej płatności. Każdy zakup przechodzi ten sam zapis płatności i realizację. [Pakiety](COURSE_BUNDLES.md) · [Premium](PREMIUM.md)

@@ -59,9 +59,11 @@ export function Accordion({
 export async function OfferCard({
   offer,
   type,
+  test = false,
 }: {
   offer: Offer;
   type: OfferType;
+  test?: boolean;
 }) {
   const category = (await getCatalog()).categoryById[offer.category];
   if (!category) return null;
@@ -76,7 +78,9 @@ export async function OfferCard({
           art={offer.art}
           variant={type === "pakiety" ? 4 : 0}
         />
-        <span className="course-status">Zapowiedź</span>
+        <span className="course-status">
+          {test ? "Dostępne w teście" : "Zapowiedź"}
+        </span>
       </div>
       <div className="offer-body">
         <span className="course-category">{category.short}</span>
@@ -106,7 +110,7 @@ export async function OfferCard({
         </div>
         <div className="course-card-bottom">
           <span>
-            <small>Cena planowana</small>
+            <small>{test ? "Cena w teście" : "Cena planowana"}</small>
             <strong>{priceLabel(offer.price)}</strong>
           </span>
           <span className="card-discover">

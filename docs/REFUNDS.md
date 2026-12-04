@@ -5,3 +5,7 @@ Zwrot zaczyna się od rezerwacji kwoty konkretnej potwierdzonej wpłaty. Operato
 Dwóch operatorów obsługuje wniosek. Drugi operator z MFA zatwierdza dyspozycję w centrum zwrotów. Worker trwale zapisuje wysyłkę do lokalnego symulatora, potem rejestruje przyjęcie dyspozycji i osobne potwierdzenie rozliczenia. Wynik niejednoznaczny umożliwia kontrolowany odczyt tej samej dyspozycji. Powtórzenie nie uruchamia kolejnej wysyłki. [Zabezpieczenia](REFUND_SECURITY.md)
 
 Przy potwierdzeniu zwrotu system zapisuje zdarzenie finansowe, potwierdzenie testowe, wpis w outboxie i ewentualne cofnięcie wskazanego źródła dostępu. Inne źródła uprawnień, postępy, notatki, wyniki i certyfikaty pozostają w dotychczasowych rejestrach. [Uprawnienia](PAYMENT_ENTITLEMENTS.md)
+
+## Etap 9
+
+Syntetyczne pakiety i ścieżki korzystają z istniejących alokacji. Zwrot w Premium może zakończyć pojedynczy okres, także przed startem, zachowując następne okresy i inne źródła. [Zwroty Premium](PREMIUM_REFUNDS.md)

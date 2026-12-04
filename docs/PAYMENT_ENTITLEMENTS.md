@@ -12,3 +12,7 @@ Worker przyznaje uprawnienia wyłącznie dla oznaczonego zamówienia testowego, 
 ## Etap 8C
 
 Przy zakończonym zwrocie cofnięcie dotyczy wierszy `purchase` o source_reference danego zamówienia i wyłącznie objętej pozycji. Późniejsze nadanie dla tej samej pozycji uwzględnia już potwierdzony zwrot. Refundacja kwoty, nadpłaty albo niezrealizowanej spóźnionej wpłaty nie zmienia dostępu z innych zakupów i przydziałów. Funkcje zwrotów nie zmieniają rekordów postępu, notatek, egzaminów i certyfikatów. [Zwroty](REFUNDS.md)
+
+## Etap 9
+
+Pakiet i ścieżka używają migawki zamówienia oraz dotychczasowych źródeł zakupu. Premium tworzy oddzielne źródło dla każdego opłaconego okresu. PostgreSQL weryfikuje początek i koniec dostępu niezależnie od workera. [Uprawnienia Premium](PREMIUM_ENTITLEMENTS.md)

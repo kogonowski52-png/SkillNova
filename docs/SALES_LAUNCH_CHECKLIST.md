@@ -24,3 +24,7 @@ Dla HotPay sprawdź zatwierdzenie usługi w PLN, dokładne reguły dozwolonych p
 ## Etap 8C
 
 Przed uruchomieniem potwierdź wersje dokumentów, terminy konsumenckie, kwalifikację VAT i ewidencji oraz zakres KSeF. Potwierdź rzeczywisty schemat importu operatora, statusy zwrotów, wymagania dowodowe i zatwierdzony profil. Tryb OFF pozostaje aktywny w produkcji. [Odbiór prawny](CONSUMER_LAW_REVIEW_CHECKLIST.md) · [Odbiór rozliczeniowy](ACCOUNTING_REVIEW_CHECKLIST.md)
+
+## Etap 9
+
+Przed sprzedażą pakietów lub Premium zatwierdź dokładny zakres biblioteki, indywidualne prawa do kursów, dostępność materiałów, zasady określania okresów oraz ceny. Przyjmij procedurę zmian kursów przypiętych do certyfikacji i zwrotów okresów. Automatyczne odnowienie wymaga odrębnego odbioru. [Premium](PREMIUM.md)

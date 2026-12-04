@@ -26,7 +26,8 @@ const config = hotPayOfflineConfig();
 const financeTesting =
   process.env.KURSAVIO_TEST_FINANCE === "true" &&
   config?.base.database === "http://127.0.0.1:54345" &&
-  config.base.origin === "http://127.0.0.1:3141";
+  config.base.origin ===
+    (process.env.KURSAVIO_TEST_FINANCE_ORIGIN ?? "http://127.0.0.1:3141");
 test.skip(!financeTesting, "Wymagana odseparowana baza i aplikacja Etapu 8C.");
 test.describe.configure({ mode: "serial" });
 type Actor = Awaited<ReturnType<typeof verifiedApiUser>>;

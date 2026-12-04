@@ -17,6 +17,7 @@ const navigation = [
   ["Wszystkie kursy", "/kursy"],
   ["Ścieżki zawodowe", "/sciezki"],
   ["Pakiety edukacyjne", "/pakiety"],
+  ["Kursavio Premium", "/premium"],
   ["Darmowa nauka", "/kursy?darmowe=1&dostepnosc=published"],
   ["Dla firm", "/akademia#dla-firm"],
 ];

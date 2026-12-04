@@ -32,6 +32,42 @@ const subjects = {
     "Możesz już rozpocząć naukę",
     "Kursy z zamówienia są dostępne w zakładce Moje kursy. Otwórz panel i rozpocznij naukę.",
   ],
+  bundle_access: [
+    "Pakiet czeka w panelu",
+    "Skład zakupionego pakietu i dostęp znajdziesz w sekcji Moje pakiety.",
+  ],
+  path_access: [
+    "Ścieżka czeka w panelu",
+    "Zobacz kolejność kursów i kryteria ukończenia w sekcji Moje ścieżki.",
+  ],
+  premium_access: [
+    "Potwierdziliśmy dostęp Premium",
+    "Sprawdź zakres i daty swojego jednorazowego dostępu.",
+  ],
+  premium_renewal: [
+    "Potwierdziliśmy kolejny okres Premium",
+    "Daty nowego okresu są już dostępne w panelu.",
+  ],
+  premium_week: [
+    "Premium kończy się za tydzień",
+    "Sprawdź termin dostępu i kontynuuj rozpoczętą naukę.",
+  ],
+  premium_day: [
+    "Zbliża się koniec Premium",
+    "Do końca tego okresu zostały maksymalnie 24 godziny.",
+  ],
+  premium_expired: [
+    "Okres Premium dobiegł końca",
+    "Twoje postępy i certyfikaty pozostają w panelu.",
+  ],
+  path_completed: [
+    "Ścieżka ukończona",
+    "W panelu zapisaliśmy ukończenie programu.",
+  ],
+  path_certificate: [
+    "Certyfikat ścieżki jest gotowy",
+    "Otwórz sekcję Moje certyfikaty, aby pobrać dokument.",
+  ],
   failed: [
     "Próba płatności testowej nie powiodła się",
     "Sprawdź aktualny status. Jeśli zamówienie jest nadal ważne, możesz wykonać nową próbę.",
@@ -97,7 +133,19 @@ async function deliver() {
   const { data } = await machine("mail_claim", {});
   if (!data) return false;
   const message = messageSchema.parse(data);
-  const [title, description] = subjects[message.kind];
+  const [title, instruction] = subjects[message.kind];
+  const ranges = message.kind.startsWith("premium_")
+    ? message.order.items
+        .flatMap((item) => (item.period ? [item.period] : []))
+        .map(({ startsAt, endsAt }) => {
+          const format = (value: string) =>
+            new Date(value).toLocaleString("pl-PL", {
+              timeZone: "Europe/Warsaw",
+            });
+          return `Dostęp od ${format(startsAt)} do ${format(endsAt)} (czas polski).`;
+        })
+    : [];
+  const description = [instruction, ...ranges].join(" ");
   const tag = `kursavio-${message.id}`;
   const find = new URL("/api/v1/search", mailpit!);
   find.searchParams.set("query", `tag:${tag}`);

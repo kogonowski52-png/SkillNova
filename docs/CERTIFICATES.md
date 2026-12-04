@@ -16,3 +16,7 @@ PDF powstaje w Node.js na żądanie podglądu albo pobrania. Po odczycie właśc
 ## Korekty i audyt
 
 Uczestnik wysyła zgłoszenie ze szczegółów dokumentu. Administrator w `/administracja/certyfikaty` może zaakceptować albo odrzucić korektę, podając uzasadnienie. Zatwierdzenie unieważnia stary egzemplarz, zachowuje jego treść i wydaje nowy dokument z osobnym numerem i QR. Administrator może unieważnić ważny dokument niezależnie od korekty. Istotne operacje trafiają do istniejącego `admin_audit`. Wygaśnięcie dostępu szkoleniowego po wystawieniu nie zmienia statusu dokumentu. Udostępnianie linku i dodanie dokumentu do LinkedIn inicjuje sam uczestnik.
+
+## Etap 9
+
+Syntetyczne ścieżki korzystają z istniejącego numerowania, szablonu PDF, mechanizmu korekt i weryfikacji QR. Wydanie dokumentu sprawdza wymagania migawki i wystawcę testowego. [Certyfikaty ścieżek](PATH_CERTIFICATES.md)

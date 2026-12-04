@@ -67,12 +67,42 @@ export type Database = {
         source: "free_enrollment" | "admin" | "purchase" | "subscription";
         source_reference: string;
         granted_at: string;
+        starts_at: string | null;
         revoked_at: string | null;
         expires_at: string | null;
       }>;
     };
     Views: Empty;
     Functions: {
+      offer_admin_list: Rpc<
+        {
+          section: string;
+          search?: string;
+          page_no?: number;
+          status_filter?: string;
+        },
+        unknown
+      >;
+      offer_admin_product: Rpc<{ target: string }, unknown>;
+      offer_admin_write: Rpc<
+        { operation: string; target: string; payload: object },
+        unknown
+      >;
+      offer_sales_report: Rpc<Empty, unknown>;
+      learning_offers: Rpc<
+        { section: string; target?: string; page_no?: number },
+        unknown
+      >;
+      path_finish: Rpc<
+        {
+          target: string;
+          given?: string;
+          family?: string;
+          confirmed?: boolean;
+        },
+        unknown
+      >;
+      path_project_approve: Rpc<{ target: string; reason: string }, unknown>;
       commerce_gateway_customer: Rpc<
         {
           operation: string;

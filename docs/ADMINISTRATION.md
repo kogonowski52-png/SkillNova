@@ -41,3 +41,7 @@ Pulpit `/administracja/sprzedaz`, rejestr `/administracja/zamowienia` oraz `/adm
 ## Etap 8B
 
 W obszarze płatności dostępne są centrum operatora, kolejka uzgadniania, monitor limitu i widok gotowości. Wykresy i tabele dotyczą wyłącznie danych testowych. [Uzgadnianie](PAYMENT_RECONCILIATION.md) · [Monitor limitu](UNREGISTERED_ACTIVITY_MONITORING.md)
+
+## Etap 9
+
+Sekcje Pakiety, Ścieżki i Kursavio Premium pokazują wersje, skład, ceny z cennika i bramkę gotowości. Edytor przeszukuje katalog po nazwie i identyfikatorze z paginacją SQL. Centrum finansowe prowadzi do raportu rodzajów produktu, a Premium pokazuje daty i zakresy uprawnień. [Wersjonowanie](OFFER_VERSIONING.md)

@@ -138,4 +138,11 @@ for (const [days, amount] of [
   print("products", "id, premium_days", [id, days]);
   print("prices", "product_id, amount_grosze", [id, amount]);
 }
-console.log("end\n$kursavio_seed$;\ncommit;");
+console.log("end\n$kursavio_seed$;");
+console.log(`do $offers$ begin
+  if to_regprocedure('app_private.offer_backfill_drafts()') is not null then
+    perform app_private.offer_backfill_drafts();
+    perform app_private.offer_seed_proposals();
+  end if;
+end $offers$;
+commit;`);

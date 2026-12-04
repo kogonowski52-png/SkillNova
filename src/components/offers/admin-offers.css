@@ -1,0 +1,108 @@
+.adm-offer-nav9,
+.offer-pagination9 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block: 0.9rem;
+}
+.adm-offer-row9 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1rem;
+  border-top: 1px solid var(--adm-border, var(--adm-line, #b0a7bb));
+  overflow-wrap: anywhere;
+}
+.adm-offer-row9 :is(h3, p) {
+  margin: 0.15rem 0;
+}
+.adm-offer-row9 :is(p, span, small) {
+  font-size: 0.83rem;
+}
+.adm-offer-filter9 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr) auto;
+  gap: 0.65rem;
+  align-items: end;
+  padding: 1rem;
+}
+.adm-offer-fields9,
+.offer-picker9 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.adm-offer-fields9 .offer-field9,
+.adm-offer-filter9 .offer-field9,
+.adm-offer-row9 .offer-field9 {
+  display: grid;
+  gap: 0.35rem;
+}
+.offer-field9 :is(input, textarea, select) {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--adm-border, var(--adm-line, #b0a7bb));
+  border-radius: 0.45rem;
+  color: var(--adm-text);
+  background: var(--adm-surface);
+}
+.adm-offer-metrics9 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.6rem;
+}
+.adm-offer-metrics9 div {
+  background: var(--adm-soft);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+.adm-offer-metrics9 dd {
+  font-weight: 850;
+  margin: 0;
+}
+.offer-picker9 {
+  background: var(--adm-soft);
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+}
+.offer-picker-rows9 {
+  list-style: none;
+  padding: 0;
+  margin: 0.45rem 0;
+}
+.offer-picker-rows9 li {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.4rem;
+  border-top: 1px solid var(--adm-border, var(--adm-line, #b0a7bb));
+  padding: 0.5rem 0;
+}
+.offer-picker-rows9 li > div:last-child {
+  display: flex;
+  gap: 0.2rem;
+}
+.offer-picker-rows9 small {
+  display: block;
+}
+.offer-picker-rows9 label {
+  display: block;
+}
+.adm-offer-chart9 meter {
+  width: 100%;
+  accent-color: var(--adm-primary);
+  height: 1.1rem;
+}
+@media (max-width: 720px) {
+  .adm-offer-fields9,
+  .offer-picker9 {
+    grid-template-columns: 1fr;
+  }
+  .adm-offer-row9 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adm-offer-filter9 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

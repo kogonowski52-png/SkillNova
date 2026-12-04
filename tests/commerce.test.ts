@@ -63,7 +63,7 @@ const product = {
   cover: "excel-od-podstaw",
   title: course.title,
   category: "Arkusze",
-  kind: "course",
+  kind: "course" as const,
   owned: false,
   priceId: "147",
   amount: 2999,

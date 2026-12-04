@@ -46,3 +46,7 @@ Migracje `202612040006`–`202612040008` dodają konta laboratoryjne, osobne ide
 ## Etap 8C
 
 Migracje `202612040010`–`202612040014` dodają prywatne rejestry refundacji, spraw, dokumentów, raportów operatora i ewidencji. Widok wpłat wskazuje zdarzenie pierwotne, konto i środowisko. Kwoty rezerwowane są pod blokadą zamówienia. Autoryzowane RPC są rozdzielone od podpisanego workera. [Model zwrotu](REFUNDS.md) · [Dokumenty](SALES_DOCUMENTS.md)
+
+## Etap 9
+
+Siedem migracji Etapu 9 dodaje pięć prywatnych tabel z RLS. Są to `offer_versions`, `offer_version_courses`, `premium_periods`, `path_completions` i `path_project_reviews`. Istniejące wiersze dostępów otrzymują opcjonalny początek. Migawki i warunki uczenia pozostają przy pozycjach istniejących zamówień. [Wersjonowanie](OFFER_VERSIONING.md)

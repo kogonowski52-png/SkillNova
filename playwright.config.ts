@@ -24,6 +24,16 @@ export default defineConfig({
       },
   projects: [
     { name: "functional", testMatch: "**/site.e2e.ts" },
+    {
+      name: "offers",
+      testMatch: "**/offers.e2e.ts",
+      fullyParallel: false,
+      use: {
+        trace: "off",
+        reducedMotion: "reduce",
+        viewport: { width: 1440, height: 970 },
+      },
+    },
     { name: "gateway", testMatch: "**/gateway.e2e.ts", use: { trace: "off" } },
     {
       name: "finance",

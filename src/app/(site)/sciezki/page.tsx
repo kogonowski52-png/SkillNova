@@ -1,3 +1,4 @@
+import type { Query } from "@/lib/admin/data";
 import { OffersPage } from "@/components/offers-page";
 import { offerTypes } from "@/lib/offer-pages";
 import { meta } from "@/lib/seo";
@@ -6,6 +7,10 @@ const type = "sciezki";
 const { title, description } = offerTypes[type];
 export const metadata = meta(title, description, "/sciezki", { index: false });
 
-export default function Page() {
-  return <OffersPage oferta={type} />;
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Query>;
+}) {
+  return <OffersPage oferta={type} query={await searchParams} />;
 }

@@ -36,3 +36,7 @@ Centrum operatora i monitor odczytuje administrator lub właściciel z `sales_op
 ## Etap 8C
 
 Obsługa może rejestrować sprawy, przypisywać, przygotowywać szkice i odpowiadać. Redaktor nie może odczytywać finansów. Administrator i właściciel zarządzają rozliczeniami, przy czym zatwierdzanie zwrotu, dokumentów, korekt, wydatków i eksport wymagają MFA. Wniosek zatwierdza drugi operator. Wersje polityk i profilu zatwierdza właściciel w trybie testowym. [Zabezpieczenia](REFUND_SECURITY.md)
+
+## Etap 9
+
+Odczyt i skład ofert wymagają uprawnienia cennika. Zapis, archiwizacja i zatwierdzenie wymagają MFA, a zatwierdzenie syntetycznego programu wymaga drugiego administratora. Odczyt okresów wymaga roli obsługującej dostępy. Eksport raportu i decyzje przy certyfikacie ścieżki wymagają MFA.

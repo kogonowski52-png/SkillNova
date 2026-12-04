@@ -482,17 +482,19 @@ export default async function Home() {
               eyebrow="Oferta w przygotowaniu"
               title="Kursavio Premium"
               id="premium"
-              copy="Planowany dostęp do biblioteki kursów, nowych szkoleń i materiałów edukacyjnych."
+              copy="Dwa jednorazowe okresy dostępu do zatwierdzonej biblioteki kursów."
             />
             <p className="premium-features">
-              <Check size={18} /> Quizy, egzaminy i certyfikaty w planie
+              <Link className="text-link" href="/premium">
+                Porównaj plany Premium <ArrowRight size={17} />
+              </Link>
             </p>
           </div>
           <div className="two-grid premium-prices">
             {(
               [
-                [premium.monthly, "Miesięcznie"],
-                [premium.yearly, "Rocznie"],
+                [premium.monthly, "30 dni"],
+                [premium.yearly, "365 dni"],
               ] as const
             ).map(([price, period]) => (
               <div key={period}>

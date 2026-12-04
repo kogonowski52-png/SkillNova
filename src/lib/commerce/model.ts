@@ -39,7 +39,38 @@ const course = z.object({
   materials,
   access: z.array(access).optional(),
 });
+export const productKind = z.enum([
+  "course",
+  "bundle",
+  "path",
+  "premium30",
+  "premium365",
+]);
+export const productNames = {
+  course: "Kurs",
+  bundle: "Pakiet",
+  path: "Ścieżka zawodowa",
+  premium30: "Premium 30 dni",
+  premium365: "Premium 365 dni",
+} as const;
+const period = z.object({
+  startsAt: z.string(),
+  endsAt: z.string(),
+  renewed: z.boolean(),
+  revokedAt: z.string().nullable(),
+});
+const snapshot = z.object({
+  edition: z.int().positive(),
+  accessTerms: z.string(),
+  completionTerms: z.string(),
+  goals: z.array(z.string()),
+  certificate: z.boolean(),
+  project: z.boolean(),
+});
 const item = z.object({
+  kind: productKind.optional(),
+  snapshot: snapshot.nullish(),
+  period: period.nullish(),
   id: productId,
   priceId: z.string(),
   title: z.string(),
@@ -52,7 +83,9 @@ const item = z.object({
 export const productSchema = item.extend({
   slug,
   cover: slug.nullable(),
-  kind: z.enum(["bundle", "course"]),
+  kind: productKind,
+  plannedStart: z.string().nullish(),
+  allOwned: z.boolean().optional(),
   owned: z.boolean(),
 });
 const cartLine = z.discriminatedUnion("available", [
@@ -205,7 +238,8 @@ export const accessLabels: Record<string, string> = {
   bundle: "Pakiet",
   admin: "Nadany przez administrację",
   free_enrollment: "Bezpłatny",
-  subscription: "Abonament",
+  subscription: "Kursavio Premium",
+  path: "Ścieżka zawodowa",
 };
 export const errors: Record<string, string> = {
   input: "Sprawdź dane i spróbuj ponownie.",

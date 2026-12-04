@@ -321,7 +321,7 @@ export const historyItem = z.object({
 
 export const certificateSchema = z.object({
   id: z.uuid(),
-  courseId: z.string().optional(),
+  courseId: z.string().nullish(),
   serial: z.string().regex(/^KV-\d{4}-\d{6,}$/),
   token: z.uuid(),
   issued: z.string(),

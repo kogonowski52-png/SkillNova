@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { AdminOffers } from "@/components/offers/admin-offers";
 import { Dashboard } from "@/components/admin/dashboard";
 import { Courses } from "@/components/admin/catalog";
-import { Categories, Offers, Pricing } from "@/components/admin/commerce";
+import { Categories, Pricing } from "@/components/admin/commerce";
 import { Media } from "@/components/admin/media";
 import { Banks, Exams } from "@/components/admin/academy";
 import {
@@ -167,7 +168,7 @@ export default async function AdminSection({
       return <Pricing query={query} />;
     case "pakiety":
     case "sciezki":
-      return <Offers kind={section} />;
+      return <AdminOffers section={section} query={query} />;
     case "cms":
       return <Cms query={query} />;
     case "blog":

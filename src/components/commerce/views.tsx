@@ -16,6 +16,7 @@ import {
   accessPolicy,
   fulfillmentLabels,
   gross,
+  productNames,
   statusLabels,
   type Cart,
   type Order,
@@ -78,6 +79,14 @@ export function CheckoutSummary({ cart }: { cart: Cart }) {
                   <div>
                     <strong>{item.title}</strong>
                     <small>{accessPolicy(item.accessDays)}</small>
+                    {item.plannedStart && (
+                      <small>
+                        Przewidywany start{" "}
+                        {new Date(item.plannedStart).toLocaleString("pl-PL", {
+                          timeZone: "Europe/Warsaw",
+                        })}
+                      </small>
+                    )}
                   </div>
                   <b>{gross(item.amount)}</b>
                 </li>
@@ -191,7 +200,29 @@ export function OrderItems({ order }: { order: Order }) {
             <div className="commerce-order-item-head">
               <div>
                 <strong>{item.title}</strong>
-                <p>{accessPolicy(item.accessDays)}</p>
+                <p>
+                  {item.kind && <strong>{productNames[item.kind]} · </strong>}
+                  {accessPolicy(item.accessDays)}
+                </p>
+                {item.snapshot && (
+                  <p>
+                    Wersja oferty {item.snapshot.edition} ·{" "}
+                    {item.snapshot.accessTerms}
+                  </p>
+                )}
+                {item.period && (
+                  <p>
+                    Dostęp od{" "}
+                    {new Date(item.period.startsAt).toLocaleString("pl-PL", {
+                      timeZone: "Europe/Warsaw",
+                    })}{" "}
+                    do{" "}
+                    {new Date(item.period.endsAt).toLocaleString("pl-PL", {
+                      timeZone: "Europe/Warsaw",
+                    })}
+                    . <Link href="/panel/premium">Zobacz okresy Premium</Link>
+                  </p>
+                )}
               </div>
               <b>{gross(item.amount)}</b>
             </div>

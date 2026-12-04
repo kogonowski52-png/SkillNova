@@ -65,7 +65,7 @@ begin
     insert into app_private.question_items(bank_id,code,module_position,topic,objective) values(bank,'roznica',1,'Porównanie liczb','Sprawdzenie różnicy') returning id into question;
     insert into app_private.question_editions(question_id,edition,kind,difficulty,points,prompt,choices,correct,explanation,quality,published)
       values(question,1,'single',1,1,'Ile wynosi różnica między 12 i 8?',
-        '[{"id":"a","text":"4"},{"id":"b","text":"20"}]','["a"]','Odejmij 8 od 12.','reviewed',true);
+        '[{"id":"a","text":"4"},{"id":"b","text":"20"}]','"a"','Odejmij 8 od 12.','reviewed',true);
     insert into app_private.assessments(course_id,course_version,bank_id,slug,edition,current,kind,title,summary,module_position,question_count)
       values(fixture.id,'1.0.0',bank,'kontrola',1,true,'module','Sprawdź wynik','Jedno pytanie o różnicę wartości.',1,1) returning id into assessment;
     insert into app_private.assessment_question_pool values(assessment,question,1);
@@ -98,4 +98,7 @@ insert into app_private.commerce_documents(kind,version,title,body,environment,a
   ('withdrawal','8A-test-1','Odstąpienie i pomoc','W symulacji nie dochodzi do sprzedaży. To pole służy sprawdzeniu prezentacji informacji o odstąpieniu. Pomoc znajdziesz w panelu kursanta.','test',true),
   ('marketing','8A-test-1','Opcjonalna zgoda testowa','Zapis zgody służy wyłącznie weryfikacji formularza. Z symulatora nie są wysyłane wiadomości marketingowe.','test',true)
 on conflict do nothing;
+-- Keep the existing package exercise repeatable on a fresh Stage 9 installation.
+select app_private.offer_backfill_drafts();
+
 commit;

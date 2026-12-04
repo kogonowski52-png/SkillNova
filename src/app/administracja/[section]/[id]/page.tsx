@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { AdminOfferEditor } from "@/components/offers/admin-offers";
 import { CourseDetails } from "@/components/admin/catalog";
 import { Bank, Exam, Question } from "@/components/admin/academy";
 import { Customer, SupportCase } from "@/components/admin/customers";
@@ -14,6 +15,9 @@ export default async function AdminRecord({
 }) {
   const [{ section, id }, query] = await Promise.all([params, searchParams]);
   switch (section) {
+    case "pakiety":
+    case "sciezki":
+      return <AdminOfferEditor section={section} id={id} query={query} />;
     case "kursy":
       return <CourseDetails id={id} query={query} />;
     case "banki-pytan":

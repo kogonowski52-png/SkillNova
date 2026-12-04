@@ -28,7 +28,8 @@ const runMarker = randomUUID().slice(0, 8);
 const canTest =
   process.env.KURSAVIO_TEST_HOTPAY === "true" &&
   config?.base.database === "http://127.0.0.1:54345" &&
-  config.base.origin === "http://127.0.0.1:3135" &&
+  config.base.origin ===
+    (process.env.KURSAVIO_TEST_HOTPAY_APP_ORIGIN ?? "http://127.0.0.1:3135") &&
   config.origin === "http://127.0.0.1:3136";
 
 test.skip(

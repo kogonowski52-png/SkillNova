@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 9 · pakiety, ścieżki i Premium · 5 grudnia 2026
+
+Wspólny checkout zapisuje wersje pakietów, ścieżek i zakres Premium. Izolowane zamówienia obsługują 30 i 365 dni, zakup kolejnego okresu, wygaśnięcie oraz zwrot konkretnego okresu. Panel kursanta korzysta z postępu LMS, a syntetyczna ścieżka wydaje certyfikat w dotychczasowym systemie. Dodano wersjonowanie ofert, raporty i osiem prywatnych propozycji pakietów. [Raport Etapu 9](docs/PACKAGES_STAGE_9_REPORT.md) · [Cennik i składy](docs/PACKAGES_PRICING_PROPOSALS.md)
+
 ## Etap 8C · zwroty i rozliczenia testowe · 4 grudnia 2026
 
 Dodano lokalne dyspozycje zwrotów z rezerwacją salda i drugim zatwierdzającym, obsługę zgłoszeń i odstąpień, prywatne dokumenty PDF, ewidencję sprzedaży i kosztów oraz uzgadnianie syntetycznych raportów. Produkcyjne płatności i zwroty pozostają zablokowane. [Raport odbioru](docs/COMMERCE_STAGE_8C_REPORT.md) · [Plan Etapu 9](docs/PACKAGES_STAGE_9_PLAN.md)

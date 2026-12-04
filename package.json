@@ -47,7 +47,8 @@
     "screenshots:stage8b": "playwright test --project=stage8b-screenshots",
     "commerce:worker": "tsx scripts/commerce/worker.ts",
     "test:commerce": "playwright test --project=commerce",
-    "screenshots:stage8a": "playwright test --project=stage8a-screenshots"
+    "screenshots:stage8a": "playwright test --project=stage8a-screenshots",
+    "test:offers": "playwright test --project=offers"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

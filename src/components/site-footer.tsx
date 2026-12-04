@@ -26,6 +26,7 @@ export async function SiteFooter() {
         ["Wszystkie kursy", "/kursy"],
         ["Ścieżki zawodowe", "/sciezki"],
         ["Pakiety edukacyjne", "/pakiety"],
+        ["Kursavio Premium", "/premium"],
         ["Darmowa nauka", "/kursy/pierwsze-polecenie-dla-ai/lekcja"],
         ["Blog edukacyjny", "/blog"],
       ],

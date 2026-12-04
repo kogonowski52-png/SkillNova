@@ -50,3 +50,7 @@ Checkout, zamówienie, próba, zdarzenie i realizacja mają odrębne granice. Po
 ## Etap 8B
 
 Etap 8B oddziela referencję, sesję, płatność, zdarzenie i konto dostawcy. Granica lokalnego adaptera tworzy próbę z zamówienia testowego, a odczyt odbywa się w oddzielnym procesie sieciowym poza transakcją. Wspólny worker używa tych samych uprawnień LMS i outboxa. [Uzgadnianie](PAYMENT_RECONCILIATION.md)
+
+## Etap 9
+
+Oferta ma wersję prywatną. Wspólny checkout zapisuje cenę, typ, zasady i uporządkowany skład zamówienia. Realizacja korzysta z istniejących uprawnień LMS, a okres Premium jest związany z pozycją zamówienia. [Wersjonowanie](OFFER_VERSIONING.md)
