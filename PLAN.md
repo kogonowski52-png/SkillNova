@@ -86,3 +86,11 @@ Pięć nowych kursów w prywatnym Studio, osobna kontrola formatu paczek i powt�
 3. Uruchomić symulator, kolejkę Mailpit i syntetyczne produkty wyłącznie w lokalnym środowisku testowym.
 4. Przygotować historię, dokumenty, obsługę zamówień, raport, bezpieczny CSV i widok gotowości kursów.
 5. Zweryfikować bezpieczeństwo, odtworzenie po awarii, migracje, obraz Docker i widoki Chromium. Zachować prywatne szkice i archiwa.
+
+
+## Etap 8B
+
+1. Zweryfikować oficjalny kontrakt i dostępność środowiska operatora.
+2. Rozszerzyć istniejące próby, zdarzenia i worker o odczyt bez ponowienia inicjalizacji.
+3. Sprawdzić model odseparowaną lokalną bramką i przygotować konfigurację, panel oraz odbiór sandboxa.
+4. Pozostawić produkcję wyłączoną do potwierdzenia sprzedawcy, prawa, rozliczeń i dalszych bramek.

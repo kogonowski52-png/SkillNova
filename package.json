@@ -39,6 +39,9 @@
     "courses:report": "tsx scripts/courses/cli.ts report",
     "courses:worker": "tsx scripts/courses/worker.ts",
     "screenshots:stage6": "playwright test --project=stage6-screenshots",
+    "gateway:lab": "tsx scripts/commerce/gateway-lab.ts",
+    "test:gateway": "playwright test --project=gateway",
+    "screenshots:stage8b": "playwright test --project=stage8b-screenshots",
     "commerce:worker": "tsx scripts/commerce/worker.ts",
     "test:commerce": "playwright test --project=commerce",
     "screenshots:stage8a": "playwright test --project=stage8a-screenshots"

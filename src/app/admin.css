@@ -1497,3 +1497,23 @@
     grid-row: 2;
   }
 }
+
+.sale-setting {
+  align-content: start;
+  align-items: start;
+  display: grid;
+}
+.sale-setting h2 {
+  font-size: 1.15rem;
+}
+.sale-setting label.sale-inline-input {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.sale-setting select {
+  max-width: 100%;
+}
+.sale-setting button {
+  justify-self: start;
+}

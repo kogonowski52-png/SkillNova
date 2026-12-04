@@ -11,6 +11,7 @@ import {
 } from "@/components/commerce/views";
 import { PaymentForm, RefreshStatus } from "@/components/commerce/forms";
 import { requireAccount } from "@/lib/auth/session";
+import { gatewayConfig } from "@/lib/commerce/config";
 import { cancelOrder } from "@/lib/commerce/actions";
 import { commerceMetadata, customerOrder } from "@/lib/commerce/server";
 import { methodLabels, statusLabels } from "@/lib/commerce/model";
@@ -29,6 +30,7 @@ export default async function OrderPage({
     customerOrder(id),
   ]);
   if (!order) notFound();
+  const laboratory = !!gatewayConfig();
   const canPay = order.status === "pending" || order.status === "failed";
   const attempt = order.attempts.find((tryout) => tryout.status === "pending");
   const waiting =
@@ -56,13 +58,14 @@ export default async function OrderPage({
             {attempt && !waiting && (
               <Link
                 className="text-link commerce-fit"
-                href={`/platnosc-testowa/${attempt.id}`}
+                href={`/${attempt.provider === "local_gateway" ? "platnosc-laboratoryjna" : "platnosc-testowa"}/${attempt.id}`}
               >
                 Wróć do otwartej próby <ArrowRight size={16} />
               </Link>
             )}
             {!waiting && (
               <PaymentForm
+                laboratory={laboratory}
                 id={order.id}
                 requestKey={randomUUID()}
                 retry={order.attempts.length > 0}

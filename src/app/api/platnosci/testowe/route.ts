@@ -1,5 +1,5 @@
 import { allowAttempt } from "@/lib/auth/guards";
-import { commerceConfig } from "@/lib/commerce/config";
+import { commerceConfig, simulatorEnabled } from "@/lib/commerce/config";
 import { machine } from "@/lib/commerce/machine";
 import { readBody } from "@/lib/commerce/server";
 import { simulator } from "@/lib/commerce/simulator";
@@ -16,7 +16,8 @@ const status: Record<string, number> = {
 };
 export async function POST(request: Request) {
   const config = commerceConfig();
-  if (!config) return new Response(null, { status: 404 });
+  if (!config || !simulatorEnabled())
+    return new Response(null, { status: 404 });
   if (!(await allowAttempt("simulator-webhook", "local", 1200)))
     return new Response(null, { status: 429 });
   const actual = await readBody(request, 4096);

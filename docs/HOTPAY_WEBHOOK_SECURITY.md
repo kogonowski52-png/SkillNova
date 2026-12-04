@@ -1,0 +1,7 @@
+# Powiadomienia i weryfikacja
+
+`POST /api/platnosci/laboratorium/notyfikacje` obsługuje maksymalnie 8192 bajtów `multipart/form-data`. Wymaga jednego wystąpienia każdego pola tekstowego. Odrzuca pliki, dodatkowe pola, przeterminowany podpis i brak dopasowania konta. Podpis HMAC-SHA256 obejmuje uporządkowaną tablicę oryginalnych wartości z prefiksem `kursavio-local-gateway-v1`. Hash jest porównywany przez `timingSafeEqual`. To protokół testowy Kursavio.
+
+Podpisana wewnętrzna operacja RPC wykorzystuje oddzielny klucz, konto i krótkie okno czasowe. Zewnętrzna referencja jest wiązana z konkretną próbą w testowej bazie. PostgreSQL weryfikuje powiązanie, kwotę, walutę i właściwy typ. Deterministyczny identyfikator obejmuje konto, płatność, referencję, status, kwotę i walutę. Przejście z `pending` do `paid` zapisuje dwa zdarzenia. Powtórzenie przyjętego zdarzenia nie powiela skutków. Późniejsze `pending` lub `failed` nie cofa zapłaty. Odpowiedź HTTP 200 wymaga trwałego zapisu lub znalezienia identycznego trwałego zdarzenia. Niezapisane zdarzenie wraca jako HTTP 503. Nieprawidłowy podpis wraca jako 401.
+
+`POST /api/platnosci/hotpay/notyfikacje` pozostaje zamknięta do czasu potwierdzenia protokołu, w tym podpisu `HASH`, konfiguracji `SECURE`, poświadczeń usługi i warunków PLN. Ustalenie formatu uznania odbioru wymaga oficjalnego źródła. Powrót przeglądarki do Kursavio odczytuje stan zamówienia z bazy. [Rejestr źródeł](HOTPAY_INTEGRATION.md)

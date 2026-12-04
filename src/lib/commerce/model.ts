@@ -103,7 +103,11 @@ export const orderSchema = z.object({
 });
 export const attemptSchema = z.object({
   id: uuid,
-  providerSession: uuid,
+  providerSession: uuid.nullable(),
+  provider: z.enum(["simulator", "local_gateway"]).optional(),
+  initiation: z
+    .enum(["reserved", "sent", "ready", "uncertain", "rejected"])
+    .optional(),
   status: paymentStatus,
   method,
   amount: money,

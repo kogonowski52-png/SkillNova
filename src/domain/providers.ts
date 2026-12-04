@@ -22,9 +22,14 @@ export type PaymentStatus =
   "pending" | "paid" | "failed" | "cancelled" | "expired";
 export type PaymentMethod = "blik" | "transfer" | "card";
 
-export interface PaymentSession {
+export interface PaymentReference {
   orderId: string;
   attemptId: string;
+  accountId?: string;
+  reference?: string;
+}
+
+export interface PaymentSession extends PaymentReference {
   amount: number;
   currency: "PLN";
   method: PaymentMethod;
@@ -34,25 +39,59 @@ export interface PaymentSession {
 export interface PaymentEvent {
   provider: string;
   environment: "test" | "production";
-  eventId: string;
-  orderId: string;
-  attemptId: string;
-  sessionId: string;
+  eventId?: string;
+  orderId?: string;
+  attemptId?: string;
+  accountId?: string;
+  reference?: string;
+  paymentId?: string;
+  sessionId?: string;
   amount: number;
   currency: string;
-  type: Exclude<PaymentStatus, "pending">;
+  type: PaymentStatus;
 }
 
-/** An adapter authenticates and normalizes events. Persisting them is the order service's responsibility. */
+export interface ProviderTransaction {
+  reference: string;
+  paymentId: string;
+  sessionId?: string;
+  amount: number;
+  currency: string;
+  status: PaymentStatus;
+}
+
+export interface PaymentRefundRequest {
+  accountId: string;
+  paymentId: string;
+  currency: "PLN";
+  amount: number;
+  idempotencyKey: string;
+  reason: string;
+}
+
+/** Adapters authenticate and normalize events. The order service persists them. */
 export interface PaymentProvider {
-  createSession(
-    attempt: PaymentSession,
-  ): Promise<{ providerSessionId: string; checkoutUrl: URL }>;
-  getStatus(providerSessionId: string): Promise<PaymentStatus | null>;
-  verifyWebhook(body: Uint8Array, headers: Headers): PaymentEvent | null;
-  refund?(request: {
-    providerSessionId: string;
-    amount: number;
-    idempotencyKey: string;
-  }): Promise<{ reference: string }>;
+  capabilities(): {
+    methods: readonly PaymentMethod[];
+    statusRead: boolean;
+    refunds: boolean;
+  };
+  createSession(attempt: PaymentSession): Promise<{
+    providerSessionId?: string;
+    paymentId?: string;
+    checkoutUrl: URL;
+    transaction?: ProviderTransaction;
+  }>;
+  getStatus(reference: string): Promise<PaymentStatus | null>;
+  verifyWebhook(
+    body: Uint8Array,
+    headers: Headers,
+  ): PaymentEvent | null | Promise<PaymentEvent | null>;
+  reconcilePayment(reference: string): Promise<ProviderTransaction | null>;
+  refund?(
+    request: PaymentRefundRequest,
+  ): Promise<{
+    reference: string;
+    state: "queued" | "pending" | "failed" | "completed";
+  }>;
 }

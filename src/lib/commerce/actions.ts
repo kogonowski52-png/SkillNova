@@ -6,7 +6,8 @@ import { redirect } from "next/navigation";
 import { allowAttempt, sameOrigin } from "@/lib/auth/guards";
 import { requireAccount } from "@/lib/auth/session";
 import { authDatabase } from "@/lib/supabase/server";
-import { commerceConfig } from "./config";
+import { commerceConfig, gatewayConfig, simulatorEnabled } from "./config";
+import { startGatewayAttempt } from "./gateway-service";
 import { machine } from "./machine";
 import { errors, paymentInput, scenario, uuid } from "./model";
 import { customerAttempt, syncGuestCart } from "./server";
@@ -75,6 +76,20 @@ export async function startPayment(
   if (!input) return errorResult({ error: "input" });
   await requireAccount(`/panel/zamowienia/${input.id}`);
   const db = await authDatabase();
+  const gateway = gatewayConfig();
+  if (gateway) {
+    const result = await db?.rpc("commerce_gateway_customer", {
+      operation: "begin",
+      target: input.id,
+      request_key: input.key,
+      selected_method: input.method,
+      account_id: gateway.accountId,
+    });
+    const started = await startGatewayAttempt(result?.data, input.key);
+    if (!started) return errorResult(result?.data);
+    redirect(`/platnosc-laboratoryjna/${started.id}`);
+  }
+  if (!simulatorEnabled()) return errorResult(null);
   const response = await db?.rpc("commerce_payment", {
     operation: "start",
     target: input.id,
@@ -113,7 +128,8 @@ export async function simulatePayment(
   form: FormData,
 ): Promise<ActionResult> {
   const config = commerceConfig();
-  if (!config || !(await sameOrigin())) return errorResult(null);
+  if (!config || !simulatorEnabled() || !(await sameOrigin()))
+    return errorResult(null);
   const id = uuid.safeParse(form.get("id")).data;
   const choice = scenario.safeParse(form.get("scenario")).data;
   if (!id || !choice) return errorResult({ error: "input" });
@@ -121,7 +137,7 @@ export async function simulatePayment(
   if (!(await allowAttempt("simulate-payment", account.id, 100)))
     return errorResult({ error: "rate" });
   const attempt = await customerAttempt(id);
-  if (!attempt) return errorResult({ error: "unavailable" });
+  if (!attempt?.providerSession) return errorResult({ error: "unavailable" });
   if (choice === "offline") return errorResult(null);
   if (choice === "delay") {
     try {

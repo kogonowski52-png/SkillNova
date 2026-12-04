@@ -14,3 +14,8 @@
 | Widoki | Chromium, zrzuty, szerokości 320/390/768/1024/1440/1920, nawigacja klawiaturą i czytelność | `tests/stage8a.capture.ts` |
 
 Uruchom `npm run test:commerce` po przygotowaniu fixture i produkcyjnego obrazu z testową konfiguracją. Projekt wymaga `KURSAVIO_TEST_COMMERCE=true`, standardowych zmiennych testów Auth i administracji, obu origin, Mailpit i skonfigurowanego runtime z `KURSAVIO_DEPLOYMENT_ENV=production` pod `KURSAVIO_TEST_DISABLED_URL`. Próby samodzielnie uruchamiają krótkie cykle workera. Przed serią wyłącz wyłącznie własny proces workera sprzedaży, aby próby awarii miały kontrolowane warunki. [Instrukcja uruchomienia](PAYMENT_SIMULATOR.md)
+
+
+## Etap 8B
+
+Zestaw Etapu 8B uruchamia się przez `npm run test:gateway` na odseparowanym Supabase i lokalnej bramce. `npm run screenshots:stage8b` sprawdza widoki Chromium. Liczby prób lokalnych i dostawcy są raportowane osobno. [Macierz Etapu 8B](HOTPAY_TEST_MATRIX.md)

@@ -43,8 +43,32 @@ snapshot "$upgrade" > "$work/upgrade-before"
 migrate "$upgrade" supabase/migrations/20261204000{2,3,4,5}*.sql
 snapshot "$upgrade" > "$work/upgrade-after"
 cmp "$work/upgrade-before" "$work/upgrade-after"
+# An order already present on 8A must keep its exact amount, attempt and callback.
+run "$upgrade" -q <<'SQL'
+insert into app_private.orders(id,number,idempotency_key,request_hash,quote_hash,environment,subtotal_grosze,status,paid_at)
+values('a4bf2157-fc98-49f4-8aad-c1a430e0e9ad','TEST-UPGRADE-8A',gen_random_uuid(),repeat('0',64),repeat('1',64),'test',2999,'paid',now());
+insert into app_private.payment_attempts(id,order_id,request_key,provider,provider_session,method,status,amount_grosze,currency,paid_at)
+values('88f9bdfe-ad44-49e1-ab16-b37adb863e35','a4bf2157-fc98-49f4-8aad-c1a430e0e9ad',gen_random_uuid(),'simulator',
+'88f9bdfe-ad44-49e1-ab16-b37adb863e35','blik','paid',2999,'PLN',now());
+insert into app_private.payment_events(provider,event_id,order_id,attempt_id,event_type,amount_grosze,currency,environment,payload_hash,outcome)
+values('simulator','db88effc-378c-44a7-93b0-fcece4b4851f','a4bf2157-fc98-49f4-8aad-c1a430e0e9ad','88f9bdfe-ad44-49e1-ab16-b37adb863e35',
+'paid',2999,'PLN','test',repeat('2',64),'applied');
+SQL
+order_snapshot() {
+  run "$1" -At <<'SQL'
+select o.number,o.status,o.total_grosze,a.status,a.provider_session,e.event_id,e.payload_hash,e.outcome
+from app_private.orders o join app_private.payment_attempts a on a.order_id=o.id join app_private.payment_events e on e.attempt_id=a.id
+where o.number='TEST-UPGRADE-8A';
+SQL
+}
+order_snapshot "$upgrade" > "$work/order-before"
+migrate "$upgrade" supabase/migrations/20261204000{6,7,8}*.sql
+order_snapshot "$upgrade" > "$work/order-after"
+cmp "$work/order-before" "$work/order-after"
+snapshot "$upgrade" > "$work/catalog-after-8b"
+cmp "$work/upgrade-before" "$work/catalog-after-8b"
 for target in "$clean" "$upgrade"; do
-  result=$(run "$target" -Atc 'select app_private.commerce_enabled(),public.commerce_catalog() is null')
-  test "$result" = 'f|t'
+  result=$(run "$target" -Atc 'select app_private.commerce_enabled(),public.commerce_catalog() is null,not exists(select 1 from app_private.commerce_gateway_accounts)')
+  test "$result" = 'f|t|t'
 done
 printf '%s\n' 'Migracje na pustej bazie, aktualizacja, zachowanie danych i domyślna blokada są zgodne.'

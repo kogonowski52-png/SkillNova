@@ -31,3 +31,8 @@ sequenceDiagram
 ```
 
 [Checkout](CART_AND_CHECKOUT.md) · [Stany zamówienia](ORDER_LIFECYCLE.md) · [Bezpieczeństwo](ORDER_SECURITY.md) · [Uruchomienie lokalne](PAYMENT_SIMULATOR.md)
+
+
+## Etap 8B
+
+Etap 8B dodaje `/platnosc-laboratoryjna/[id]`, `POST /api/platnosci/laboratorium/notyfikacje` i widoki operatora, limitu oraz gotowości w administracji. Przygotowana trasa `/api/platnosci/hotpay/notyfikacje` jest zamknięta. [Raport Etapu 8B](COMMERCE_STAGE_8B_REPORT.md)

@@ -1,5 +1,13 @@
 # Postęp projektu
 
+## Etap 8B · lokalne laboratorium płatności · 4 grudnia 2026
+
+Dodano odseparowaną bramkę demonstracyjną, zapis prób przed inicjalizacją, podpisane powiadomienia i trwałą kolejkę uzgadniania. Płatność testowa korzysta z istniejących zamówień i nadaje dostęp przez LMS. Administrator ma widok transakcji, rozbieżności, monitor szacunkowego limitu oraz gotowość trzech pierwszych kandydatów do sprzedaży. Symulator Etapu 8A przeszedł regresję. [Raport](docs/COMMERCE_STAGE_8B_REPORT.md) · [Galeria 24 zrzutów](docs/screenshots/stage-8b/README.md)
+
+Zaliczone zostały ESLint, TypeScript, build, 109 testów jednostkowych, 12 publicznych testów Chromium, 28 scenariuszy PostgreSQL i Supabase, 9 scenariuszy sprzedaży Etapu 8A i 9 scenariuszy lokalnej bramki. Sprawdzono czystą instalację, aktualizację bazy i działanie kompilacji w Dockerze. Potwierdzono sumy ośmiu archiwów oraz zgodność 40 szkiców i zapowiedzi z zestawieniem sprzed zmian.
+
+Dostęp do oficjalnej dokumentacji HotPay zwracał HTTP 403. Kontrakt API, dostęp do sandboxa i akceptacja sprzedawcy oczekują potwierdzenia. Adapter HotPay i odbiór operatora pozostają otwarte. Sprzedaż produkcyjna ma tryb `off`. Liczba rzeczywistych obciążeń wynosi zero. [Instrukcja dla właściciela](docs/PAYMENT_OPERATOR_ONBOARDING.md) · [Plan Etapu 8C](docs/PAYMENTS_STAGE_8C_PLAN.md)
+
 ## Etap 8A · lokalna sprzedaż testowa · 4 grudnia 2026
 
 Koszyk gościa i konta, checkout z migawką ceny i warunków, osobne próby płatności, podpisany webhook i worker działają na izolowanych danych. Potwierdzony zakup nadaje kurs przez istniejący mechanizm LMS. Panel klienta pokazuje historię i dokumenty, a administracja rejestr sprzedaży, raporty i gotowość trzech pierwszych kandydatów. Eksport CSV i ponowienie realizacji wykorzystują MFA oraz audyt. [Raport odbioru](docs/COMMERCE_STAGE_8A_REPORT.md) · [Galeria 24 zrzutów](docs/screenshots/stage-8a/README.md)

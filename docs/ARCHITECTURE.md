@@ -45,3 +45,8 @@ Trasy administracji używają odrębnego AdminShell oraz wspólnych tabel, filtr
 ## Sprzedaż Etapu 8A
 
 Checkout, zamówienie, próba, zdarzenie i realizacja mają odrębne granice. PostgreSQL odpowiada za skład i grosze z aktywnego katalogu, idempotencję i kontrolę współbieżności. Adapter uwierzytelnia i normalizuje zdarzenia. Worker przejmuje trwały stan realizacji oraz kolejkę poczty poza obsługą webhooka. Używa istniejącego mechanizmu uprawnień LMS. [Diagram procesu](COMMERCE.md)
+
+
+## Etap 8B
+
+Etap 8B oddziela referencję, sesję, płatność, zdarzenie i konto dostawcy. Granica lokalnego adaptera tworzy próbę z zamówienia testowego, a odczyt odbywa się w oddzielnym procesie sieciowym poza transakcją. Wspólny worker używa tych samych uprawnień LMS i outboxa. [Uzgadnianie](PAYMENT_RECONCILIATION.md)

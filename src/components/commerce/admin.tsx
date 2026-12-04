@@ -462,6 +462,11 @@ export async function SalesPayments({ query }: { query: Query }) {
         description="Rejestr prób symulatora, niezależny od statusów zamówień."
       />
       <SalesNav />
+      <nav className="sale-nav" aria-label="Narzędzia operatora">
+        <Link href="/administracja/platnosci/operator">Centrum operatora</Link>
+        <Link href="/administracja/platnosci/limit">Limit działalności</Link>
+        <Link href="/administracja/platnosci/gotowosc">Gotowość produkcji</Link>
+      </nav>
       <TestBanner />
       <FiltersForm filters={filters} />
       <div className="sale-records">

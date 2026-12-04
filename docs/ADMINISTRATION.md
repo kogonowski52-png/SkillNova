@@ -36,3 +36,8 @@ Kursant otwiera własne sprawy w `/panel/zgloszenia`. Opublikowane dodatkowe dok
 ## Handel Etapu 8A
 
 Pulpit `/administracja/sprzedaz`, rejestr `/administracja/zamowienia` oraz `/administracja/platnosci` odczytują syntetyczne dane testowe. Pulpit gotowości pokazuje trzy pierwsze produkty do niezależnego odbioru. Eksport i ponowienie realizacji wymagają MFA i zapisują audyt. [Instrukcja sprzedaży](SALES_ADMINISTRATION.md)
+
+
+## Etap 8B
+
+W obszarze płatności dostępne są centrum operatora, kolejka uzgadniania, monitor limitu i widok gotowości. Wykresy i tabele dotyczą wyłącznie danych testowych. [Uzgadnianie](PAYMENT_RECONCILIATION.md) · [Monitor limitu](UNREGISTERED_ACTIVITY_MONITORING.md)

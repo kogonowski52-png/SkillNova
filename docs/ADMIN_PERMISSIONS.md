@@ -26,3 +26,8 @@ Uprawnienie do recenzji eksperckiej nadaje właściciel konta innej, kwalifikowa
 | Eksport CSV i ponowienie realizacji | — | — | — | AAL2 i audyt | AAL2 i audyt |
 
 Zarządzanie krytycznymi ustawieniami pozostaje uprawnieniem właściciela. Etap 8A nie udostępnia przełącznika sprzedaży produkcyjnej. [Szczegóły projekcji](SALES_ADMINISTRATION.md)
+
+
+## Etap 8B
+
+Centrum operatora i monitor odczytuje administrator lub właściciel z `sales_ops`. Wznowienie odczytu wymaga AAL2 oraz audytu. Nowa wersja limitu i ręczny wpis rejestru wymagają uprawnienia `owner`, AAL2 i audytu. [Środowiska](PAYMENT_ENVIRONMENTS.md)

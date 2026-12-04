@@ -27,3 +27,8 @@ Zamówienie ma 30 minut ważności i maksymalnie osiem prób. Nieudana, anulowan
 | Rozbieżność kwoty lub waluty | Stan wpłaty zachowany | Brak nowego dostępu, wpis w rejestrze zdarzeń |
 
 Baza używa blokady wiersza zamówienia, a potem próby. W osobnej transakcji worker nadaje uprawnienia dla całej migawki lub zapisuje kontrolowany błąd. Przyznanie i wpis potwierdzenia w outboxie należą do jednej transakcji. Nie ma operacji zaksięgowania wpłaty przez administratora. Zwroty, reklamacje płatnicze i uzgodnienia z operatorem wymagają przyszłego przepływu zdarzeń. [Kontrakt dostawcy](PAYMENT_PROVIDER_CONTRACT.md)
+
+
+## Etap 8B
+
+Laboratorium dopuszcza `pending` jako zdarzenie płatnicze dla istniejącej próby. Powtórzenie nie zmienia opłaconego zamówienia. Wysłanie inicjalizacji i zapis odpowiedzi mają odrębne stany, a trwała kolejka odzyskuje niejednoznaczny wynik wyłącznie odczytem. [Uzgadnianie](PAYMENT_RECONCILIATION.md)

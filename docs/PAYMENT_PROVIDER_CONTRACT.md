@@ -5,3 +5,8 @@
 Etap 8A ma jeden adapter `simulator`. UUID próby identyfikuje też jego sesję. Adres jest względną trasą znanej origin i jest generowany na serwerze. Adapter produkcyjny będzie musiał zapisać powiązanie zwróconej sesji z próbą, wspierać bezpieczne ponowienie utworzenia mimo awarii odpowiedzi oraz przetestować adresy akceptowane według oficjalnego protokołu. Status finansowy ustala rejestr zdarzeń w bazie. Sprawdzanie w zewnętrznym API musi odbywać się poza transakcją.
 
 Miejsce na dane produkcyjne i kod rozszerzeń nie odblokowuje integracji. Schemat prób obecnie dopuszcza wyłącznie `simulator`, a rejestr zdarzeń wyłącznie środowisko `test`. Rozszerzenie dopuszczalnych wartości wymaga nowej migracji i odrębnego odbioru. [Plan Etapu 8B](PAYMENTS_STAGE_8B_PLAN.md)
+
+
+## Etap 8B
+
+Kontrakt Etapu 8B rozróżnia `PaymentReference`, `ProviderTransaction` i `PaymentEvent`. `capabilities`, `getStatus` i `reconcilePayment` pozwalają odczytać istniejącą transakcję lub ustalić jej brak. `providerSessionId` może być nieznany. Zweryfikowany `pending` jest zdarzeniem, które nie przyznaje dostępu. [Status HotPay](HOTPAY_INTEGRATION.md)

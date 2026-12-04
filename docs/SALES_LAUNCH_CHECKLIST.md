@@ -12,3 +12,8 @@ Bieżące wydanie dopuszcza wyłącznie symulator na loopback z odrębnymi klucz
 - [ ] Dostęp do rozliczeń, eksport, retencja, pseudonimizacja i audyt mają zatwierdzone procedury.
 
 [Plan 8B](PAYMENTS_STAGE_8B_PLAN.md) · [Gotowość produktów](LAUNCH_READINESS_FIRST_40.md)
+
+
+## Etap 8B
+
+Widok `/administracja/platnosci/gotowosc` porządkuje warunki i pierwsze trzy kursy. Pokazuje produkcyjną blokadę niezależnie od danych lokalnych. Weryfikacja dokumentacji, dostępność sandboxa i akceptacja sprzedawcy pozostają niepotwierdzone. [Onboarding operatora](PAYMENT_OPERATOR_ONBOARDING.md)

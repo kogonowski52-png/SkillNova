@@ -45,3 +45,8 @@ Partia 7C.2 domyka dziesięć prywatnych kursów graficznych. Łącznie przygoto
 ## Sprzedaż i płatności
 
 Etap 8A wprowadza lokalnie zweryfikowany checkout, symulator płatności, automatyczny dostęp do syntetycznych produktów, historię klienta i raportowanie. Produkcja pozostaje wyłączona. Etap 8B wymaga wyboru operatora, potwierdzenia warunków działalności nierejestrowanej oraz odrębnego odbioru prawnego i rozliczeniowego. [Etap 8A](COMMERCE.md) · [Plan 8B](PAYMENTS_STAGE_8B_PLAN.md)
+
+
+## Etap 8B
+
+Etap 8B obejmuje odseparowaną próbę inicjalizacji, callbacków, odczytów i kolejki oraz monitoring sprzedaży. Odczyt oficjalnej dokumentacji, potwierdzenie sprzedawcy i odbiór sandboxa HotPay pozostają przed wykonaniem. [Raport Etapu 8B](COMMERCE_STAGE_8B_REPORT.md)

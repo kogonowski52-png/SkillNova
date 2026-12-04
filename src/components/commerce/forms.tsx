@@ -112,10 +112,12 @@ export function PaymentForm({
   id,
   requestKey,
   retry,
+  laboratory = false,
 }: {
   id: string;
   requestKey: string;
   retry: boolean;
+  laboratory?: boolean;
 }) {
   const [result, action, pending] = useActionState(startPayment, {});
   return (
@@ -125,21 +127,23 @@ export function PaymentForm({
       <fieldset className="commerce-methods">
         <legend>Wybierz metodę testową</legend>
         <div>
-          {Object.entries(methodLabels).map(([method, label], index) => {
-            const Icon = methodIcons[method as keyof typeof methodIcons];
-            return (
-              <label key={method}>
-                <input
-                  type="radio"
-                  name="method"
-                  value={method}
-                  defaultChecked={index === 0}
-                />
-                <Icon size={22} />
-                {label}
-              </label>
-            );
-          })}
+          {Object.entries(methodLabels)
+            .filter(([method]) => !laboratory || method !== "card")
+            .map(([method, label], index) => {
+              const Icon = methodIcons[method as keyof typeof methodIcons];
+              return (
+                <label key={method}>
+                  <input
+                    type="radio"
+                    name="method"
+                    value={method}
+                    defaultChecked={index === 0}
+                  />
+                  <Icon size={22} />
+                  {label}
+                </label>
+              );
+            })}
         </div>
       </fieldset>
       {result.error && (
@@ -149,10 +153,12 @@ export function PaymentForm({
       )}
       <Button disabled={pending} className="commerce-fit" type="submit">
         {pending
-          ? "Otwieram symulator…"
+          ? "Przygotowuję płatność…"
           : retry
             ? "Ponów płatność testową"
-            : "Przejdź do symulatora"}{" "}
+            : laboratory
+              ? "Przejdź do lokalnej bramki"
+              : "Przejdź do symulatora"}{" "}
         <ArrowRight size={17} />
       </Button>
     </form>

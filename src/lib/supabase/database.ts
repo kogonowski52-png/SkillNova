@@ -73,6 +73,24 @@ export type Database = {
     };
     Views: Empty;
     Functions: {
+      commerce_gateway_customer: Rpc<
+        {
+          operation: string;
+          target: string;
+          account_id: string;
+          request_key?: string;
+          selected_method?: string;
+        },
+        unknown
+      >;
+      commerce_gateway_admin: Rpc<
+        { operation: string; target?: string },
+        unknown
+      >;
+      commerce_limit: Rpc<
+        { operation: string; payload?: Record<string, unknown> },
+        unknown
+      >;
       commerce_catalog: Rpc<
         { entries?: unknown; course_slug?: string },
         unknown

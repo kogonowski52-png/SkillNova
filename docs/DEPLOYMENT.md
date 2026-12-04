@@ -57,3 +57,8 @@ Zastosuj migracje `202612030009`–`202612030015` przed przełączeniem aplikacj
 ## Sprzedaż Etapu 8A
 
 Zastosuj migracje `202612040002`–`202612040005`. Produkcyjny runtime ma domyślne `KURSAVIO_SALES_MODE=off`. Instalacja fixture, sygnowanie lokalnego webhooka i przetwarzanie testowe wymagają środowiska izolowanego, odrębnych kluczy oraz loopback Auth, Supabase i Mailpit. Worker kolejki uruchamia się jako oddzielny proces `npm run commerce:worker`. [Konfiguracja testowa](PAYMENT_SIMULATOR.md) · [Warunki uruchomienia sprzedaży](SALES_LAUNCH_CHECKLIST.md)
+
+
+## Etap 8B
+
+Etap 8B dodaje migracje `202612040006`–`202612040008`. Lokalne laboratorium wymaga osobnego Supabase, oddzielnych kluczy, serwera bramki i workera. Tryby `sandbox` i `live` są rozpoznawane, a sprzedaż w obu pozostaje zamknięta. [Instrukcja](HOTPAY_CONFIGURATION.md)

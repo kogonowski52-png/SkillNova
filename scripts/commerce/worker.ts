@@ -1,6 +1,7 @@
 import { setTimeout as pause } from "node:timers/promises";
 import { z } from "zod";
 import { commerceConfig, localOrigin } from "../../src/lib/commerce/config";
+import { reconcileGateway } from "../../src/lib/commerce/gateway-service";
 import { machine } from "../../src/lib/commerce/machine";
 import {
   orderDetailSchema,
@@ -23,7 +24,7 @@ const subjects = {
   ],
   paid: [
     "Potwierdziliśmy płatność testową",
-    "Zarejestrowaliśmy potwierdzenie z symulatora. Stan udostępnienia kursów znajdziesz w szczegółach zamówienia.",
+    "Zarejestrowaliśmy potwierdzenie w środowisku testowym. Stan udostępnienia kursów znajdziesz w szczegółach zamówienia.",
   ],
   access: [
     "Możesz już rozpocząć naukę",
@@ -125,6 +126,11 @@ for (const signal of ["SIGTERM", "SIGINT"] as const)
 async function main() {
   do {
     try {
+      try {
+        await reconcileGateway();
+      } catch {
+        process.stderr.write("Kursavio commerce: odłożono uzgadnianie.\n");
+      }
       await machine("tick", {});
       for (let count = 0; count < 10 && (await deliver()); count++) {
         /* Drain a bounded batch. */

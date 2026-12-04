@@ -7,3 +7,8 @@
 - Wysyłka lokalna korzysta z osobnego endpointu Mailpit i adresów syntetycznych. CSV wymaga AAL2, zapisuje zdarzenie audytu, nie zawiera e-maili i neutralizuje prefiksy formuł. Wznowienie realizacji wymaga AAL2 oraz wcześniejszej zgodnej płatności.
 
 Zamówienia zachowują zapis finansowy przy usunięciu konta. Klucz kupującego zostaje pusty, a adres z migawki wymaga osobnego procesu retencji. Proponowana procedura przed produkcją obejmuje ustawowy czas przechowania dokumentów, ograniczenie przechowywania treści poczty, pseudonimizację adresu po zakończeniu właściwego okresu, ewidencję dostępu do kopii oraz legalne wyjątki dla sporów. Termin i sposób usuwania danych wymagają odbioru prawnego i rozliczeniowego. [Wymagania uruchomienia](SALES_LAUNCH_CHECKLIST.md)
+
+
+## Etap 8B
+
+Oddzielna bramka lokalna ma klucze inicjalizacji, odczytu, webhooka i wewnętrznego RPC. Host i ścieżka przekierowania są przypisane do lokalnej sesji. Fetch odrzuca przekierowania i ma ograniczony rozmiar odpowiedzi. W bazie konto i zamówienie muszą być testowe, a podpis symulatora nie działa na ścieżce laboratoryjnej. [Bezpieczeństwo powiadomień](HOTPAY_WEBHOOK_SECURITY.md)

@@ -36,3 +36,8 @@ Nowe struktury prywatne obejmują recenzje wersji, kwalifikacje recenzentów, za
 ## Sprzedaż Etapu 8A
 
 Migracje `202612040002`–`202612040005` dodają prywatne `carts`, `cart_items`, `orders`, `order_items`, `order_item_courses`, `payment_attempts`, `payment_events`, `fulfillment_events`, `order_status_history`, `order_legal_acceptances` i `notification_outbox`. `commerce_test_config`, `commerce_test_products`, `commerce_documents` i `commerce_rate` obsługują konfigurację, dokumenty i limity. Żadna migracja nie instaluje sekretu, nie aktywuje oferty ani nie zmienia kursu handlowego. [Cykl i integralność](ORDER_LIFECYCLE.md)
+
+
+## Etap 8B
+
+Migracje `202612040006`–`202612040008` dodają konta laboratoryjne, osobne identyfikatory płatności, `payment_reconciliation`, wersje limitu i udokumentowane wpisy. Rozszerzenie zachowuje tabele zamówień, prób i zdarzeń oraz ograniczenia środowisk testowych. [Środowiska płatności](PAYMENT_ENVIRONMENTS.md)

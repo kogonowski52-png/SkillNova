@@ -6,7 +6,7 @@ import {
   CommerceHeading,
   TestNotice,
 } from "@/components/commerce/views";
-import { commerceConfig } from "@/lib/commerce/config";
+import { simulatorEnabled } from "@/lib/commerce/config";
 import { commerceMetadata, customerAttempt } from "@/lib/commerce/server";
 import { gross, methodLabels, statusLabels } from "@/lib/commerce/model";
 
@@ -16,7 +16,7 @@ export default async function SimulatorPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  if (!commerceConfig()) notFound();
+  if (!simulatorEnabled()) notFound();
   const attempt = await customerAttempt((await params).id);
   if (!attempt) notFound();
   return (

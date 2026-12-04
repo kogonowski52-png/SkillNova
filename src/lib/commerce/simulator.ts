@@ -31,8 +31,16 @@ export function simulator(
   origin: string,
   webhookKey: string,
   getStatus: PaymentProvider["getStatus"],
-): PaymentProvider {
+) {
   return {
+    capabilities: () => ({
+      methods: ["blik", "transfer", "card"],
+      statusRead: true,
+      refunds: false,
+    }),
+    async reconcilePayment() {
+      return null;
+    },
     async createSession(attempt) {
       return {
         providerSessionId: attempt.attemptId,
@@ -67,5 +75,5 @@ export function simulator(
         return null;
       }
     },
-  };
+  } satisfies PaymentProvider;
 }
