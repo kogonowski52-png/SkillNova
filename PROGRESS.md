@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 7C.1 · Canva, Photoshop, Figma i projektowanie logo · 4 grudnia 2026
+
+Pięć kursów SN-031–SN-035 w wydaniu 0.2.0 trafiło do lokalnego Studia jako prywatne szkice. Partia obejmuje 149 lekcji, 319 stron podręczników, 13 projektów końcowych i 5 krótkich MP4. Potwierdzono integralność sześciu wcześniejszych archiwów. Stan produkcji wynosi 35 ze 100 zapowiedzi. Próby na kontach Canva, Adobe i Figma oraz niezależny odbiór merytoryczny i licencyjny pozostają otwarte. [Raport odbioru](docs/DESIGN_STAGE_7C1.md) · [Gotowość pierwszych 30](docs/LAUNCH_READINESS_FIRST_30.md)
+
+Dodano osobne pobieranie zatwierdzonych paczek projektowych. Mechanizm wiąże paczkę z lekcją i wersją, sprawdza uprawnienia, sumę i rozmiar, wymusza załącznik i rejestruje działania. W lokalnym Studio przypięto paczki SN-011, SN-013 i SN-014 do recenzji. Zaliczone są lint, typecheck, build, 52 testy Vitest, 12 publicznych testów Chromium i 28 scenariuszy Supabase. Sprzedaż nie została uruchomiona. [Procedura i konfiguracja](docs/PROJECT_PACKAGE_DOWNLOADS.md)
+
 ## Etap 7B.3 · kreatywne AI, automatyzacja, witryny i aplikacje · 4 grudnia 2026
 
 Pięć prywatnych szkiców w wersji 0.2.0 obejmuje 149 lekcji, 411 kart promptów, 266 stron głównych podręczników i 92 zrzuty Studia. Razem przygotowano 15 kursów AI i 15 Office. Zabezpieczono wcześniejsze archiwa. Każdy nowy kurs przeszedł dry run, import z MFA, powtórzenie paczki i sprawdzenie PDF. Merytoryka, licencje i próby kont dostawców oczekują niezależnej recenzji. [Raport odbioru](docs/AI_STAGE_7B3.md) · [Stan kategorii AI](docs/AI_CATEGORY_REPORT.md)

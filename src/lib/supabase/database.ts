@@ -88,6 +88,15 @@ export type Database = {
         { selection: { id: string; digest: string }[] },
         number
       >;
+      project_package_info: Rpc<{ target: string }, unknown>;
+      project_package_list: Rpc<
+        { target: string; edition: string; section?: number; item?: number },
+        unknown
+      >;
+      project_package_write: Rpc<
+        { operation: string; payload: Record<string, unknown> },
+        unknown
+      >;
       studio_jobs_read: Rpc<{ filters?: Record<string, unknown> }, unknown>;
       studio_jobs_write: Rpc<
         { operation: string; payload: Record<string, unknown> },

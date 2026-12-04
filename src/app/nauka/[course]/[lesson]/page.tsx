@@ -12,6 +12,7 @@ import {
   examHref,
 } from "@/lib/assessment/server";
 import Link from "next/link";
+import { listProjectPackages } from "@/lib/projects/server";
 import { getLesson, getOutline, learningHref } from "@/lib/lms/server";
 
 export default async function LessonPage({
@@ -44,9 +45,10 @@ export default async function LessonPage({
     section: current.module,
     item: current.number,
   };
-  const [entry, program] = await Promise.all([
+  const [entry, program, projects] = await Promise.all([
     getLesson(key),
     getCourseExams(course),
+    listProjectPackages(key),
   ]);
   const certificates = program?.assessments.some(
     (exam) => exam.passed && exam.certificate,
@@ -126,6 +128,16 @@ export default async function LessonPage({
           blocks={entry.content.blocks}
           materials={entry.materials}
         />
+        {projects.map((project) => (
+          <a
+            className="lms-assessment"
+            href={`/projekty/${project.id}`}
+            download
+            key={project.id}
+          >
+            Pobierz projekt · {project.file_name}
+          </a>
+        ))}
         {program?.assessments
           .filter(
             (exam) =>

@@ -14,3 +14,5 @@ npm run test:supabase 2>&1 | node_modules/.bin/tsx scripts/ops/diagnostics.ts > 
 ```
 
 Filtr ma testy na fikcyjnych danych obejmujące nagłówki sesji, klucze, hasło workera, adres z danymi dostępowymi, wartości w adresie potwierdzenia i JWT. Surowe trace i błędy testowe pozostają tymczasowo prywatne. [Bezpieczeństwo treści](CONTENT_SECURITY.md) · [Worker](CONTENT_WORKER.md)
+
+Mechanizm pobierania zatwierdzonych pełnych paczek opisuje [konfiguracja prywatnych paczek](PROJECT_PACKAGE_DOWNLOADS.md).

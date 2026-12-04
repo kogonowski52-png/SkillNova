@@ -3,7 +3,10 @@ import { redactDiagnosticLine } from "../scripts/ops/diagnostics";
 
 describe("Filtrowanie diagnostyki Kursavio", () => {
   it.each([
-    ["    - cookie: sb-127-auth-token=base64-proba-sesji", ["base64-proba-sesji"]],
+    [
+      "    - cookie: sb-127-auth-token=base64-proba-sesji",
+      ["base64-proba-sesji"],
+    ],
     ["  Authorization: Bearer przykladowy-test=1", ["przykladowy-test=1"]],
     ['  "Proxy-Authorization": Basic wartość testowa', ["wartość testowa"]],
     ["  X-API-Key: sztuczny-klucz", ["sztuczny-klucz"]],
@@ -24,6 +27,10 @@ describe("Filtrowanie diagnostyki Kursavio", () => {
     [
       "eyJzdWIiOiJwcm9iYSJ9.eyJyb2xlIjoic3ludGV0eWN6bnkifQ.podpis_proba",
       ["eyJzdWIiOiJwcm9iYSJ9", "podpis_proba"],
+    ],
+    [
+      "  X-Kursavio-Project-Access: fikcyjny-podpis-testu",
+      ["fikcyjny-podpis-testu"],
     ],
   ])("maskuje dane we wierszu %s", (source, values) => {
     const safe = redactDiagnosticLine(source);

@@ -36,6 +36,7 @@ import { UploadMaterial } from "@/components/admin/upload";
 import { StudioForm } from "./editor";
 import { ProgramOrder } from "./course-tools";
 import { HandbookPanel } from "./jobs";
+import { StudioProjectPackages } from "./project-packages";
 
 export const sections = [
   ["", "Przegląd"],
@@ -727,7 +728,17 @@ export async function StudioCoursePage({
           locked={locked}
         />
       )}
-      {section === "materialy" && <Materials id={id} version={edition} />}
+      {section === "materialy" && (
+        <>
+          <Materials id={id} version={edition} />
+          <StudioProjectPackages
+            id={id}
+            version={edition}
+            reviewer={can(account.role, "publish")}
+            state={param(query, "projekt")}
+          />
+        </>
+      )}
       {section === "podrecznik" && (
         <HandbookPanel
           id={id}

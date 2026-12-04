@@ -32,6 +32,7 @@ export default defineConfig({
         "**/assessment.e2e.ts",
         "**/admin.e2e.ts",
         "**/studio.e2e.ts",
+        "**/project-packages.e2e.ts",
       ],
       use: { trace: "off" },
     },

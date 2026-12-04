@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { inflateRawSync } from "node:zlib";
+import { crc32, inflateRawSync } from "node:zlib";
 import {
   entryLimit,
   expandedLimit,
@@ -15,6 +15,7 @@ type Entry = {
   size: number;
   method: number;
   start: number;
+  checksum: number;
   end: number;
 };
 export function sha256(bytes: Uint8Array) {
@@ -25,7 +26,10 @@ function stop(message: string): never {
 }
 const decode = new TextDecoder("utf-8", { fatal: true });
 
-export function readArchive(bytes: Buffer): Map<string, Buffer> {
+export function readArchive(
+  bytes: Buffer,
+  { verifyCrc = false }: { verifyCrc?: boolean } = {},
+): Map<string, Buffer> {
   if (bytes.length < 22 || bytes.length > zipLimit)
     stop("Paczka ZIP musi mieścić się w limicie 40 MiB.");
   const finish = bytes.length - 22;
@@ -54,7 +58,8 @@ export function readArchive(bytes: Buffer): Map<string, Buffer> {
       stop("Uszkodzony nagłówek wpisu ZIP.");
     const flags = bytes.readUInt16LE(pointer + 8),
       method = bytes.readUInt16LE(pointer + 10);
-    const compressed = bytes.readUInt32LE(pointer + 20),
+    const checksum = bytes.readUInt32LE(pointer + 16),
+      compressed = bytes.readUInt32LE(pointer + 20),
       size = bytes.readUInt32LE(pointer + 24);
     const nameSize = bytes.readUInt16LE(pointer + 28),
       extra = bytes.readUInt16LE(pointer + 30),
@@ -95,6 +100,13 @@ export function readArchive(bytes: Buffer): Map<string, Buffer> {
       end > central ||
       bytes.readUInt16LE(offset + 6) !== flags ||
       bytes.readUInt16LE(offset + 8) !== method ||
+      (verifyCrc &&
+        (bytes.readUInt32LE(offset + 14) !== checksum ||
+          extra ||
+          localExtra ||
+          comment ||
+          (bytes.readUInt32LE(pointer + 38) & 0x10) !== 0 ||
+          bytes.readUInt16LE(pointer + 34) !== 0)) ||
       bytes.readUInt32LE(offset + 18) !== compressed ||
       bytes.readUInt32LE(offset + 22) !== size
     )
@@ -102,7 +114,16 @@ export function readArchive(bytes: Buffer): Map<string, Buffer> {
     total += size;
     if (total > expandedLimit) stop("Rozpakowane dane przekraczają 96 MiB.");
     names.add(name.toLocaleLowerCase("en-US"));
-    entries.push({ name, offset, compressed, size, method, start, end });
+    entries.push({
+      name,
+      offset,
+      compressed,
+      size,
+      method,
+      start,
+      end,
+      checksum,
+    });
     pointer = nameEnd + extra + comment;
   }
   if (pointer !== finish) stop("Nieprawidłowy koniec katalogu ZIP.");
@@ -114,7 +135,7 @@ export function readArchive(bytes: Buffer): Map<string, Buffer> {
       );
   if (byOffset.at(-1)?.end !== central) stop("Dodatkowe dane w archiwum ZIP.");
   return new Map(
-    entries.map(({ name, start, end, method, size, compressed }) => {
+    entries.map(({ name, start, end, method, size, compressed, checksum }) => {
       if (method === 0 && compressed !== size)
         stop("Rozmiar danych ZIP jest niespójny.");
       const data =
@@ -125,6 +146,8 @@ export function readArchive(bytes: Buffer): Map<string, Buffer> {
             });
       if (data.length !== size)
         stop("Długość rozpakowanego wpisu jest niezgodna.");
+      if (verifyCrc && crc32(data) !== checksum)
+        stop("Niezgodna suma pliku w ZIP.");
       return [name, data];
     }),
   );

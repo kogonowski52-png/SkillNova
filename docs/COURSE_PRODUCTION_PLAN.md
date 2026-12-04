@@ -1,6 +1,6 @@
 # Plan produkcji 100 zapowiedzi Kursavio
 
-Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) · [Etap 7B.3](AI_STAGE_7B3.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
+Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) · [Etap 7B.3](AI_STAGE_7B3.md) · [Etap 7C.1](DESIGN_STAGE_7C1.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
 
 ## SN-001 · ChatGPT od podstaw
 
@@ -436,6 +436,8 @@ Wydanie 0.2.0 w prywatnym Studio. Trzy aplikacje, 105 kart, quizy i projekt. Zac
 
 ## SN-031 · Canva od podstaw
 
+Wydanie 0.2.0 w prywatnym Studio. 25 lekcji, 10 szablonów i projekt kampanii Półpiętro. [Odbiór 7C.1](DESIGN_STAGE_7C1.md)
+
 - Kategoria i poziom — Grafika i projektowanie · Narzędzia projektowe · podstawowy. Slug `canva-od-podstaw`.
 - Cele — Dobierz format, siatkę i typografię · Twórz wersje grafiki na różne kanały · Eksportuj pliki we właściwych formatach.
 - Program i zakres — 5 modułów, 20 lekcji, około 390 min z aktualnej zapowiedzi.
@@ -452,6 +454,8 @@ Wydanie 0.2.0 w prywatnym Studio. Trzy aplikacje, 105 kart, quizy i projekt. Zac
 - Partia 2 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
 
 ## SN-032 · Canva dla zaawansowanych
+
+Wydanie 0.2.0 w prywatnym Studio. 32 lekcje, kampania Miara Mgły, 12 postów, 4 banery i kontrola A/B. [Odbiór 7C.1](DESIGN_STAGE_7C1.md)
 
 - Kategoria i poziom — Grafika i projektowanie · Narzędzia projektowe · sredni. Slug `canva-dla-zaawansowanych`.
 - Cele — Zdefiniuj zestaw zasad marki · Przygotuj serię projektów z wariantami · Zorganizuj komponenty do współpracy.
@@ -470,6 +474,8 @@ Wydanie 0.2.0 w prywatnym Studio. Trzy aplikacje, 105 kart, quizy i projekt. Zac
 
 ## SN-033 · Photoshop od podstaw
 
+Wydanie 0.2.0 w prywatnym Studio. 32 lekcje, 12 zestawów praktycznych i trzy projekty weryfikowane w GIMP, w tym rzeczywiste PSD. [Odbiór 7C.1](DESIGN_STAGE_7C1.md)
+
 - Kategoria i poziom — Grafika i projektowanie · Narzędzia projektowe · podstawowy. Slug `photoshop-od-podstaw`.
 - Cele — Organizuj warstwy i maski · Koryguj kolor i ekspozycję · Przygotuj plik wyjściowy do internetu.
 - Program i zakres — 5 modułów, 20 lekcji, około 210 min z aktualnej zapowiedzi.
@@ -487,6 +493,8 @@ Wydanie 0.2.0 w prywatnym Studio. Trzy aplikacje, 105 kart, quizy i projekt. Zac
 
 ## SN-034 · Figma od podstaw
 
+Wydanie 0.2.0 w prywatnym Studio. 32 lekcje i trzy działające prototypy lokalne. Natywny projekt Figmy wymaga odrębnej próby. [Odbiór 7C.1](DESIGN_STAGE_7C1.md)
+
 - Kategoria i poziom — Grafika i projektowanie · Narzędzia projektowe · podstawowy. Slug `figma-od-podstaw`.
 - Cele — Twórz elastyczne układy · Buduj komponenty i warianty · Łącz ekrany w prototyp.
 - Program i zakres — 5 modułów, 20 lekcji, około 240 min z aktualnej zapowiedzi.
@@ -503,6 +511,8 @@ Wydanie 0.2.0 w prywatnym Studio. Trzy aplikacje, 105 kart, quizy i projekt. Zac
 - Partia 2 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
 
 ## SN-035 · Projektowanie logo
+
+Wydanie 0.2.0 w prywatnym Studio. 28 lekcji, 5 znaków, po 3 kierunki do briefu oraz ocena projektu i quizy. [Odbiór 7C.1](DESIGN_STAGE_7C1.md)
 
 - Kategoria i poziom — Grafika i projektowanie · Identyfikacja · sredni. Slug `projektowanie-logo`.
 - Cele — Zdefiniuj kontekst i skojarzenia · Przetestuj kształt w małych rozmiarach · Przygotuj zestaw wersji znaku.

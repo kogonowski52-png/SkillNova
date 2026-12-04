@@ -167,21 +167,21 @@ export function ReadProblem() {
     </p>
   );
 }
-export type Column = {
+export type Column<Row extends RecordData = RecordData> = {
   title: string;
-  cell: (row: RecordData) => React.ReactNode;
+  cell: (row: Row) => React.ReactNode;
   compact?: boolean;
 };
-export function Table({
+export function Table<Row extends RecordData>({
   columns,
   rows,
   keyOf,
   caption,
   empty,
 }: {
-  columns: Column[];
-  rows: RecordData[];
-  keyOf: (row: RecordData) => React.Key;
+  columns: Column<Row>[];
+  rows: Row[];
+  keyOf: (row: Row) => React.Key;
   caption: string;
   empty?: string;
 }) {

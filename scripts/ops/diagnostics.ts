@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 
 const hidden = "[ukryto]";
 const protectedHeaders =
-  /(\b(?:authorization|proxy-authorization|cookie|set-cookie|apikey|x-api-key)["']?\s*[:=]\s*).*/gi;
+  /(\b(?:authorization|proxy-authorization|cookie|set-cookie|apikey|x-api-key|x-kursavio-project-access)["']?\s*[:=]\s*).*/gi;
 const protectedFields =
   /((?:\b[A-Z_][A-Z_0-9]*(?:PASSWORD|TOKEN|SECRET|(?:API|SERVICE|STORAGE)_KEY|PUBLISHABLE_KEY)\b|\b(?:password|access_token|refresh_token|client_secret|api_key|code_verifier)\b)["']?\s*(?:=|:)\s*)(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\s,;}&]+)/gi;
 const protectedQuery =

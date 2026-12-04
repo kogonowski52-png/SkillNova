@@ -69,3 +69,7 @@ Przygotować w kolejności SN-005, SN-006, SN-007, SN-008 i SN-012 oraz zachowa�
 ## Etap 7B.3
 
 Przygotowano SN-009, SN-010, SN-011, SN-013 i SN-014 jako prywatne szkice. Odbiór objął uruchamialne projekty, odtwarzanie, rzeczywiste dowody grafiki, zachowanie wersji i cen oraz audyt bezpieczeństwa. Piętnaście kursów AI i piętnaście Office czeka na niezależną recenzję w odpowiednich narzędziach. [Wyniki i ograniczenia](docs/AI_STAGE_7B3.md)
+
+## Etap 7C.1
+
+Pięć prywatnych wydań graficznych ma własne projekty, podręczniki i materiały edytowalne. Zabezpieczono wydania wraz z macierzą pierwszych 30 kursów. Osobną dystrybucję kompletnych projektów sprawdzono na odseparowanym kursie testowym. Właściwe kursy wymagają niezależną recenzję materiałów, prób aplikacji i praw przed decyzją właściciela. [Raport i instrukcje](docs/DESIGN_STAGE_7C1.md)
