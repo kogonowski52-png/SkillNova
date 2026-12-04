@@ -12,3 +12,7 @@ Rejestr aktualności przypisuje datę sprawdzenia do konkretnego źródła lub f
 Rewizja ćwiczenia lub literówki ma zapis w historii. Zmiana odpowiedzi, kryterium, kompatybilności, progów albo zakresu programu wymaga nowej wersji. Zachowaj stare paczki, podręczniki i identyfikatory oraz odnotuj fragmenty objęte zmianą. Zależne przypadki, oferty, grafiki i egzamin przechodzą ponowną kontrolę.
 
 Jeżeli źródło jest niedostępne, zapisz datę, obszar i stan próby. Przypisz zadanie do odpowiedzialnego recenzenta. Rozliczaj oddzielnie publiczną dokumentację API, aktualny interfejs, test modelu i odpowiedzi przygotowane redakcyjnie. Przechowywanie dowodów i kopii materiałów podlega zasadom prywatnego odbioru.
+
+W kursach narzędziowych wpis w rejestrze dotyczy konkretnej funkcji, np. pliku, obrazu, integracji, formatu reklamy lub formuły dostępnej od danej wersji. Zachowaj wydawcę, adres, datę próby, datę potwierdzenia, zakres produktu, konto, region i oprogramowanie. Sprawdzaj zmienne funkcje i formaty w krótszym oknie. Przy wymaganiach prawnych zarejestruj recenzenta oraz warunek dopuszczenia.
+
+Podręczniki porównuj dla tej samej migawki, palety, włączenia rozwiązań oraz środowiska renderowania. W odbiorze zachowaj wyniki pliku CLI i workera, jeśli środowiska różnią się układem. Zmiana paginacji wymaga ponownego odczytu stron i kontroli odsyłaczy. [Macierz rzeczywistych prób](AI_TOOL_TEST_MATRIX.md)

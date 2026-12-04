@@ -32,3 +32,5 @@ Partia 7A.2 dodaje pięć prywatnych szkiców, które obejmują zaawansowane mod
 Partia 7A.3 domyka produkcję prywatnych szkiców kategorii Office. Przed publikacją przewidziane są próby w odpowiednich aplikacjach Microsoft i niezależna recenzja każdego wydania. [Stan 15 szkoleń](OFFICE_CATEGORY_REPORT.md) · [Checklista recenzenta](MICROSOFT_OFFICE_REVIEW_CHECKLIST.md)
 
 Partia 7B.1 dodaje pięć prywatnych szkiców AI. Razem z Office przygotowano 20 ze 100 kursów. Dalszy odbiór obejmuje aktualne funkcje ChatGPT, przegląd prawny materiałów dotyczących bezpieczeństwa i decyzje recenzentów dla każdego wydania. [Raport 7B.1](AI_STAGE_7B1.md) · [Polityka aktualizacji](AI_CONTENT_UPDATE_POLICY.md)
+
+Partia 7B.2 uzupełnia AI o marketing, małą firmę, Gemini, Claude oraz Excel. W prywatnej produkcji są 25 ze 100 kursów. Następnym krokiem odbioru jest przegląd treści i banków oraz wykonanie prób w odpowiednich narzędziach, w tym Microsoft Excel. Do tego czasu obowiązuje dotychczasowy status zapowiedzi. [Raport 7B.2](AI_STAGE_7B2.md) · [Macierz prób](AI_TOOL_TEST_MATRIX.md)

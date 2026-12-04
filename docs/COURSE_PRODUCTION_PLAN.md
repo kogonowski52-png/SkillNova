@@ -1,6 +1,6 @@
 # Plan produkcji 100 zapowiedzi Kursavio
 
-Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
+Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
 
 ## SN-001 · ChatGPT od podstaw
 
@@ -80,6 +80,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 ## SN-005 · AI w marketingu
 
+**Prywatne wydanie `0.2.0`.** 28 lekcji, 50 stron PDF, 96 promptów, kalendarz kampanii i projekt A/B. Oczekuje na niezależną recenzję. Cena zapowiedzi 39,99 zł. [Raport odbioru](AI_STAGE_7B2.md)
+
 - Kategoria i poziom — Sztuczna inteligencja · AI w pracy · sredni. Slug `ai-w-marketingu`.
 - Cele — Przekształć brief w plan komunikacji · Porównaj warianty kreacji reklamowej · Weryfikuj twierdzenia przed publikacją.
 - Program i zakres — 5 modułów, 20 lekcji, około 330 min z aktualnej zapowiedzi.
@@ -96,6 +98,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Partia 1 — zalecana znajomość treści SN-004 „AI w pracy biurowej”.
 
 ## SN-006 · AI dla przedsiębiorców
+
+**Prywatne wydanie `0.2.0`.** 28 lekcji, 49 stron PDF, 84 prompty, cztery warianty kosztów i projekt pilotażu. Zapowiedziane wideo pozostaje przyszłym materiałem. Oczekuje na niezależną recenzję. Cena zapowiedzi 39,99 zł. [Raport odbioru](AI_STAGE_7B2.md)
 
 - Kategoria i poziom — Sztuczna inteligencja · AI w pracy · sredni. Slug `ai-dla-przedsiebiorcow`.
 - Cele — Zmapuj czasochłonne procesy · Oszacuj koszty, ryzyko i korzyści · Zaprojektuj pilotaż z miernikiem jakości.
@@ -114,6 +118,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 ## SN-007 · Google Gemini od podstaw
 
+**Prywatne wydanie `0.2.0`.** 25 lekcji, 43 strony PDF CLI, 60 promptów, quizy i projekt Atrium bez certyfikatu. Zapowiadane audio pozostaje przyszłym materiałem. Oczekuje na niezależną recenzję. Cena zapowiedzi 29,99 zł. [Raport odbioru](AI_STAGE_7B2.md)
+
 - Kategoria i poziom — Sztuczna inteligencja · AI w pracy · podstawowy. Slug `google-gemini-od-podstaw`.
 - Cele — Porównuj dokumenty i obrazy · Sporządzaj uporządkowane notatki · Weryfikuj wyniki pracy z załącznikami.
 - Program i zakres — 5 modułów, 20 lekcji, około 390 min z aktualnej zapowiedzi.
@@ -130,6 +136,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Partia 1 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
 
 ## SN-008 · Claude AI od podstaw
+
+**Prywatne wydanie `0.2.1`.** 25 lekcji, 48 stron PDF, 60 promptów i projekt dokumentacyjny Kwartał. Zapowiadane wideo pozostaje przyszłym materiałem. Oczekuje na niezależną recenzję. Cena zapowiedzi 29,99 zł. [Raport odbioru](AI_STAGE_7B2.md)
 
 - Kategoria i poziom — Sztuczna inteligencja · AI w pracy · podstawowy. Slug `claude-ai-od-podstaw`.
 - Cele — Podziel długi dokument na obszary analizy · Formułuj polecenia do pracy z tekstem · Opracuj projekt z instrukcjami i kryteriami.
@@ -198,6 +206,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Partia 1 — zalecana znajomość treści SN-015 „Bezpieczne korzystanie ze sztucznej inteligencji”.
 
 ## SN-012 · Excel i sztuczna inteligencja
+
+**Prywatne wydanie `0.2.0`.** 29 lekcji, 52 strony PDF, 87 promptów, 13 skoroszytów i sprawdzony dashboard. Zapowiadane wideo pozostaje przyszłym materiałem. Oczekuje na niezależną recenzję. Cena zapowiedzi 39,99 zł. [Raport odbioru](AI_STAGE_7B2.md)
 
 - Kategoria i poziom — Sztuczna inteligencja · Automatyzacja · sredni. Slug `excel-i-sztuczna-inteligencja`.
 - Cele — Przekładaj pytania na formuły · Weryfikuj obliczenia na danych testowych · Opisz i udokumentuj arkusz raportowy.

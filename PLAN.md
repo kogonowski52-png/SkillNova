@@ -61,3 +61,7 @@ Przygotować sześć prywatnych kursów Word, PowerPoint, Outlook i Teams. Udoku
 ## Etap 7B.1
 
 Opracować pięć kolejnych kursów AI, z osobnym odbiorem technicznym i archiwum po każdym wydaniu. Zabezpieczyć starsze paczki, sprawdzić prywatny import, wyeksportować podręczniki, zebrać zrzuty i porównać powtórzenia w stosunku do Office. Przed dopuszczeniem przeprowadzić sprawdzenie funkcji konta, recenzję bezpieczeństwa i niezależną ocenę egzaminów. [Raport pięciu wydań](docs/AI_STAGE_7B1.md)
+
+## Etap 7B.2
+
+Przygotować w kolejności SN-005, SN-006, SN-007, SN-008 i SN-012 oraz zachować oddzielne wersje i paczki. Odbiór obejmuje niezależne rachunki, realistyczne ćwiczenia, pliki biurowe, raport narzędzi, zrzuty Chromium i kontrolę 25 kursów. Prywatną recenzję zamykają odpowiednie osoby po próbach w zatwierdzonych produktach. [Raport i kryteria dalszej recenzji](docs/AI_STAGE_7B2.md)
