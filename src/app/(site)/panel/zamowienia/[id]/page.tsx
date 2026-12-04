@@ -11,7 +11,7 @@ import {
 } from "@/components/commerce/views";
 import { PaymentForm, RefreshStatus } from "@/components/commerce/forms";
 import { requireAccount } from "@/lib/auth/session";
-import { gatewayConfig } from "@/lib/commerce/config";
+import { activeGateway } from "@/lib/commerce/config";
 import { cancelOrder } from "@/lib/commerce/actions";
 import { commerceMetadata, customerOrder } from "@/lib/commerce/server";
 import { methodLabels, statusLabels } from "@/lib/commerce/model";
@@ -30,12 +30,15 @@ export default async function OrderPage({
     customerOrder(id),
   ]);
   if (!order) notFound();
-  const laboratory = !!gatewayConfig();
+  const gateway = activeGateway();
+  const hotPayOffline = gateway?.kind === "hotpay";
   const canPay = order.status === "pending" || order.status === "failed";
   const attempt = order.attempts.find((tryout) => tryout.status === "pending");
   const waiting =
     canPay &&
-    (!!query.oczekuje || order.attempts.some((tryout) => tryout.scheduled));
+    (!!query.oczekuje ||
+      order.attempts.some((tryout) => tryout.scheduled) ||
+      (hotPayOffline && attempt?.provider === "hotpay"));
   return (
     <AccountShell
       title={order.number}
@@ -45,7 +48,11 @@ export default async function OrderPage({
     >
       <div className="commerce-stack">
         <BackLink href="/panel/zamowienia">Historia zamówień</BackLink>
-        <OrderHero order={order} waiting={waiting} />
+        <OrderHero
+          order={order}
+          waiting={waiting}
+          hotPayOffline={hotPayOffline}
+        />
         {(waiting || order.fulfillment === "pending") && <RefreshStatus />}
         {canPay && (
           <section className="commerce-sheet commerce-stack">
@@ -55,7 +62,7 @@ export default async function OrderPage({
             <p className="commerce-hint">
               Zamówienie ważne do {orderDate(order.expiresAt)}.
             </p>
-            {attempt && !waiting && (
+            {attempt && attempt.provider !== "hotpay" && !waiting && (
               <Link
                 className="text-link commerce-fit"
                 href={`/${attempt.provider === "local_gateway" ? "platnosc-laboratoryjna" : "platnosc-testowa"}/${attempt.id}`}
@@ -65,7 +72,8 @@ export default async function OrderPage({
             )}
             {!waiting && (
               <PaymentForm
-                laboratory={laboratory}
+                laboratory={gateway?.kind === "local_gateway"}
+                hotPayOffline={hotPayOffline}
                 id={order.id}
                 requestKey={randomUUID()}
                 retry={order.attempts.length > 0}
@@ -88,7 +96,11 @@ export default async function OrderPage({
             <ul className="commerce-attempts">
               {order.attempts.map((tryout) => (
                 <li key={tryout.id}>
-                  <span>{methodLabels[tryout.method]} · symulacja</span>
+                  <span>
+                    {tryout.provider === "hotpay"
+                      ? "HotPay · test offline"
+                      : `${methodLabels[tryout.method]} · symulacja`}
+                  </span>
                   <strong>{statusLabels[tryout.status]}</strong>
                 </li>
               ))}

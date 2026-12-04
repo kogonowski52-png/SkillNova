@@ -1,6 +1,10 @@
 import { z } from "zod";
-import type { ProviderTransaction } from "@/domain/providers";
-import { gatewayConfig } from "./config";
+import type {
+  PaymentEvent,
+  PaymentProvider,
+  ProviderTransaction,
+} from "@/domain/providers";
+import { activeGateway, hotPayOfflineConfig } from "./config";
 import {
   GatewayFailure,
   gatewayMachineSignature,
@@ -8,6 +12,12 @@ import {
   labCheckoutUrl,
   localGateway,
 } from "./gateway";
+import {
+  hotPay,
+  hotPayEndpoints,
+  HotPayFailure,
+  hotPayPaymentId,
+} from "./hotpay";
 import { uuid } from "./model";
 
 const attemptState = z.object({
@@ -16,7 +26,7 @@ const attemptState = z.object({
   accountId: uuid,
   reference: uuid,
   providerSession: uuid.nullable(),
-  paymentId: uuid.nullable(),
+  paymentId: hotPayPaymentId.nullable(),
   amount: z.int().positive(),
   method: gatewayMethod,
   initiation: z.enum(["reserved", "sent", "ready", "uncertain", "rejected"]),
@@ -28,7 +38,7 @@ const leasedAttempt = attemptState.extend({ lease: uuid });
 
 type Operation = "dispatch" | "init_result" | "event" | "claim" | "poll_result";
 export async function gatewayRpc(operation: Operation, payload: object) {
-  const config = gatewayConfig();
+  const config = activeGateway();
   const key = process.env.KURSAVIO_SUPABASE_PUBLISHABLE_KEY;
   if (!config || !key) throw new Error("gateway_disabled");
   const raw = JSON.stringify(payload);
@@ -67,6 +77,49 @@ export async function gatewayRpc(operation: Operation, payload: object) {
   return (await response.json()) as unknown;
 }
 
+export function offlineHotPayAdapter(
+  config: NonNullable<ReturnType<typeof hotPayOfflineConfig>>,
+) {
+  return hotPay(config, (address, init) => {
+    if (
+      address !== hotPayEndpoints.initiate &&
+      address !== hotPayEndpoints.lookup
+    )
+      throw new HotPayFailure("network");
+    return fetch(new URL(new URL(address).pathname, config.origin), init);
+  });
+}
+
+export async function persistGatewayNotification(event: PaymentEvent) {
+  const headers = { "cache-control": "no-store" };
+  try {
+    const response = await gatewayRpc("event", event);
+    const result = (response as { result?: string } | null)?.result;
+    const handled = [
+      "applied",
+      "ignored",
+      "duplicate",
+      "duplicate_payment",
+      "late_payment",
+      "different_payment",
+    ];
+    const status =
+      result === "invalid" || result === "mismatch"
+        ? 422
+        : result === "conflict"
+          ? 409
+          : result && handled.includes(result)
+            ? 200
+            : 503;
+    return Response.json(
+      { result: result ?? "unavailable" },
+      { status, headers },
+    );
+  } catch {
+    return new Response(null, { status: 503, headers });
+  }
+}
+
 function transactionPayload(transaction: ProviderTransaction) {
   return {
     result: "confirmed",
@@ -78,13 +131,16 @@ function transactionPayload(transaction: ProviderTransaction) {
   };
 }
 export async function startGatewayAttempt(data: unknown, key: string) {
-  const config = gatewayConfig();
+  const config = activeGateway();
   const attempt = attemptState.safeParse(data).data;
   if (!config || !attempt || attempt.accountId !== config.accountId)
     return null;
   if (attempt.status !== "pending")
     return { id: attempt.id, checkoutUrl: null };
-  const provider = localGateway(config);
+  const provider: PaymentProvider =
+    config.kind === "hotpay"
+      ? offlineHotPayAdapter(config)
+      : localGateway(config);
   let dispatch: unknown;
   try {
     dispatch = await gatewayRpc("dispatch", { attemptId: attempt.id });
@@ -96,9 +152,10 @@ export async function startGatewayAttempt(data: unknown, key: string) {
   if (!reserved.dispatch)
     return {
       id: reserved.id,
-      checkoutUrl: reserved.providerSession
-        ? labCheckoutUrl(config.origin, reserved.providerSession)
-        : null,
+      checkoutUrl:
+        config.kind === "local_gateway" && reserved.providerSession
+          ? labCheckoutUrl(config.origin, reserved.providerSession)
+          : null,
     };
   let result: Record<string, unknown>;
   try {
@@ -112,12 +169,18 @@ export async function startGatewayAttempt(data: unknown, key: string) {
       method: reserved.method,
       idempotencyKey: key,
     });
-    result = session.transaction
-      ? transactionPayload(session.transaction)
-      : { result: "network" };
+    result =
+      config.kind === "hotpay"
+        ? { result: "redirect_ready", checkoutUrl: session.checkoutUrl.href }
+        : session.transaction
+          ? transactionPayload(session.transaction)
+          : { result: "network" };
   } catch (error) {
     result = {
-      result: error instanceof GatewayFailure ? error.outcome : "network",
+      result:
+        error instanceof GatewayFailure || error instanceof HotPayFailure
+          ? error.outcome
+          : "network",
     };
   }
   try {
@@ -127,7 +190,9 @@ export async function startGatewayAttempt(data: unknown, key: string) {
     return {
       id: reserved.id,
       checkoutUrl:
-        saved?.status === "pending" && saved.providerSession
+        config.kind === "local_gateway" &&
+        saved?.status === "pending" &&
+        saved.providerSession
           ? labCheckoutUrl(config.origin, saved.providerSession)
           : null,
     };
@@ -137,9 +202,12 @@ export async function startGatewayAttempt(data: unknown, key: string) {
 }
 
 export async function reconcileGateway() {
-  const config = gatewayConfig();
+  const config = activeGateway();
   if (!config) return;
-  const provider = localGateway(config);
+  const provider =
+    config.kind === "hotpay"
+      ? offlineHotPayAdapter(config)
+      : localGateway(config);
   for (let count = 0; count < 4; count++) {
     const job = leasedAttempt.safeParse(await gatewayRpc("claim", {})).data;
     if (!job) return;
@@ -147,7 +215,9 @@ export async function reconcileGateway() {
     try {
       const transaction = await provider.reconcilePayment(job.reference);
       result = transaction
-        ? transactionPayload(transaction)
+        ? "observations" in transaction
+          ? { result: "observed", transactions: transaction.observations }
+          : transactionPayload(transaction)
         : { result: "not_found" };
     } catch {
       result = { result: "network" };

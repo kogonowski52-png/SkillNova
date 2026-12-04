@@ -7,3 +7,5 @@
 5. Zweryfikuj próbę BLIK, przelew, anulowanie, rzeczywiste powiadomienie, odczyt, ponowienie i dostęp do kursu syntetycznego. Ustal otrzymane wyniki oddzielnie od prób laboratoryjnych. Utrzymaj produkcyjny `KURSAVIO_SALES_MODE=off` i sprawdź odpowiedzi odmowy.
 
 Autopay pozostaje alternatywą, jeśli HotPay nie potwierdzi modelu sprzedawcy lub zakresu metod. Weryfikacja partnera i formalności pozostają zadaniami właściciela. [Regulaminy HotPay](https://hotpay.pl/umowy-i-regulaminy/) · [Kontakt HotPay](https://hotpay.pl/kontakt/)
+
+Etap 8B.1 kompletował adapter na podstawie przekazanego wyciągu. W odbiorze operatora właściciel potwierdza dostęp do testowej usługi oraz parametry podpisu, PLN, metod płatności, hostów, ścieżek i semantyki odczytu. Do czasu potwierdzenia zestaw testowy wystawia wyłącznie lokalny transport protokołu. [Procedura odbioru sandboxa](HOTPAY_SANDBOX_ACCEPTANCE.md)

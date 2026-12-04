@@ -2,7 +2,15 @@ import { gross } from "./model";
 import type { PaymentRefundRequest } from "@/domain/providers";
 
 export const limitSource =
-  "https://podatki.gov.pl/poradniki-i-informatory/dzialalnosc-nierejestrowana";
+  "https://biznes.gov.pl/pl/firma/zakladanie-firmy/chce-wiedziec-jak-zalozyc-wlasna-firme/dzialalnosc-nierejestrowa-oraz-inne-sytuacje-w-ktorych-nie-trzeba-rejestrowac-firmy";
+export function recordedLimitSource(source: unknown) {
+  return source ===
+    "https://podatki.gov.pl/poradniki-i-informatory/dzialalnosc-nierejestrowana" ||
+    source ===
+      "https://www.podatki.gov.pl/poradniki-i-informatory/dzialalnosc-nierejestrowana"
+    ? source
+    : limitSource;
+}
 export const reportingLabels = {
   accrued: "Przychód należny z Kursavio",
   other_accrued: "Przychód należny z innego źródła",

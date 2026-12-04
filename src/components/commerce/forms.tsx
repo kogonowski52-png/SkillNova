@@ -113,39 +113,45 @@ export function PaymentForm({
   requestKey,
   retry,
   laboratory = false,
+  hotPayOffline = false,
 }: {
   id: string;
   requestKey: string;
   retry: boolean;
   laboratory?: boolean;
+  hotPayOffline?: boolean;
 }) {
   const [result, action, pending] = useActionState(startPayment, {});
   return (
     <form action={action} className="commerce-stack">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="key" value={requestKey} />
-      <fieldset className="commerce-methods">
-        <legend>Wybierz metodę testową</legend>
-        <div>
-          {Object.entries(methodLabels)
-            .filter(([method]) => !laboratory || method !== "card")
-            .map(([method, label], index) => {
-              const Icon = methodIcons[method as keyof typeof methodIcons];
-              return (
-                <label key={method}>
-                  <input
-                    type="radio"
-                    name="method"
-                    value={method}
-                    defaultChecked={index === 0}
-                  />
-                  <Icon size={22} />
-                  {label}
-                </label>
-              );
-            })}
-        </div>
-      </fieldset>
+      {hotPayOffline ? (
+        <input type="hidden" name="method" value="transfer" />
+      ) : (
+        <fieldset className="commerce-methods">
+          <legend>Wybierz metodę testową</legend>
+          <div>
+            {Object.entries(methodLabels)
+              .filter(([method]) => !laboratory || method !== "card")
+              .map(([method, label], index) => {
+                const Icon = methodIcons[method as keyof typeof methodIcons];
+                return (
+                  <label key={method}>
+                    <input
+                      type="radio"
+                      name="method"
+                      value={method}
+                      defaultChecked={index === 0}
+                    />
+                    <Icon size={22} />
+                    {label}
+                  </label>
+                );
+              })}
+          </div>
+        </fieldset>
+      )}
       {result.error && (
         <p role="alert" className="commerce-alert">
           {result.error}
@@ -154,11 +160,13 @@ export function PaymentForm({
       <Button disabled={pending} className="commerce-fit" type="submit">
         {pending
           ? "Przygotowuję płatność…"
-          : retry
-            ? "Ponów płatność testową"
-            : laboratory
-              ? "Przejdź do lokalnej bramki"
-              : "Przejdź do symulatora"}{" "}
+          : hotPayOffline
+            ? "Sprawdź inicjalizację HotPay offline"
+            : retry
+              ? "Ponów płatność testową"
+              : laboratory
+                ? "Przejdź do lokalnej bramki"
+                : "Przejdź do symulatora"}{" "}
         <ArrowRight size={17} />
       </Button>
     </form>

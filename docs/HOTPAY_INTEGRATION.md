@@ -1,22 +1,14 @@
-# HotPay · stan integracji Etapu 8B
+# HotPay · stan integracji Etapu 8B.1
 
-Bieżące wydanie zawiera działający adapter **lokalnej bramki Kursavio**, trwałe przypisywanie sesji, podpisane powiadomienia, autoryzowany odczyt, uzgadnianie oraz realizację kursów. Rzeczywista warstwa protokołu HotPay czeka na zweryfikowaną dokumentację operatora. Trasa `/api/platnosci/hotpay/notyfikacje` zwraca 404. Laboratorium używa własnego HMAC i własnych pól, a nie formatu HotPay.
+Adapter wdraża wariant zaawansowanego API przelewów z walidacją parametrów. Implementacja obejmuje inicjalizację, weryfikację rzeczywistego formatu powiadomień oraz odczyt transakcji po referencji albo identyfikatorze płatności. W bieżącym wydaniu adapter uruchamia się wyłącznie w trybie offline z kontrolowanym transportem pod adresem pętli zwrotnej. [Kontrakt protokołu](HOTPAY_PROTOCOL_CONTRACT.md)
 
 ## Rejestr źródeł
 
-Próby dostępu wykonano 4 grudnia 2026 r. W każdym przypadku proxy środowiska odmówiło ustanowienia tunelu HTTPS z kodem HTTP 403. Treści stron, wersji protokołu i dostępności sandboxa nie udało się potwierdzić.
-
-| Zakres | Adres |
+| Zakres | Adres i pochodzenie |
 | --- | --- |
-| Punkt wejścia dokumentacji | [HotPay](https://dokumentacja.hotpay.pl/) |
-| Przelewy | [HotPay](https://dokumentacja.hotpay.pl/przelewy/) |
-| Zaawansowane API przelewów | [HotPay](https://dokumentacja.hotpay.pl/przelewy_api/) |
-| Powiadomienia | [HotPay](https://dokumentacja.hotpay.pl/notyfikacje/) |
-| Umowy i regulaminy | [HotPay](https://hotpay.pl/umowy-i-regulaminy/) |
-| Kontakt i weryfikacja | [HotPay](https://hotpay.pl/kontakt/) |
-| Działalność nierejestrowana | [Autopay](https://autopay.pl/rozwiazania/platnosci-dla-dzialalnosci-nierejestrowanej) |
-| Wymagania dla sprzedawcy | [Autopay](https://developers.autopay.pl/online/dzialalnosc-nierejestrowana) |
-| Integracja alternatywna | [Autopay](https://developers.autopay.pl/online/integracja) |
-| Zasady rozliczania działalności | [podatki.gov.pl](https://podatki.gov.pl/poradniki-i-informatory/dzialalnosc-nierejestrowana) |
+| Inicjalizacja zaawansowana, odczyt i zwroty | Przekazany wyciąg z dokumentacji [API przelewów](https://dokumentacja.hotpay.pl/przelewy_api/) |
+| Notyfikacje i podpis z SECURE | Przekazany wyciąg z dokumentacji [Notyfikacje](https://dokumentacja.hotpay.pl/notyfikacje/) |
+| Produkt przelewów | Materiał wskazany w wyciągu [Przelewy](https://dokumentacja.hotpay.pl/przelewy/) |
+| Limit na 2026 r. | Przekazany wyciąg z informacji urzędowej [Biznes.gov.pl](https://biznes.gov.pl/pl/firma/zakladanie-firmy/chce-wiedziec-jak-zalozyc-wlasna-firme/dzialalnosc-nierejestrowa-oraz-inne-sytuacje-w-ktorych-nie-trzeba-rejestrowac-firmy) |
 
-Przed implementacją dostawcy trzeba odczytać bieżące źródła i potwierdzić u operatora wariant z serwerową walidacją, nazwy oraz kolejność pól w podpisie, przełącznik `SECURE`, format kwoty i waluty, zwracane identyfikatory, statusy, odpowiedź potwierdzającą odbiór, możliwość pobrania płatności po naszej referencji, limity, retry, listę hostów i obsługę zwrotów. Potwierdzenie typu sprzedawcy i dozwolonych metod jest osobnym zadaniem. [Instrukcja właściciela](PAYMENT_OPERATOR_ONBOARDING.md)
+Wyciągi przekazane w zadaniu są opisane jako odczytane 4 grudnia 2026 r. Niezależne ponowne pobranie z tego środowiska zakończyło się HTTP 403 na warstwie proxy. Adresów API finansowego użyły wyłącznie deklaracje w kodzie i testowany transport, który kieruje obie operacje na localhost. Dostępność sandboxa, statusy odczytu, konfiguracja konkretnej usługi i akceptacja sprzedawcy wymagają potwierdzenia u operatora. [Plan odbioru zewnętrznego](HOTPAY_SANDBOX_ACCEPTANCE.md)

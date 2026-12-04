@@ -10,3 +10,7 @@ Miejsce na dane produkcyjne i kod rozszerzeń nie odblokowuje integracji. Schema
 ## Etap 8B
 
 Kontrakt Etapu 8B rozróżnia `PaymentReference`, `ProviderTransaction` i `PaymentEvent`. `capabilities`, `getStatus` i `reconcilePayment` pozwalają odczytać istniejącą transakcję lub ustalić jej brak. `providerSessionId` może być nieznany. Zweryfikowany `pending` jest zdarzeniem, które nie przyznaje dostępu. [Status HotPay](HOTPAY_INTEGRATION.md)
+
+## Odczyt HotPay w Etapie 8B.1
+
+Wynik inicjalizacji może zawierać sam zweryfikowany adres płatności. PostgreSQL przechowuje go w prywatnym rekordzie próby i pomija w projekcjach klienta i panelu. Identyfikator zewnętrzny jest ciągiem tekstowym, niezależnym od UUID próby. Kontrakt uzgadniania umożliwia zwrócenie listy obserwacji wymagających klasyfikacji. W HotPay żadna z nich samodzielnie nie potwierdza płatności. [Dokumentacja protokołu](HOTPAY_PROTOCOL_CONTRACT.md)

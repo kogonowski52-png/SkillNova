@@ -3,15 +3,15 @@ import { Activity, CircleAlert, FlaskConical, ShieldCheck } from "lucide-react";
 import { Badge, Card, Empty, PageTitle } from "@/components/admin/ui";
 import { adminDate, list, need, num, obj, str } from "@/lib/admin/data";
 import {
+  activeGateway,
   commerceConfig,
-  gatewayConfig,
   paymentMode,
 } from "@/lib/commerce/config";
 import { salesData } from "@/lib/commerce/admin";
 import { retryReconciliation } from "@/lib/commerce/admin-actions";
 import { gross, statusLabels } from "@/lib/commerce/model";
 import {
-  limitSource,
+  recordedLimitSource,
   reportingLabels,
   signedGross,
 } from "@/lib/commerce/monitoring";
@@ -34,7 +34,7 @@ export async function OperatorCenter() {
     operation: "report",
   });
   const data = obj(result.data);
-  const gateway = gatewayConfig();
+  const gateway = activeGateway();
   const config = commerceConfig();
   const counts = [
     ["Próby oczekujące", data.pending],
@@ -50,6 +50,7 @@ export async function OperatorCenter() {
     mismatch: "Rozbieżność",
     late_payment: "Późna wpłata",
     duplicate_payment: "Nadpłata",
+    different_payment: "Odrębna płatność do sprawdzenia",
   };
   const readings: Record<string, string> = {
     confirmed: "Potwierdzona",
@@ -59,6 +60,8 @@ export async function OperatorCenter() {
     network: "Błąd połączenia",
     mismatch: "Rozbieżność",
     invalid: "Dane odrzucone",
+    unclassified: "Znaczenie statusu oczekuje potwierdzenia",
+    multiple: "Kilka płatności dla próby",
   };
   return (
     <div className="sale-stack">
@@ -72,15 +75,18 @@ export async function OperatorCenter() {
         <FlaskConical size={21} />
         <div>
           <strong>
-            {gateway
-              ? "Lokalna bramka demonstracyjna"
-              : config
-                ? "Symulator Kursavio"
-                : "Sprzedaż wyłączona"}
+            {gateway?.kind === "hotpay"
+              ? "HotPay · test protokołu offline"
+              : gateway
+                ? "Lokalna bramka demonstracyjna"
+                : config
+                  ? "Symulator Kursavio"
+                  : "Sprzedaż wyłączona"}
           </strong>
           <p>
-            HotPay oczekuje na zweryfikowany kontrakt i konfigurację sandboxa.
-            Produkcja jest zablokowana.
+            Adapter HotPay obsługuje inicjalizację, notyfikacje i odczyt
+            transakcji offline. Dostęp do sandboxa oczekuje potwierdzenia. LIVE
+            pozostaje zablokowany.
           </p>
         </div>
       </div>
@@ -103,11 +109,13 @@ export async function OperatorCenter() {
             <div>
               <span>Metody aktywnego trybu</span>
               <strong>
-                {gateway && data.accountConfigured
-                  ? "BLIK i szybki przelew w laboratorium"
-                  : config && !gateway
-                    ? "BLIK, przelew i karta w symulatorze"
-                    : "Brak aktywnych metod"}
+                {gateway?.kind === "hotpay"
+                  ? "Metody usługi HotPay oczekują potwierdzenia"
+                  : gateway && data.accountConfigured
+                    ? "BLIK i szybki przelew w laboratorium"
+                    : config && !gateway
+                      ? "BLIK, przelew i karta w symulatorze"
+                      : "Brak aktywnych metod"}
               </strong>
             </div>
             <div>
@@ -121,6 +129,10 @@ export async function OperatorCenter() {
             <div>
               <span>Ostatnie zweryfikowane powiadomienie</span>
               <strong>{adminDate(data.lastNotification, true)}</strong>
+            </div>
+            <div>
+              <span>Tryby odseparowane</span>
+              <strong>Symulator i bramka laboratoryjna dostępne testowo</strong>
             </div>
           </div>
         </Card>
@@ -318,7 +330,10 @@ export async function ActivityLimit() {
                       Wersja {num(limit.revision)} ·{" "}
                       {adminDate(limit.updated_at, true)}
                     </span>
-                    <a className="adm-text-link" href={limitSource}>
+                    <a
+                      className="adm-text-link"
+                      href={recordedLimitSource(limit.source)}
+                    >
                       Źródło urzędowe
                     </a>
                   </div>

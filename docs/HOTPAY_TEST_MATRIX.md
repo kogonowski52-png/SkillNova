@@ -1,15 +1,10 @@
-# Macierz prób lokalnej bramki i przyszłego sandboxa
+# Próby protokołu i odbiór HotPay
 
-| Obszar                            | Test lokalny                                                                                                                         |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Dopasowanie konfiguracji i podpis | Tryby OFF, SANDBOX, LIVE, odrębne klucze, oryginalne pola multipart, niezależny wektor HMAC i poprawny adres                         |
-| Przepływ w Chromium               | Wybór metody, demonstracyjna bramka, powrót bez potwierdzenia i prawidłowy stan po zdarzeniu, lekcja i pobranie z prywatnego Storage |
-| Niejednoznaczna inicjalizacja     | Utrata odpowiedzi po zapisaniu sesji, wielokrotna inicjalizacja, recovery wyłącznie odczytem i powiadomienie przed odpowiedzią       |
-| Współbieżność                     | 24 identyczne powiadomienia, różne stany tej samej próby, równoległy odczyt, dzierżawa, awaria zapisu i jedna realizacja             |
-| Odzyskanie realizacji             | Awaria przyznania dostępu po potwierdzeniu płatności, równoległe ponowienia z MFA i ponowne uruchomienie workera                     |
-| Zgodność transakcji               | Błędne kwoty, waluty, podpis, nieznana referencja, zduplikowane pola, izolacja podpisu symulatora, nadpłata i spóźniona wpłata       |
-| Administracja                     | Zapora ról, odczyt raportu, MFA do modyfikacji i testowy monitor przychodu                                                           |
+| Warstwa | Przypadki |
+| --- | --- |
+| Jednostkowa | Niezależne wektory podpisu INIT i notyfikacji, surowe pola, ograniczenia multipart, poprawność kwoty, URL, odczyt wszystkich rekordów, blokada konfiguracji zewnętrznej |
+| Integracyjna offline | Inicjalizacja bez ID, 24 równoległe SUCCESS, opóźnione PENDING, FAILURE przed SUCCESS, druga wpłata, odczyty bez klasyfikacji, utrata odpowiedzi, awaria zapisu, ponowienie po restarcie i awaria poczty |
+| Chromium | Stan zamówienia z powrotu, dostęp do lekcji po potwierdzeniu, centrum operatora i widoki mobilne |
+| Rzeczywisty sandbox | Oczekuje na dostęp, aktualne dane usługi oraz potwierdzenie zachowania operatora |
 
-`npm test` uruchamia testy jednostkowe, a `npm run test:gateway` scenariusze Playwright z osobnym lokalnym Supabase i serwerem bramki. `npm run screenshots:stage8b` zapisuje widoki. Weryfikacja obejmuje własny kontrakt bramki Kursavio. Laboratorium działa na adresach pętli zwrotnej. [Zakres i wyniki](COMMERCE_STAGE_8B_REPORT.md)
-
-Odbiór HotPay musi powtórzyć testy na rzeczywistym, autoryzowanym sandboxie. Wymaga osobnego sprawdzenia wersji API, podpisu, statusów, odczytu transakcji, metod udostępnionych dla konta, ponowień i odpowiedzi potwierdzającej odbiór. Potwierdzenia sprzedawcy i warunków umowy oczekują.
+Polecenie `npm run test:hotpay` sprawdza kontrakt bez połączenia sieciowego. `npm run test:hotpay:e2e` łączy się z izolowanym PostgreSQL przez Supabase i uruchamia syntetyczny transport protokołu na pętli zwrotnej. Odbiór HotPay wymaga powtórzenia prób z rzeczywistym kontem testowym. [Wyniki Etapu 8B.1](COMMERCE_STAGE_8B1_REPORT.md) · [Plan odbioru](HOTPAY_SANDBOX_ACCEPTANCE.md)

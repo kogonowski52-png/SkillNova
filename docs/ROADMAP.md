@@ -7,7 +7,7 @@
 5. Rozbudowany panel administracyjny.
 6. System tworzenia, edycji i masowego importowania kursów.
 7. Przygotowanie 100 pełnowartościowych kursów wraz z materiałami edukacyjnymi.
-8. Etap 8A obejmuje koszyk, zamówienia i płatności testowe. Etap 8B obejmuje przyszłą integrację operatora i rozliczenia.
+8. Etap 8A obejmuje koszyk, zamówienia i płatności testowe. Etapy 8B i 8B.1 przygotowują integrację operatora, a 8C dotyczy obsługi rozliczeń i zwrotów.
 9. Pakiety, ścieżki zawodowe i abonamenty.
 10. Newsletter, promocje, program poleceń i narzędzia marketingowe.
 11. SEO, blog, analityka i optymalizacja konwersji.
@@ -50,3 +50,7 @@ Etap 8A wprowadza lokalnie zweryfikowany checkout, symulator płatności, automa
 ## Etap 8B
 
 Etap 8B obejmuje odseparowaną próbę inicjalizacji, callbacków, odczytów i kolejki oraz monitoring sprzedaży. Odczyt oficjalnej dokumentacji, potwierdzenie sprzedawcy i odbiór sandboxa HotPay pozostają przed wykonaniem. [Raport Etapu 8B](COMMERCE_STAGE_8B_REPORT.md)
+
+## Etap 8B.1
+
+Wersja HotPay obsługuje inicjalizację, notyfikacje i odczyt według przekazanego kontraktu. Integrację testowano z osobną bazą i syntetycznym transportem. Zewnętrzny odbiór wymaga akceptacji modelu sprzedawcy, danych sandboxa i potwierdzenia statusów odczytu oraz ustawień konkretnej usługi. [Raport Etapu 8B.1](COMMERCE_STAGE_8B1_REPORT.md) · [Odbiór sandboxa](HOTPAY_SANDBOX_ACCEPTANCE.md)

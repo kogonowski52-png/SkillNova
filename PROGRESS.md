@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 8B.1 · adapter HotPay · 4 grudnia 2026
+
+Wdrożono zaawansowane API przelewów na podstawie przekazanego wyciągu dokumentacji. Adapter podpisuje formularz inicjalizacji, weryfikuje powiadomienia z `SECURE`, zapisuje prywatny adres płatności i odczytuje wszystkie powiązane transakcje. Odczyt trafia do kolejki wyjaśnienia, dopóki operator nie potwierdzi znaczenia statusów. Poprawnie podpisane zdarzenia korzystają z istniejących zamówień i LMS. [Raport](docs/COMMERCE_STAGE_8B1_REPORT.md) · [Zrzuty panelu](docs/screenshots/stage-8b1/README.md)
+
+Odbiór obejmuje wyłącznie transport offline. Sandbox, metody usługi, zakres przekierowań i warunki sprzedawcy oczekują potwierdzenia. LIVE pozostaje zablokowany. Zachowano 40 prywatnych szkiców i zweryfikowano osiem archiwów. [Odbiór HotPay](docs/HOTPAY_SANDBOX_ACCEPTANCE.md)
+
 ## Etap 8B · lokalne laboratorium płatności · 4 grudnia 2026
 
 Dodano odseparowaną bramkę demonstracyjną, zapis prób przed inicjalizacją, podpisane powiadomienia i trwałą kolejkę uzgadniania. Płatność testowa korzysta z istniejących zamówień i nadaje dostęp przez LMS. Administrator ma widok transakcji, rozbieżności, monitor szacunkowego limitu oraz gotowość trzech pierwszych kandydatów do sprzedaży. Symulator Etapu 8A przeszedł regresję. [Raport](docs/COMMERCE_STAGE_8B_REPORT.md) · [Galeria 24 zrzutów](docs/screenshots/stage-8b/README.md)

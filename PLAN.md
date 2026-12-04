@@ -94,3 +94,10 @@ Pięć nowych kursów w prywatnym Studio, osobna kontrola formatu paczek i powt�
 2. Rozszerzyć istniejące próby, zdarzenia i worker o odczyt bez ponowienia inicjalizacji.
 3. Sprawdzić model odseparowaną lokalną bramką i przygotować konfigurację, panel oraz odbiór sandboxa.
 4. Pozostawić produkcję wyłączoną do potwierdzenia sprzedawcy, prawa, rozliczeń i dalszych bramek.
+
+## Etap 8B.1
+
+1. Wdrożyć zadany kontrakt HotPay w istniejących próbach, końcowym punkcie notyfikacji i workerze.
+2. Sprawdzić podpisy, zapisy groszowe, ochronę URL, uzgadnianie kilku transakcji i przyznanie dostępu bez rzeczywistych wywołań operatora.
+3. Przeprowadzić regresję, sprawdzić pełny obraz Docker oraz zachowanie prywatnych szkiców.
+4. Przygotować warunki odbioru sandboxa i zachować produkcyjny tryb `off`.

@@ -60,6 +60,15 @@ export interface ProviderTransaction {
   status: PaymentStatus;
 }
 
+export interface UnclassifiedProviderRead {
+  observations: readonly {
+    reference: string;
+    paymentId: string;
+    amount: number;
+    rawStatus: string;
+  }[];
+}
+
 export interface PaymentRefundRequest {
   accountId: string;
   paymentId: string;
@@ -87,10 +96,10 @@ export interface PaymentProvider {
     body: Uint8Array,
     headers: Headers,
   ): PaymentEvent | null | Promise<PaymentEvent | null>;
-  reconcilePayment(reference: string): Promise<ProviderTransaction | null>;
-  refund?(
-    request: PaymentRefundRequest,
-  ): Promise<{
+  reconcilePayment(
+    reference: string,
+  ): Promise<ProviderTransaction | UnclassifiedProviderRead | null>;
+  refund?(request: PaymentRefundRequest): Promise<{
     reference: string;
     state: "queued" | "pending" | "failed" | "completed";
   }>;

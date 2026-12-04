@@ -17,3 +17,5 @@ Bieżące wydanie dopuszcza wyłącznie symulator na loopback z odrębnymi klucz
 ## Etap 8B
 
 Widok `/administracja/platnosci/gotowosc` porządkuje warunki i pierwsze trzy kursy. Pokazuje produkcyjną blokadę niezależnie od danych lokalnych. Weryfikacja dokumentacji, dostępność sandboxa i akceptacja sprzedawcy pozostają niepotwierdzone. [Onboarding operatora](PAYMENT_OPERATOR_ONBOARDING.md)
+
+Dla HotPay sprawdź zatwierdzenie usługi w PLN, dokładne reguły dozwolonych przekierowań i statusy odczytu oraz rzeczywiste dowody prób sandboxa. Etap 8B.1 pozostawia LIVE zablokowany i dokumentuje odbiór wymagany od operatora. [Warunki odbioru HotPay](HOTPAY_SANDBOX_ACCEPTANCE.md)

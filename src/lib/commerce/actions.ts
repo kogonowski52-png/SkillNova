@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { allowAttempt, sameOrigin } from "@/lib/auth/guards";
 import { requireAccount } from "@/lib/auth/session";
 import { authDatabase } from "@/lib/supabase/server";
-import { commerceConfig, gatewayConfig, simulatorEnabled } from "./config";
+import { activeGateway, commerceConfig, simulatorEnabled } from "./config";
 import { startGatewayAttempt } from "./gateway-service";
 import { machine } from "./machine";
 import { errors, paymentInput, scenario, uuid } from "./model";
@@ -76,7 +76,7 @@ export async function startPayment(
   if (!input) return errorResult({ error: "input" });
   await requireAccount(`/panel/zamowienia/${input.id}`);
   const db = await authDatabase();
-  const gateway = gatewayConfig();
+  const gateway = activeGateway();
   if (gateway) {
     const result = await db?.rpc("commerce_gateway_customer", {
       operation: "begin",
@@ -87,7 +87,11 @@ export async function startPayment(
     });
     const started = await startGatewayAttempt(result?.data, input.key);
     if (!started) return errorResult(result?.data);
-    redirect(`/platnosc-laboratoryjna/${started.id}`);
+    redirect(
+      gateway.kind === "hotpay"
+        ? `/panel/zamowienia/${input.id}`
+        : `/platnosc-laboratoryjna/${started.id}`,
+    );
   }
   if (!simulatorEnabled()) return errorResult(null);
   const response = await db?.rpc("commerce_payment", {

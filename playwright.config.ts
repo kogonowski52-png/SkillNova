@@ -25,6 +25,7 @@ export default defineConfig({
   projects: [
     { name: "functional", testMatch: "**/site.e2e.ts" },
     { name: "gateway", testMatch: "**/gateway.e2e.ts", use: { trace: "off" } },
+    { name: "hotpay", testMatch: "**/hotpay.e2e.ts", use: { trace: "off" } },
     {
       name: "stage8b-screenshots",
       testMatch: "**/stage8b.capture.ts",

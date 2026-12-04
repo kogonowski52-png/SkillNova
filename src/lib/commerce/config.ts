@@ -1,4 +1,11 @@
 const hexKey = /^[a-f0-9]{64}$/;
+type Environment = Readonly<Record<string, string | undefined>>;
+type CommerceSettings = {
+  origin: string;
+  database: string;
+  machineKey: string;
+  webhookKey: string;
+};
 
 export function localOrigin(value: string | undefined) {
   try {
@@ -18,13 +25,8 @@ export function localOrigin(value: string | undefined) {
 }
 
 export function commerceConfig(
-  env: Readonly<Record<string, string | undefined>> = process.env,
-): {
-  origin: string;
-  database: string;
-  machineKey: string;
-  webhookKey: string;
-} | null {
+  env: Environment = process.env,
+): CommerceSettings | null {
   const origin = localOrigin(env.KURSAVIO_AUTH_ORIGIN);
   const database = localOrigin(env.KURSAVIO_SUPABASE_URL);
   const machineKey = env.KURSAVIO_COMMERCE_MACHINE_KEY ?? "";
@@ -44,7 +46,8 @@ export function commerceConfig(
   if (
     env.KURSAVIO_COMMERCE_TEST_PROVIDER &&
     env.KURSAVIO_COMMERCE_TEST_PROVIDER !== "simulator" &&
-    !localGatewaySettings(env, base)
+    !localGatewaySettings(env, base) &&
+    !hotPayOfflineSettings(env, base)
   )
     return null;
   return base;
@@ -65,10 +68,7 @@ export function paymentMode(
   }
 }
 
-function localGatewaySettings(
-  env: Readonly<Record<string, string | undefined>>,
-  base: NonNullable<ReturnType<typeof commerceConfig>>,
-) {
+function localGatewaySettings(env: Environment, base: CommerceSettings) {
   const origin = localOrigin(env.KURSAVIO_COMMERCE_GATEWAY_ORIGIN);
   const accountId = env.KURSAVIO_COMMERCE_GATEWAY_ACCOUNT ?? "";
   const apiKey = env.KURSAVIO_COMMERCE_GATEWAY_API_KEY ?? "";
@@ -93,19 +93,77 @@ function localGatewaySettings(
     new Set(keys).size !== keys.length
   )
     return null;
-  return { base, origin, accountId, apiKey, readKey, callbackKey, machineKey };
+  return {
+    kind: "local_gateway" as const,
+    base,
+    origin,
+    accountId,
+    apiKey,
+    readKey,
+    callbackKey,
+    machineKey,
+  };
 }
 
-export function gatewayConfig(
-  env: Readonly<Record<string, string | undefined>> = process.env,
-) {
+export function gatewayConfig(env: Environment = process.env) {
   const base = commerceConfig(env);
   return base && localGatewaySettings(env, base);
 }
 
-export function simulatorEnabled() {
+function hotPayOfflineSettings(env: Environment, base: CommerceSettings) {
+  if (env.KURSAVIO_COMMERCE_TEST_PROVIDER !== "hotpay-offline") return null;
+  const origin = localOrigin(env.KURSAVIO_HOTPAY_OFFLINE_ORIGIN);
+  const accountId = env.KURSAVIO_HOTPAY_OFFLINE_ACCOUNT ?? "";
+  const serviceSecret = env.KURSAVIO_HOTPAY_OFFLINE_SERVICE_SECRET ?? "";
+  const password = env.KURSAVIO_HOTPAY_OFFLINE_NOTIFICATION_PASSWORD ?? "";
+  const apiKey = env.KURSAVIO_HOTPAY_OFFLINE_API_KEY ?? "";
+  const machineKey = env.KURSAVIO_HOTPAY_OFFLINE_MACHINE_KEY ?? "";
+  const keys = [
+    serviceSecret,
+    password,
+    apiKey,
+    machineKey,
+    base.webhookKey,
+    base.machineKey,
+  ];
+  if (
+    !origin ||
+    new URL(origin).hostname !== "127.0.0.1" ||
+    origin === base.origin ||
+    origin === base.database ||
+    !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(accountId) ||
+    !keys.every((key) => hexKey.test(key)) ||
+    new Set(keys).size !== keys.length
+  )
+    return null;
+  return {
+    kind: "hotpay" as const,
+    base,
+    origin,
+    accountId,
+    machineKey,
+    serviceSecret,
+    password,
+    apiKey,
+    currency: "PLN" as const,
+    returnUrl: "https://kursavio.test/panel/zamowienia",
+    redirect: { host: "checkout.kursavio.test", pathPrefix: "/platnosc/" },
+  };
+}
+
+export function activeGateway(env: Environment = process.env) {
+  const base = commerceConfig(env);
   return (
-    !!commerceConfig() &&
-    process.env.KURSAVIO_COMMERCE_TEST_PROVIDER !== "local-gateway"
+    base &&
+    (localGatewaySettings(env, base) ?? hotPayOfflineSettings(env, base))
   );
+}
+
+export function hotPayOfflineConfig(env: Environment = process.env) {
+  const config = activeGateway(env);
+  return config?.kind === "hotpay" ? config : null;
+}
+
+export function simulatorEnabled() {
+  return !!commerceConfig() && !activeGateway();
 }

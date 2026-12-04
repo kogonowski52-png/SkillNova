@@ -126,9 +126,11 @@ export function orderDate(value: string) {
 export function OrderHero({
   order,
   waiting,
+  hotPayOffline = false,
 }: {
   order: Order;
   waiting: boolean;
+  hotPayOffline?: boolean;
 }) {
   const received = order.fulfillment === "fulfilled";
   const issue =
@@ -164,7 +166,9 @@ export function OrderHero({
           {received
             ? "Kursy z tego zamówienia znajdziesz również w Moich kursach."
             : waiting
-              ? "Symulator zaplanował potwierdzenie. Status zmieni się po przetworzeniu zdarzenia."
+              ? hotPayOffline
+                ? "Oczekujemy na potwierdzenie płatności testowej. Status zmieni się po zweryfikowanej notyfikacji."
+                : "Symulator zaplanował potwierdzenie. Status zmieni się po przetworzeniu zdarzenia."
               : order.status === "failed"
                 ? "Jeśli zamówienie jest nadal ważne, możesz wykonać nową próbę."
                 : "Status pochodzi z rejestru zamówień Kursavio."}
