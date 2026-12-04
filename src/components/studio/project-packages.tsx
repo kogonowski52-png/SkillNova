@@ -39,7 +39,7 @@ export async function StudioProjectPackages({
   return (
     <Card
       title="Paczki projektowe"
-      description="Prywatne ZIP-y z kodem, przypisane do lekcji i wydania. Wymagają MFA i niezależnej recenzji."
+      description="Prywatne paczki z kodem, grafiką, dokumentami lub wideo. Są przypisane do lekcji i wydania, wymagają MFA i niezależnej recenzji."
     >
       {notice && <p role="status">{notice}</p>}
       <Drawer title="Dodaj paczkę projektową" button="Dodaj ZIP z projektem">

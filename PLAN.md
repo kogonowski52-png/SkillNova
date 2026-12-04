@@ -73,3 +73,7 @@ Przygotowano SN-009, SN-010, SN-011, SN-013 i SN-014 jako prywatne szkice. Odbi�
 ## Etap 7C.1
 
 Pięć prywatnych wydań graficznych ma własne projekty, podręczniki i materiały edytowalne. Zabezpieczono wydania wraz z macierzą pierwszych 30 kursów. Osobną dystrybucję kompletnych projektów sprawdzono na odseparowanym kursie testowym. Właściwe kursy wymagają niezależną recenzję materiałów, prób aplikacji i praw przed decyzją właściciela. [Raport i instrukcje](docs/DESIGN_STAGE_7C1.md)
+
+## Etap 7C.2
+
+Pięć nowych kursów w prywatnym Studio, osobna kontrola formatu paczek i powtórzenie importu. Stan 40 kursów obejmuje zakres niezależnego odbioru, zgodność ofert i plan zależności przyszłych pakietów. Kolejna praca nad sprzedażą ma opis techniczny w dokumentacji. [Raport Etapu 7C.2](docs/DESIGN_STAGE_7C2.md)

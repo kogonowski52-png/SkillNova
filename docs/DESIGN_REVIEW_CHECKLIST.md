@@ -9,3 +9,7 @@
 - [ ] Dla logo sprawdź wszystkie pięć briefów, trzy kierunki każdego znaku, rodzinę wariantów, znak przy 16 px i politykę pola ochronnego. Zapisz wyniki przeglądu podobieństw oraz osobne ustalenia praw do redystrybucji.
 - [ ] Sprawdź rubryki projektowe i trudność pytań. Zweryfikuj banki oraz próg w czterech kursach egzaminacyjnych. SN-035 kończą quizy i projekt.
 - [ ] Zapisz decyzje o prawach osobno dla każdego źródła i wersji końcowej. Zatwierdzenie w Studio wymaga właściwej roli i recenzji dokładnej wersji artefaktu. [Polityka zasobów](DESIGN_ASSET_LICENSE_POLICY.md) · [Proces recenzji Kursavio](COURSE_REVIEW.md)
+
+- [ ] Dla kampanii przypisz role nośników, potwierdź jedną zmienną testu A/B i odczytaj parametry druku oraz serwisów docelowych. Uwzględnij oznaczenia treści fikcyjnych.
+- [ ] Odtwórz jedno zastosowanie każdej identyfikacji, potwierdź odporność na zmianę formatu, przejdź odsyłacze w księdze i podpisz rejestr praw wraz z rozliczeniem znaków.
+- [ ] Przy materiałach fotograficznych, wideo i e-bookach użyj dodatkowych prób z właściwym urządzeniem, plikiem i planem usług. [Próby zdjęć i wideo](PHOTO_VIDEO_REVIEW_CHECKLIST.md) · [Standard e-booka](EBOOK_PRODUCTION_STANDARD.md)

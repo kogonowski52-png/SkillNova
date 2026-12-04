@@ -53,3 +53,5 @@ Sprawdzenie zapowiadanych nagrań wykazało brak wideo w 14 wydaniach (SN-002, S
 - **SN-026 · PowerPoint od podstaw**. Nieduży, pięciominutowy projekt z mierzalną prezentacją.
 
 Każda pozycja potrzebuje wyniku rzeczywistej próby narzędzia docelowego, oceny treści i kluczy, udokumentowanych praw, zgodności oferty oraz niezależnej decyzji właściciela o publikacji. Decyzje o sprzedaży i płatnościach należą do odrębnego etapu.
+
+Etap 7C.2 rozszerza przegląd o kategorię Grafika i projektowanie. Dalszy odbiór według najnowszego stanu materiałów, prawa do źródeł i kolejność pilotażu opisuje [gotowość pierwszych 40 kursów](LAUNCH_READINESS_FIRST_40.md).

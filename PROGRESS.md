@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 7C.2 · kampanie, systemy marki, fotografia, montaż i e-booki · 4 grudnia 2026
+
+Pięć kursów SN-036–SN-040 w wydaniu 0.2.0 trafiło do lokalnego Studia jako prywatne szkice po walidacji, dry run i imporcie z MFA. Partia obejmuje 152 lekcje, 15 projektów oraz 17 filmów. Ukończono produkcję techniczną całej dziesiątki graficznej i 40 ze 100 kursów. Siedem poprzednich archiwów zachowano z potwierdzonymi sumami. Próby fizyczne, prawa, aplikacje docelowe i niezależna recenzja pozostają do wykonania. [Raport partii](docs/DESIGN_STAGE_7C2.md) · [Kategoria graficzna](docs/DESIGN_CATEGORY_REPORT.md) · [Gotowość 40 kursów](docs/LAUNCH_READINESS_FIRST_40.md)
+
+Rozszerzono osobne pobieranie projektów o zweryfikowane formaty graficzne, edytowalne dokumenty i media. Przy niezmienionych limitach przypięto 32 mniejsze paczki do pięciu prywatnych wersji SN-031–SN-035. Zaliczone są lint, typecheck, build, 63 testy Vitest, 12 publicznych Chromium i 28 scenariuszy PostgreSQL/Supabase. Przygotowano wyłącznie dokumentację Etapu 8. Płatności, sprzedaż i publikacja kursów pozostają osobnymi decyzjami. [Prywatne paczki](docs/PROJECT_PACKAGE_DOWNLOADS.md) · [Plan Etapu 8](docs/PAYMENTS_STAGE_8_PLAN.md)
+
 ## Etap 7C.1 · Canva, Photoshop, Figma i projektowanie logo · 4 grudnia 2026
 
 Pięć kursów SN-031–SN-035 w wydaniu 0.2.0 trafiło do lokalnego Studia jako prywatne szkice. Partia obejmuje 149 lekcji, 319 stron podręczników, 13 projektów końcowych i 5 krótkich MP4. Potwierdzono integralność sześciu wcześniejszych archiwów. Stan produkcji wynosi 35 ze 100 zapowiedzi. Próby na kontach Canva, Adobe i Figma oraz niezależny odbiór merytoryczny i licencyjny pozostają otwarte. [Raport odbioru](docs/DESIGN_STAGE_7C1.md) · [Gotowość pierwszych 30](docs/LAUNCH_READINESS_FIRST_30.md)

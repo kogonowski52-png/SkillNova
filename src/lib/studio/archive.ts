@@ -28,7 +28,11 @@ const decode = new TextDecoder("utf-8", { fatal: true });
 
 export function readArchive(
   bytes: Buffer,
-  { verifyCrc = false }: { verifyCrc?: boolean } = {},
+  {
+    verifyCrc = false,
+    maxExpandedBytes = expandedLimit,
+    nested = false,
+  }: { verifyCrc?: boolean; maxExpandedBytes?: number; nested?: boolean } = {},
 ): Map<string, Buffer> {
   if (bytes.length < 22 || bytes.length > zipLimit)
     stop("Paczka ZIP musi mieścić się w limicie 40 MiB.");
@@ -76,15 +80,35 @@ export function readArchive(
     if (
       (flags & ~0x0800) !== 0 ||
       ![0, 8].includes(method) ||
-      (mode !== 0 && (mode & 0xf000) !== 0 && (mode & 0xf000) !== 0x8000)
+      (mode & 0xf000) === 0xa000
     )
       stop("Niedozwolony sposób kompresji, katalog lub dowiązanie.");
     const raw = bytes.subarray(pointer + 46, nameEnd);
     const name = decode.decode(raw);
-    if (!safePackagePath(name) || names.has(name.toLocaleLowerCase("en-US")))
+    const directory = nested && name.endsWith("/");
+    const entryName = directory ? name.slice(0, -1) : name;
+    const folded = entryName.toLowerCase();
+    const type = mode & 0xf000;
+    const path = nested
+      ? entryName === "[Content_Types].xml" ||
+        safePackagePath(
+          "part/" +
+            entryName.replace(
+              /(^|\/)_rels\/\.rels$/,
+              "$1_rels/relationships.rels",
+            ),
+        )
+      : safePackagePath(name);
+    if (
+      !path ||
+      names.has(folded) ||
+      (type !== 0 && type !== (directory ? 0x4000 : 0x8000))
+    )
       stop("Paczka zawiera niebezpieczną lub powtarzającą się ścieżkę.");
     if (
-      !size ||
+      (directory
+        ? size !== 0 || compressed !== 0 || method !== 0 || checksum !== 0
+        : !size) ||
       size > entryLimit ||
       compressed > zipLimit ||
       size > Math.max(1024 * 1024, compressed * 225)
@@ -105,15 +129,16 @@ export function readArchive(
           extra ||
           localExtra ||
           comment ||
-          (bytes.readUInt32LE(pointer + 38) & 0x10) !== 0 ||
+          (!directory && (bytes.readUInt32LE(pointer + 38) & 0x10) !== 0) ||
           bytes.readUInt16LE(pointer + 34) !== 0)) ||
       bytes.readUInt32LE(offset + 18) !== compressed ||
       bytes.readUInt32LE(offset + 22) !== size
     )
       stop("Niespójny nagłówek lokalny ZIP.");
     total += size;
-    if (total > expandedLimit) stop("Rozpakowane dane przekraczają 96 MiB.");
-    names.add(name.toLocaleLowerCase("en-US"));
+    if (total > maxExpandedBytes)
+      stop("Rozpakowane dane przekraczają limit paczki.");
+    names.add(folded);
     entries.push({
       name,
       offset,
@@ -135,20 +160,22 @@ export function readArchive(
       );
   if (byOffset.at(-1)?.end !== central) stop("Dodatkowe dane w archiwum ZIP.");
   return new Map(
-    entries.map(({ name, start, end, method, size, compressed, checksum }) => {
-      if (method === 0 && compressed !== size)
-        stop("Rozmiar danych ZIP jest niespójny.");
-      const data =
-        method === 0
-          ? bytes.subarray(start, end)
-          : inflateRawSync(bytes.subarray(start, end), {
-              maxOutputLength: size,
-            });
-      if (data.length !== size)
-        stop("Długość rozpakowanego wpisu jest niezgodna.");
-      if (verifyCrc && crc32(data) !== checksum)
-        stop("Niezgodna suma pliku w ZIP.");
-      return [name, data];
-    }),
+    entries
+      .filter(({ name }) => !name.endsWith("/"))
+      .map(({ name, start, end, method, size, compressed, checksum }) => {
+        if (method === 0 && compressed !== size)
+          stop("Rozmiar danych ZIP jest niespójny.");
+        const data =
+          method === 0
+            ? bytes.subarray(start, end)
+            : inflateRawSync(bytes.subarray(start, end), {
+                maxOutputLength: size,
+              });
+        if (data.length !== size)
+          stop("Długość rozpakowanego wpisu jest niezgodna.");
+        if (verifyCrc && crc32(data) !== checksum)
+          stop("Niezgodna suma pliku w ZIP.");
+        return [name, data];
+      }),
   );
 }

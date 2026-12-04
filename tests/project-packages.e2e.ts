@@ -47,6 +47,10 @@ test("Projekt jest prywatny do recenzji, przypięty do wydania i pobierany jako 
   const zip = new JSZip();
   zip.file("README.md", "Syntetyczny projekt i warunki uruchomienia.");
   zip.file("index.html", "<h1>Fikcyjna aplikacja</h1>");
+  zip.file(
+    "znak.svg",
+    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="8" fill="#1254aa"/></svg>',
+  );
   const bytes = await zip.generateAsync({
     type: "nodebuffer",
     compression: "DEFLATE",

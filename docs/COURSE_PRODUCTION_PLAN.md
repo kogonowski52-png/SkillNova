@@ -1,6 +1,6 @@
 # Plan produkcji 100 zapowiedzi Kursavio
 
-Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) · [Etap 7B.3](AI_STAGE_7B3.md) · [Etap 7C.1](DESIGN_STAGE_7C1.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
+Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) · [Etap 7B.3](AI_STAGE_7B3.md) · [Etap 7C.1](DESIGN_STAGE_7C1.md) · [Etap 7C.2](DESIGN_STAGE_7C2.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
 
 ## SN-001 · ChatGPT od podstaw
 
@@ -531,6 +531,8 @@ Wydanie 0.2.0 w prywatnym Studio. 28 lekcji, 5 znaków, po 3 kierunki do briefu 
 
 ## SN-036 · Tworzenie grafik reklamowych
 
+Wydanie 0.2.0 w prywatnym Studio. 32 lekcje, trzy kampanie, 15 szablonów i sprawdzanie wariantów A/B. [Odbiór 7C.2](DESIGN_STAGE_7C2.md)
+
 - Kategoria i poziom — Grafika i projektowanie · Identyfikacja · sredni. Slug `tworzenie-grafik-reklamowych`.
 - Cele — Przekształć komunikat w hierarchię graficzną · Przygotuj warianty do różnych formatów · Sprawdź czytelność i marginesy bezpieczeństwa.
 - Program i zakres — 5 modułów, 20 lekcji, około 300 min z aktualnej zapowiedzi.
@@ -547,6 +549,8 @@ Wydanie 0.2.0 w prywatnym Studio. 28 lekcji, 5 znaków, po 3 kierunki do briefu 
 - Partia 2 — zalecana znajomość treści SN-031 „Canva od podstaw”.
 
 ## SN-037 · Identyfikacja wizualna marki
+
+Wydanie 0.2.0 w prywatnym Studio. 32 lekcje, trzy identyfikacje i trzy księgi po 13 stron. [Odbiór 7C.2](DESIGN_STAGE_7C2.md)
 
 - Kategoria i poziom — Grafika i projektowanie · Identyfikacja · sredni. Slug `identyfikacja-wizualna-marki`.
 - Cele — Zdefiniuj paletę i typografię · Opracuj elementy kompozycji · Ułóż przykłady w przewodnik marki.
@@ -565,6 +569,8 @@ Wydanie 0.2.0 w prywatnym Studio. 28 lekcji, 5 znaków, po 3 kierunki do briefu 
 
 ## SN-038 · Fotografia produktowa
 
+Wydanie 0.2.0 w prywatnym Studio. 28 lekcji, 12 renderów Cycles, 10 schematów i trzy rzeczywiste zadania korekty rastrowej. Fizyczna próba pozostaje otwarta. [Odbiór 7C.2](DESIGN_STAGE_7C2.md)
+
 - Kategoria i poziom — Grafika i projektowanie · Foto i wideo · podstawowy. Slug `fotografia-produktowa`.
 - Cele — Dobierz tło i oświetlenie · Przygotuj spójne kadry serii · Opracuj pliki do sklepu.
 - Program i zakres — 5 modułów, 20 lekcji, około 360 min z aktualnej zapowiedzi.
@@ -582,6 +588,8 @@ Wydanie 0.2.0 w prywatnym Studio. 28 lekcji, 5 znaków, po 3 kierunki do briefu 
 
 ## SN-039 · CapCut od podstaw
 
+Wydanie 0.2.0 w prywatnym Studio. 28 lekcji, trzy montaże FFmpeg, 12 animowanych źródeł i pięć instruktaży. Natywny CapCut wymaga niezależnego stanowiska. [Odbiór 7C.2](DESIGN_STAGE_7C2.md)
+
 - Kategoria i poziom — Grafika i projektowanie · Foto i wideo · podstawowy. Slug `capcut-od-podstaw`.
 - Cele — Uporządkuj ujęcia na osi czasu · Dodaj dźwięk i napisy · Eksportuj film do różnych kanałów.
 - Program i zakres — 5 modułów, 20 lekcji, około 390 min z aktualnej zapowiedzi.
@@ -598,6 +606,8 @@ Wydanie 0.2.0 w prywatnym Studio. 28 lekcji, 5 znaków, po 3 kierunki do briefu 
 - Partia 2 — bez zależności kursowej. Przed produkcją zweryfikuj wymagania narzędziowe.
 
 ## SN-040 · Projektowanie e-booków
+
+Wydanie 0.2.0 w prywatnym Studio. 32 lekcje, trzy książki z edytowalnymi źródłami, PDF i EPUB sprawdzony EPUBCheck. [Odbiór 7C.2](DESIGN_STAGE_7C2.md)
 
 - Kategoria i poziom — Grafika i projektowanie · Foto i wideo · podstawowy. Slug `projektowanie-e-bookow`.
 - Cele — Przygotuj siatkę i hierarchię typografii · Składaj przykładowe rozkładówki · Sprawdź nawigację oraz eksport PDF.
