@@ -117,7 +117,18 @@ test("Studio chroni role, zapisuje rewizje i odrzuca utracone aktualizacje", asy
         content: {
           version: 1,
           goals: ["Sprawdź rewizję"],
-          blocks: [{ type: "paragraph", text: "Treść do próby zapisu." }],
+          blocks: [
+            { type: "paragraph", text: "Treść do próby zapisu." },
+            {
+              type: "chart",
+              title: "Porównanie okresów",
+              unit: "zł",
+              values: [
+                { label: "Marzec", value: 200 },
+                { label: "Kwiecień", value: 400 },
+              ],
+            },
+          ],
         },
       },
     });
@@ -164,6 +175,18 @@ test("Studio chroni role, zapisuje rewizje i odrzuca utracone aktualizacje", asy
     await expect(
       page.getByRole("region", { name: "Podgląd dokumentu" }),
     ).toBeVisible();
+    const firstBar = page
+      .getByRole("region", { name: "Podgląd dokumentu" })
+      .locator(".lms-chart li i")
+      .first();
+    await expect(firstBar).toBeVisible();
+    await expect(firstBar).toHaveCSS("background-color", "rgb(67, 46, 176)");
+    const proportion = await firstBar.evaluate(
+      (bar) =>
+        bar.getBoundingClientRect().width /
+        bar.parentElement!.getBoundingClientRect().width,
+    );
+    expect(proportion).toBeCloseTo(0.5);
     const before = (
       await editor.client.rpc("studio_read", {
         section: "lesson",

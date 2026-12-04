@@ -641,6 +641,13 @@
   color: var(--adm-accent-fg);
 }
 .studio-preview {
+  --learn-surface: var(--adm-surface);
+  --learn-inset: var(--adm-accent);
+  --learn-ink: var(--adm-text);
+  --learn-muted: var(--adm-muted);
+  --learn-line: var(--adm-line);
+  --learn-accent: var(--adm-accent-fg);
+  --learn-action: var(--adm-primary);
   margin: auto;
   padding: 15px;
   width: 100%;

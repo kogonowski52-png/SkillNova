@@ -4,7 +4,7 @@
 
 Pięć prywatnych wydań SN-005, SN-006, SN-007, SN-008 i SN-012 obejmuje 135 lekcji, 387 kart promptów, 242 strony podręczników CLI i 90 zrzutów Chromium. Stan produkcji to 25 ze 100 zapowiedzi. Każda paczka przeszła walidację, dry run, import z MFA i ponowienie z tym samym plikiem. Dotychczasowe ceny i wersje katalogu zachowano. [Raport odbioru](docs/AI_STAGE_7B2.md)
 
-Sprawdzono obliczenia biznesowe, 168 formuł i prywatność wszystkich użytych typów plików. Zaliczone są lint, typecheck, build, 30 testów jednostkowych, 12 testów Chromium i 27 testów integracji Supabase. Rzeczywiste próby produktów AI, testy w Microsoft Excel i niezależna recenzja pozostają przed dopuszczeniem kursów. [Macierz prób](docs/AI_TOOL_TEST_MATRIX.md)
+Przywrócono style LMS w podglądzie lekcji Studia. Sprawdzono obliczenia biznesowe, 168 formuł i prywatność wszystkich użytych typów plików. Zaliczone są lint, typecheck, build, 30 testów jednostkowych, 12 testów Chromium i 27 testów integracji Supabase. Rzeczywiste próby produktów AI, testy w Microsoft Excel i niezależna recenzja pozostają przed dopuszczeniem kursów. [Macierz prób](docs/AI_TOOL_TEST_MATRIX.md)
 
 ## Etap 7B.1 · Pięć kursów AI · 4 grudnia 2026
 

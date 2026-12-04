@@ -43,6 +43,8 @@ W tej partii przeprowadzono 60 prób na wzorcach redakcyjnych oraz 60 kontrprzyk
 
 ## Walidacja techniczna
 
+Podgląd lekcji w Studiu korzysta z tych samych stylów bloków co LMS i z kolorów bieżącego motywu administracji. Kontrola Playwright obejmuje widoczność i proporcję słupka podglądu. Przed ponownym wykonaniem zrzutów skorygowano brak tych stylów.
+
 | Kontrola | Wynik |
 | --- | --- |
 | `npm run lint`, `npm run typecheck`, `npm run build` | zaliczone |
@@ -51,13 +53,13 @@ W tej partii przeprowadzono 60 prób na wzorcach redakcyjnych oraz 60 kontrprzyk
 | `npm run test:supabase` | 27 zaliczonych testów z lokalnym Supabase |
 | Kursavio Studio | 5 poprawnych paczek, dry run bez ostrzeżeń, 5 prywatnych wydań z MFA, idempotencja, PDF z workera |
 | Prywatne materiały | wybrane pliki każdego typu: 200 dla uprawnionego właściciela, 404 dla kursanta i osoby bez sesji |
-| Chromium | 90 zrzutów, widoki 390, 768 i 1440 px oraz tryb ciemny; próby schowka, ćwiczeń i prywatności |
-| Biuro | 31 DOCX i 2 PPTX wyrenderowane w LibreOffice; przeliczono i potwierdzono wyniki 168 formuł w 27 XLSX, w tym 100 w SN-012 |
+| Chromium | 90 zrzutów, widoki 390, 768 i 1440 px, kontrola przewijania przy 320 px, tryb ciemny, próby schowka, ćwiczeń i prywatności |
+| Biuro | 31 DOCX i 2 PPTX wyrenderowane w LibreOffice. Przeliczono i potwierdzono wyniki 168 formuł w 27 XLSX, w tym 100 w SN-012 |
 | PDF | kontrola stron, tekstu, ilustracji, granic druku i wewnętrznych odsyłaczy w pięciu książkach CLI i pięciu książkach workera |
 
 Różnicę SN-004 odtworzono z tej samej migawki rewizji 1, ośmiu tych samych ilustracji, szablonu `emerald` i rozwiązaniami. Lokalny Chromium `156.0.8078.79` dwukrotnie dał 45 stron, środowisko renderowania workera z Chromium Headless Shell `156.0.8078.114` dało 46. Zmieniono kolejność źródeł i numer wyświetlanej rewizji jako kontrolę i nadal uzyskano lokalne 45. Poziomu czcionek i poprawki silnika nie rozdzielono w tej próbie. Obie wersje SN-004 pozostają w poprzednim odbiorze. W SN-007 oba renderery dały odpowiednio 43 i 44 strony. Obie wersje SN-007 są w bieżącym odbiorze.
 
-W czasie kontroli odnowiono wygasłe klucze lokalnego Supabase i zmieniono hasło lokalnego testowego workera ujawnione w diagnostyce. Końcowe próby Supabase i pobierania po odnowieniu zakończyły się pomyślnie.
+W czasie kontroli odnowiono wygasłe klucze lokalnego Supabase i zmieniono hasło lokalnego testowego workera ujawnione w diagnostyce. Po przerwaniu połączenia w ponownej próbie usunięto nagłówek sesji z lokalnej diagnostyki i unieważniono sesje testowe tego konta. Końcowe próby Supabase i pobierania po odnowieniu zakończyły się pomyślnie.
 
 ## Prywatny odbiór
 
