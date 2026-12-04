@@ -7,3 +7,8 @@ Przyszła integracja rozdzieli przyjęcie dyspozycji, potwierdzenie wykonania, z
 ## Przekazanie z 8B.1
 
 HotPay opisuje POST `https://api.hotpay.pl/KONTO/PRZELEW/ZWROT` jako formularz multipart z polami `API_KEY`, `USLUGA`, `ID_PLATNOSCI` i `KWOTA` wyrażoną w PLN. Znaczenie potwierdzenia zlecenia, końcowe statusy, limity częstotliwości i idempotencja wymagają odbioru operatora. Kod Etapu 8B.1 pozostawia transport zwrotów wyłączony. [Kontrakt protokołu](HOTPAY_PROTOCOL_CONTRACT.md)
+
+
+## Etap 8C
+
+Etap 8C lokalnie obejmuje zwroty, rejestr spraw i dokumenty, ewidencję oraz syntetyczny import wypłat. Transport zwrotów HotPay i sandbox nie przeszły odbioru operatora. Plan dalszych pakietów i dostępów nie włącza sprzedaży. [Raport](COMMERCE_STAGE_8C_REPORT.md) · [Plan Etapu 9](PACKAGES_STAGE_9_PLAN.md)

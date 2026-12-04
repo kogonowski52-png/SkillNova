@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 8C · zwroty i rozliczenia testowe · 4 grudnia 2026
+
+Dodano lokalne dyspozycje zwrotów z rezerwacją salda i drugim zatwierdzającym, obsługę zgłoszeń i odstąpień, prywatne dokumenty PDF, ewidencję sprzedaży i kosztów oraz uzgadnianie syntetycznych raportów. Produkcyjne płatności i zwroty pozostają zablokowane. [Raport odbioru](docs/COMMERCE_STAGE_8C_REPORT.md) · [Plan Etapu 9](docs/PACKAGES_STAGE_9_PLAN.md)
+
 ## Etap 8B.1 · adapter HotPay · 4 grudnia 2026
 
 Wdrożono zaawansowane API przelewów na podstawie przekazanego wyciągu dokumentacji. Adapter podpisuje formularz inicjalizacji, weryfikuje powiadomienia z `SECURE`, zapisuje prywatny adres płatności i odczytuje wszystkie powiązane transakcje. Odczyt trafia do kolejki wyjaśnienia, dopóki operator nie potwierdzi znaczenia statusów. Poprawnie podpisane zdarzenia korzystają z istniejących zamówień i LMS. [Raport](docs/COMMERCE_STAGE_8B1_REPORT.md) · [Zrzuty panelu](docs/screenshots/stage-8b1/README.md)

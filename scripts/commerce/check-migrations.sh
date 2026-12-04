@@ -93,6 +93,13 @@ order_snapshot "$upgrade" > "$work/order-after-hotpay"
 cmp "$work/order-before" "$work/order-after-hotpay"
 snapshot "$upgrade" > "$work/catalog-after-hotpay"
 cmp "$work/upgrade-before" "$work/catalog-after-hotpay"
+migrate "$upgrade" supabase/migrations/20261204001{0,1,2,3,4}_*.sql
+order_snapshot "$upgrade" > "$work/order-after-finance"
+cmp "$work/order-before" "$work/order-after-finance"
+gateway_snapshot "$upgrade" > "$work/gateway-after-finance"
+cmp "$work/gateway-before" "$work/gateway-after-finance"
+snapshot "$upgrade" > "$work/catalog-after-finance"
+cmp "$work/upgrade-before" "$work/catalog-after-finance"
 for target in "$clean" "$upgrade"; do
   result=$(run "$target" -Atc "select app_private.commerce_enabled(),public.commerce_catalog() is null,not exists(select 1 from app_private.commerce_gateway_accounts where provider='hotpay')")
   test "$result" = 'f|t|t'

@@ -32,3 +32,8 @@ Baza używa blokady wiersza zamówienia, a potem próby. W osobnej transakcji wo
 ## Etap 8B
 
 Laboratorium dopuszcza `pending` jako zdarzenie płatnicze dla istniejącej próby. Powtórzenie nie zmienia opłaconego zamówienia. Wysłanie inicjalizacji i zapis odpowiedzi mają odrębne stany, a trwała kolejka odzyskuje niejednoznaczny wynik wyłącznie odczytem. [Uzgadnianie](PAYMENT_RECONCILIATION.md)
+
+
+## Etap 8C
+
+Zamówienie zachowuje stan potwierdzonej wpłaty w razie późniejszego zwrotu. Dyspozycja ma własne zdarzenia od rezerwacji i zatwierdzenia po potwierdzenie rozliczenia. Klient śledzi te zdarzenia w historii zwrotów. Awaria lub niejednoznaczność nie zmienia historii zakupu. [Zwroty](REFUNDS.md)

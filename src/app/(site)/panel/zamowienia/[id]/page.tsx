@@ -48,6 +48,17 @@ export default async function OrderPage({
     >
       <div className="commerce-stack">
         <BackLink href="/panel/zamowienia">Historia zamówień</BackLink>
+        <div className="commerce-section-title">
+          <Link
+            className="text-link"
+            href={"/panel/reklamacje?zamowienie=" + id}
+          >
+            Zgłoś sprawę dotyczącą zamówienia
+          </Link>
+          <Link className="text-link" href="/panel/dokumenty">
+            Moje dokumenty
+          </Link>
+        </div>
         <OrderHero
           order={order}
           waiting={waiting}

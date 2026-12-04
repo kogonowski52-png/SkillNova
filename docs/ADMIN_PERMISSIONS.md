@@ -31,3 +31,8 @@ Zarządzanie krytycznymi ustawieniami pozostaje uprawnieniem właściciela. Etap
 ## Etap 8B
 
 Centrum operatora i monitor odczytuje administrator lub właściciel z `sales_ops`. Wznowienie odczytu wymaga AAL2 oraz audytu. Nowa wersja limitu i ręczny wpis rejestru wymagają uprawnienia `owner`, AAL2 i audytu. [Środowiska](PAYMENT_ENVIRONMENTS.md)
+
+
+## Etap 8C
+
+Obsługa może rejestrować sprawy, przypisywać, przygotowywać szkice i odpowiadać. Redaktor nie może odczytywać finansów. Administrator i właściciel zarządzają rozliczeniami, przy czym zatwierdzanie zwrotu, dokumentów, korekt, wydatków i eksport wymagają MFA. Wniosek zatwierdza drugi operator. Wersje polityk i profilu zatwierdza właściciel w trybie testowym. [Zabezpieczenia](REFUND_SECURITY.md)

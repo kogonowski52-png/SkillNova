@@ -28,6 +28,9 @@ const menu = [
   ["Egzaminy i wyniki", "/panel/egzaminy", ClipboardCheck],
   ["Certyfikaty", "/panel/certyfikaty", Award],
   ["Zamówienia", "/panel/zamowienia", ShoppingBag],
+  ["Moje dokumenty", "/panel/dokumenty", NotebookPen],
+  ["Reklamacje", "/panel/reklamacje", CircleHelp],
+  ["Zwroty", "/panel/zwroty", ShoppingBag],
   ["Ustawienia konta", "/panel/ustawienia", Settings2],
   ["Zgłoszenia", "/panel/zgloszenia", CircleHelp],
 ] as const;

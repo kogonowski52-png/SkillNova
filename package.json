@@ -42,6 +42,7 @@
     "gateway:lab": "tsx scripts/commerce/gateway-lab.ts",
     "test:gateway": "playwright test --project=gateway",
     "test:hotpay": "vitest run tests/hotpay.test.ts",
+    "test:finance": "playwright test --project=finance",
     "test:hotpay:e2e": "playwright test --project=hotpay",
     "screenshots:stage8b": "playwright test --project=stage8b-screenshots",
     "commerce:worker": "tsx scripts/commerce/worker.ts",

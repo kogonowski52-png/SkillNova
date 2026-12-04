@@ -54,3 +54,8 @@ Etap 8B obejmuje odseparowaną próbę inicjalizacji, callbacków, odczytów i k
 ## Etap 8B.1
 
 Wersja HotPay obsługuje inicjalizację, notyfikacje i odczyt według przekazanego kontraktu. Integrację testowano z osobną bazą i syntetycznym transportem. Zewnętrzny odbiór wymaga akceptacji modelu sprzedawcy, danych sandboxa i potwierdzenia statusów odczytu oraz ustawień konkretnej usługi. [Raport Etapu 8B.1](COMMERCE_STAGE_8B1_REPORT.md) · [Odbiór sandboxa](HOTPAY_SANDBOX_ACCEPTANCE.md)
+
+
+## Etap 8C
+
+Etap 8C dodaje lokalną obsługę zwrotów, zgłoszeń, dokumentów i rozliczeń. Produkcyjne operacje oraz niezależny odbiór prawny i rozliczeniowy pozostają oddzielne. Następny etap ma plan sprzedaży pakietów, ścieżek i dostępu Premium. [Raport](COMMERCE_STAGE_8C_REPORT.md) · [Plan Etapu 9](PACKAGES_STAGE_9_PLAN.md)

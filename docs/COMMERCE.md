@@ -36,3 +36,8 @@ sequenceDiagram
 ## Etap 8B
 
 Etap 8B dodaje `/platnosc-laboratoryjna/[id]`, `POST /api/platnosci/laboratorium/notyfikacje` i widoki operatora, limitu oraz gotowości w administracji. Przygotowana trasa `/api/platnosci/hotpay/notyfikacje` jest zamknięta. [Raport Etapu 8B](COMMERCE_STAGE_8B_REPORT.md)
+
+
+## Etap 8C
+
+Panel testowy przyjmuje zgłoszenia i wnioski, wystawia prywatne dokumenty oraz prowadzi rozliczenia i ewidencję zdarzeń. Zwroty rozlicza miejscowy symulator bez połączenia z operatorem. Produkcja, zatwierdzenie prawne, rzeczywiste wypłaty i zwroty nadal wymagają osobnego odbioru. [Raport Etapu 8C](COMMERCE_STAGE_8C_REPORT.md)

@@ -14,3 +14,8 @@ Kontrakt Etapu 8B rozróżnia `PaymentReference`, `ProviderTransaction` i `Payme
 ## Odczyt HotPay w Etapie 8B.1
 
 Wynik inicjalizacji może zawierać sam zweryfikowany adres płatności. PostgreSQL przechowuje go w prywatnym rekordzie próby i pomija w projekcjach klienta i panelu. Identyfikator zewnętrzny jest ciągiem tekstowym, niezależnym od UUID próby. Kontrakt uzgadniania umożliwia zwrócenie listy obserwacji wymagających klasyfikacji. W HotPay żadna z nich samodzielnie nie potwierdza płatności. [Dokumentacja protokołu](HOTPAY_PROTOCOL_CONTRACT.md)
+
+
+## Etap 8C
+
+Serializator przyszłego zwrotu HotPay przygotowuje `API_KEY`, `USLUGA`, `ID_PLATNOSCI` i kwotę PLN. Lokalny klucz idempotencji nie jest wysyłany. Adapter nadal zgłasza `refunds: false`. Przyszłe wysłanie i odczyt stanu wymagają potwierdzonych reguł operatora. [Kontrakt](HOTPAY_PROTOCOL_CONTRACT.md)

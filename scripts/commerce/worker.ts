@@ -9,6 +9,8 @@ import {
   uuid,
 } from "../../src/lib/commerce/model";
 import { receiptText } from "../../src/lib/commerce/receipt";
+import { financialDocument } from "../../src/lib/commerce/finance-model";
+import { renderSalesPdf } from "../../src/lib/commerce/sales-pdf";
 
 const config = commerceConfig();
 const mailpit = localOrigin(process.env.KURSAVIO_COMMERCE_MAILPIT_URL);
@@ -38,12 +40,48 @@ const subjects = {
     "Sprawdzamy realizację zamówienia",
     "Płatność testowa jest zarejestrowana, a realizacja wymaga sprawdzenia. Status możesz śledzić na koncie.",
   ],
+  claim_received: [
+    "Przyjęliśmy zgłoszenie",
+    "Sprawdzimy sprawę i udostępnimy odpowiedź w panelu kursanta.",
+  ],
+  withdrawal_received: [
+    "Przyjęliśmy oświadczenie",
+    "Zapisaliśmy oświadczenie o odstąpieniu. Szczegóły sprawy są w panelu kursanta.",
+  ],
+  claim_reply: [
+    "Obsługa odpowiedziała",
+    "W panelu kursanta czeka odpowiedź dotycząca zgłoszenia.",
+  ],
+  refund_requested: [
+    "Wpłynął wniosek o zwrot",
+    "Wniosek został zarejestrowany i czeka na ocenę.",
+  ],
+  refund_approved: [
+    "Zatwierdziliśmy dyspozycję testową",
+    "Zwrot czeka na potwierdzenie wykonania w symulatorze.",
+  ],
+  refund_completed: [
+    "Potwierdziliśmy zwrot testowy",
+    "Wynik symulacji i dokument zwrotu są dostępne w panelu.",
+  ],
+  refund_problem: [
+    "Dyspozycja wymaga uwagi",
+    "Otwórz panel, aby sprawdzić aktualny stan dyspozycji.",
+  ],
+  document_issued: [
+    "Dokument testowy jest dostępny",
+    "Pobierz dokument z sekcji Moje dokumenty.",
+  ],
+  document_corrected: [
+    "Korekta jest dostępna",
+    "Dokument korygujący i pierwotny są dostępne w panelu.",
+  ],
 } as const;
 const messageSchema = z.object({
   id: uuid,
   lease: uuid,
   email: z.string().regex(/^[a-z0-9._+%-]+@(example|kursavio)\.test$/i),
-  kind: z.enum(["received", "paid", "access", "failed", "fulfillment_issue"]),
+  kind: z.enum(Object.keys(subjects) as (keyof typeof subjects)[]),
   order: orderSchema,
 });
 const escapeHtml = (value: string) =>
@@ -75,11 +113,21 @@ async function deliver() {
       sent = true;
     } else {
       const href = new URL(
-        `/panel/zamowienia/${message.order.id}`,
+        message.kind.startsWith("claim_") ||
+          message.kind === "withdrawal_received"
+          ? "/panel/reklamacje"
+          : message.kind.startsWith("document_")
+            ? "/panel/dokumenty"
+            : message.kind.startsWith("refund_")
+              ? "/panel/zwroty"
+              : `/panel/zamowienia/${message.order.id}`,
         config!.origin,
       ).href;
       const source = orderDetailSchema.safeParse(
         (data as { order: unknown }).order,
+      ).data;
+      const sales = financialDocument.safeParse(
+        (data as { salesDocument?: unknown }).salesDocument,
       ).data;
       const subject = `[Test Kursavio] ${title} · ${message.order.number}`;
       const response = await fetch(new URL("/api/v1/send", mailpit!), {
@@ -98,15 +146,27 @@ async function deliver() {
           Headers: { "Message-ID": `<${message.id}@kursavio.test>` },
           Text: `${title}\n\n${description}\n\n${message.order.number}\nSzczegóły: ${href}\n\nSymulacja. Żadne środki nie zostały pobrane.`,
           HTML: `<div style="font:16px/1.6 system-ui;color:#171d33;max-width:36rem;margin:auto"><div style="background:#211b3c;color:#fff;padding:22px;border-radius:12px"><strong>Kursavio</strong><br>Akademia Kompetencji Online</div><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p><p><strong>${escapeHtml(message.order.number)}</strong></p><p><a style="color:#4936c4" href="${escapeHtml(href)}">Otwórz szczegóły zamówienia</a></p><p>Symulacja. Żadne środki nie zostały pobrane.</p></div>`,
-          Attachments: source
+          Attachments: sales
             ? [
                 {
-                  Filename: `${message.order.number}-potwierdzenie.txt`,
-                  ContentType: "text/plain; charset=utf-8",
-                  Content: Buffer.from(receiptText(source)).toString("base64"),
+                  Filename: `Kursavio-TEST-KV-${sales.number}.pdf`,
+                  ContentType: "application/pdf",
+                  Content: Buffer.from(await renderSalesPdf(sales)).toString(
+                    "base64",
+                  ),
                 },
               ]
-            : [],
+            : source
+              ? [
+                  {
+                    Filename: `${message.order.number}-potwierdzenie.txt`,
+                    ContentType: "text/plain; charset=utf-8",
+                    Content: Buffer.from(receiptText(source)).toString(
+                      "base64",
+                    ),
+                  },
+                ]
+              : [],
         }),
       });
       sent = response.ok;
@@ -132,6 +192,7 @@ async function main() {
         process.stderr.write("Kursavio commerce: odłożono uzgadnianie.\n");
       }
       await machine("tick", {});
+      await machine("finance_tick", {});
       for (let count = 0; count < 10 && (await deliver()); count++) {
         /* Drain a bounded batch. */
       }

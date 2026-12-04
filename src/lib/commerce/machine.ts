@@ -1,7 +1,8 @@
 import { machineSignature } from "./simulator";
 import { commerceConfig } from "./config";
 
-type Operation = "event" | "delay" | "tick" | "mail_claim" | "mail_ack";
+type Operation =
+  "event" | "delay" | "tick" | "finance_tick" | "mail_claim" | "mail_ack";
 
 export async function machine(operation: Operation, payload: object) {
   const config = commerceConfig();

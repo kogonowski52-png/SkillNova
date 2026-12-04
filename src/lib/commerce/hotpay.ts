@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
-import type { PaymentProvider } from "@/domain/providers";
+import type { PaymentProvider, PaymentRefundRequest } from "@/domain/providers";
 import { toDecimal } from "./gateway";
 import { uuid } from "./model";
 
@@ -30,6 +30,20 @@ export interface HotPaySettings {
   returnUrl: string;
   currency: "PLN";
   redirect: { host: string; pathPrefix: string };
+}
+
+export function hotPayRefundForm(
+  refund: PaymentRefundRequest,
+  service: Pick<HotPaySettings, "accountId" | "apiKey" | "serviceSecret">,
+) {
+  if (refund.accountId !== service.accountId || refund.currency !== "PLN")
+    throw new Error("Nieprawidłowa usługa dyspozycji zwrotu.");
+  const form = new FormData();
+  form.set("API_KEY", signedField.parse(service.apiKey));
+  form.set("USLUGA", signedField.parse(service.serviceSecret));
+  form.set("ID_PLATNOSCI", hotPayPaymentId.parse(refund.paymentId));
+  form.set("KWOTA", toDecimal(refund.amount));
+  return form;
 }
 
 type Transport = (url: string, init: RequestInit) => Promise<Response>;

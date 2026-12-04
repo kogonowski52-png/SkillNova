@@ -87,6 +87,23 @@ export type Database = {
         { operation: string; target?: string },
         unknown
       >;
+      commerce_claim_files: Rpc<
+        {
+          operation: string;
+          claim: string;
+          file?: string;
+          payload?: Record<string, unknown>;
+        },
+        unknown
+      >;
+      commerce_finance_action: Rpc<
+        { operation: string; payload?: Record<string, unknown> },
+        unknown
+      >;
+      commerce_finance_read: Rpc<
+        { operation: string; filters?: Record<string, unknown> },
+        unknown
+      >;
       commerce_limit: Rpc<
         { operation: string; payload?: Record<string, unknown> },
         unknown

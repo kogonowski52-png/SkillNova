@@ -7,3 +7,8 @@ Pojedynczy kurs z istniejącym dostępem bez ustalonego końca jest blokowany pr
 Migawka przechowuje bieżącą wersję z momentu zakupu dla historii. Reguła `current_release` udostępnia aktualne wydanie zgodnie z mechanizmem LMS. Archiwizacja wyłącza kolejne zakupy, ale wcześniej pojedynczo sprzedane, nadal opublikowane wydanie może zostać udostępnione z migawki. Nieudana realizacja wymaga poprawienia jej przyczyny. Ponowienie przetwarza wyłącznie ten sam zakup.
 
 Worker przyznaje uprawnienia wyłącznie dla oznaczonego zamówienia testowego, zgodnego zdarzenia i pary syntetycznego ID `SN-89xxx` oraz sluga `test-sprzedazy-*`. Ograniczenia nie zastępują odseparowanej bazy lokalnej. Treści handlowe nie są publikowane w celu sprawdzenia płatności. [Bezpieczeństwo](ORDER_SECURITY.md)
+
+
+## Etap 8C
+
+Przy zakończonym zwrocie cofnięcie dotyczy wierszy `purchase` o source_reference danego zamówienia i wyłącznie objętej pozycji. Późniejsze nadanie dla tej samej pozycji uwzględnia już potwierdzony zwrot. Refundacja kwoty, nadpłaty albo niezrealizowanej spóźnionej wpłaty nie zmienia dostępu z innych zakupów i przydziałów. Funkcje zwrotów nie zmieniają rekordów postępu, notatek, egzaminów i certyfikatów. [Zwroty](REFUNDS.md)

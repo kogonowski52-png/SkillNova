@@ -101,3 +101,11 @@ Pięć nowych kursów w prywatnym Studio, osobna kontrola formatu paczek i powt�
 2. Sprawdzić podpisy, zapisy groszowe, ochronę URL, uzgadnianie kilku transakcji i przyznanie dostępu bez rzeczywistych wywołań operatora.
 3. Przeprowadzić regresję, sprawdzić pełny obraz Docker oraz zachowanie prywatnych szkiców.
 4. Przygotować warunki odbioru sandboxa i zachować produkcyjny tryb `off`.
+
+
+## Etap 8C
+
+1. Rozszerzyć istniejące potwierdzone wpłaty o rezerwację, zatwierdzenie, rozliczenie zwrotu i powiązane uprawnienia.
+2. Przeprowadzić sprawę od zgłoszenia po decyzję i dokument, w tym wniosek otrzymany innym kanałem.
+3. Utrwalić dokumenty PDF, ewidencję i import raportów na danych izolowanych.
+4. Sprawdzić współbieżność, testy i podgląd oraz przygotować warunki odbioru prawnego i rozliczeniowego.

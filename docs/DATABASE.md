@@ -41,3 +41,8 @@ Migracje `202612040002`–`202612040005` dodają prywatne `carts`, `cart_items`,
 ## Etap 8B
 
 Migracje `202612040006`–`202612040008` dodają konta laboratoryjne, osobne identyfikatory płatności, `payment_reconciliation`, wersje limitu i udokumentowane wpisy. Rozszerzenie zachowuje tabele zamówień, prób i zdarzeń oraz ograniczenia środowisk testowych. [Środowiska płatności](PAYMENT_ENVIRONMENTS.md)
+
+
+## Etap 8C
+
+Migracje `202612040010`–`202612040014` dodają prywatne rejestry refundacji, spraw, dokumentów, raportów operatora i ewidencji. Widok wpłat wskazuje zdarzenie pierwotne, konto i środowisko. Kwoty rezerwowane są pod blokadą zamówienia. Autoryzowane RPC są rozdzielone od podpisanego workera. [Model zwrotu](REFUNDS.md) · [Dokumenty](SALES_DOCUMENTS.md)
