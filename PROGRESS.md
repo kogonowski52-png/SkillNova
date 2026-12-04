@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 7B.3 · kreatywne AI, automatyzacja, witryny i aplikacje · 4 grudnia 2026
+
+Pięć prywatnych szkiców w wersji 0.2.0 obejmuje 149 lekcji, 411 kart promptów, 266 stron głównych podręczników i 92 zrzuty Studia. Razem przygotowano 15 kursów AI i 15 Office. Zabezpieczono wcześniejsze archiwa. Każdy nowy kurs przeszedł dry run, import z MFA, powtórzenie paczki i sprawdzenie PDF. Merytoryka, licencje i próby kont dostawców oczekują niezależnej recenzji. [Raport odbioru](docs/AI_STAGE_7B3.md) · [Stan kategorii AI](docs/AI_CATEGORY_REPORT.md)
+
+Uruchomiono trzy automatyzacje, trzy witryny i trzy aplikacje. Dodano filtr diagnostyki z testami. Zaliczone są lint, typecheck, build, 41 testów jednostkowych, 12 testów Chromium i 27 testów Supabase. Sprzedaż nie została uruchomiona.
+
 ## Etap 7B.2 · AI w biznesie, marketingu i analizie · 4 grudnia 2026
 
 Pięć prywatnych wydań SN-005, SN-006, SN-007, SN-008 i SN-012 obejmuje 135 lekcji, 387 kart promptów, 242 strony podręczników CLI i 90 zrzutów Chromium. Stan produkcji to 25 ze 100 zapowiedzi. Każda paczka przeszła walidację, dry run, import z MFA i ponowienie z tym samym plikiem. Dotychczasowe ceny i wersje katalogu zachowano. [Raport odbioru](docs/AI_STAGE_7B2.md)

@@ -16,3 +16,5 @@ Jeżeli źródło jest niedostępne, zapisz datę, obszar i stan próby. Przypis
 W kursach narzędziowych wpis w rejestrze dotyczy konkretnej funkcji, np. pliku, obrazu, integracji, formatu reklamy lub formuły dostępnej od danej wersji. Zachowaj wydawcę, adres, datę próby, datę potwierdzenia, zakres produktu, konto, region i oprogramowanie. Sprawdzaj zmienne funkcje i formaty w krótszym oknie. Przy wymaganiach prawnych zarejestruj recenzenta oraz warunek dopuszczenia.
 
 Podręczniki porównuj dla tej samej migawki, palety, włączenia rozwiązań oraz środowiska renderowania. W odbiorze zachowaj wyniki pliku CLI i workera, jeśli środowiska różnią się układem. Zmiana paginacji wymaga ponownego odczytu stron i kontroli odsyłaczy. [Macierz rzeczywistych prób](AI_TOOL_TEST_MATRIX.md)
+
+Dla projektów 7B.3 odnotuj także typ rzeczywistej próby, składowe materiału, wersję renderera, aktualność zasad konta oraz wyniki kontrolnego uruchomienia. Zmiany czasu scen, formatu pliku, schematu danych lub wersji biblioteki uruchamiają odpowiedni test regresji. [Standard projektu](COURSE_PROJECT_STANDARD.md)

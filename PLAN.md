@@ -65,3 +65,7 @@ Opracować pięć kolejnych kursów AI, z osobnym odbiorem technicznym i archiwu
 ## Etap 7B.2
 
 Przygotować w kolejności SN-005, SN-006, SN-007, SN-008 i SN-012 oraz zachować oddzielne wersje i paczki. Odbiór obejmuje niezależne rachunki, realistyczne ćwiczenia, pliki biurowe, raport narzędzi, zrzuty Chromium i kontrolę 25 kursów. Prywatną recenzję zamykają odpowiednie osoby po próbach w zatwierdzonych produktach. [Raport i kryteria dalszej recenzji](docs/AI_STAGE_7B2.md)
+
+## Etap 7B.3
+
+Przygotowano SN-009, SN-010, SN-011, SN-013 i SN-014 jako prywatne szkice. Odbiór objął uruchamialne projekty, odtwarzanie, rzeczywiste dowody grafiki, zachowanie wersji i cen oraz audyt bezpieczeństwa. Piętnaście kursów AI i piętnaście Office czeka na niezależną recenzję w odpowiednich narzędziach. [Wyniki i ograniczenia](docs/AI_STAGE_7B3.md)

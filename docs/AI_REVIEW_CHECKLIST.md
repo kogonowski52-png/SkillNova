@@ -15,3 +15,5 @@
 Szkic przechodzi kontrolę publikacji w Studio przez odrębne role. Walidacja paczki i próby techniczne stanowią dowody do recenzji. [Przepływ weryfikacji](COURSE_PUBLICATION_WORKFLOW.md)
 
 W kursach biznesowych sprawdź również symulacje kosztowe, warunki ręcznej decyzji i dowody twierdzeń. Próby konkretnego dostawcy zapisuj oddzielnie od pracy na lokalnych wzorcach. [Checklista biznesowa](AI_BUSINESS_REVIEW_CHECKLIST.md) · [Macierz prób](AI_TOOL_TEST_MATRIX.md)
+
+Projekty kreatywne i programistyczne wymagają odtworzenia i niezależnej oceny obrazu, działania, danych oraz praw. [Checklista 7B.3](AI_CREATIVE_REVIEW_CHECKLIST.md) · [Bezpieczeństwo projektu](COURSE_PROJECT_SECURITY.md)

@@ -1,6 +1,6 @@
 # Plan produkcji 100 zapowiedzi Kursavio
 
-Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
+Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) · [Etap 7B.3](AI_STAGE_7B3.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
 
 ## SN-001 · ChatGPT od podstaw
 
@@ -156,6 +156,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 ## SN-009 · Tworzenie grafik za pomocą AI
 
+Wydanie 0.2.0 w prywatnym Studio. Dwa rzeczywiste użycia ImageGen, seria sześciu kadrów i zadanie odbioru grafiki. [Odbiór 7B.3](AI_STAGE_7B3.md)
+
 - Kategoria i poziom — Sztuczna inteligencja · Kreatywne AI · sredni. Slug `tworzenie-grafik-za-pomoca-ai`.
 - Cele — Opracuj opis stylu i kompozycji · Porównaj warianty oświetlenia i kadru · Sprawdź pochodzenie oraz prawa do użycia.
 - Program i zakres — 5 modułów, 20 lekcji, około 210 min z aktualnej zapowiedzi.
@@ -173,6 +175,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 ## SN-010 · Tworzenie materiałów wideo z AI
 
+Wydanie 0.2.0 w prywatnym Studio. Sześć MP4 i pięć storyboardów. Generatywne próby z konta dostawcy do osobnej recenzji. [Odbiór 7B.3](AI_STAGE_7B3.md)
+
 - Kategoria i poziom — Sztuczna inteligencja · Kreatywne AI · sredni. Slug `tworzenie-materialow-wideo-z-ai`.
 - Cele — Przygotuj storyboard z ujęciami · Dobierz ruch i spójność między kadrami · Zmontuj materiał z napisami i dźwiękiem.
 - Program i zakres — 5 modułów, 20 lekcji, około 240 min z aktualnej zapowiedzi.
@@ -189,6 +193,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Partia 1 — zalecana znajomość treści SN-001 „ChatGPT od podstaw”.
 
 ## SN-011 · Automatyzacja pracy z AI
+
+Wydanie 0.2.0 w prywatnym Studio. Potwierdzono trzy procedury lokalne i powtarzalność. Integratory zewnętrzne oczekują kontroli. [Odbiór 7B.3](AI_STAGE_7B3.md)
 
 - Kategoria i poziom — Sztuczna inteligencja · Automatyzacja · zaawansowany. Slug `automatyzacja-pracy-z-ai`.
 - Cele — Rozrysuj proces z wyjątkami · Zaplanuj przepływ i obsługę błędów · Przetestuj wyniki przy zmiennych danych.
@@ -226,6 +232,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 
 ## SN-013 · Tworzenie stron internetowych z AI
 
+Wydanie 0.2.0 w prywatnym Studio. Trzy funkcjonujące witryny i dziewięć tras. Aktywne źródła w odrębnym prywatnym ZIP. [Odbiór 7B.3](AI_STAGE_7B3.md)
+
 - Kategoria i poziom — Sztuczna inteligencja · Automatyzacja · sredni. Slug `tworzenie-stron-internetowych-z-ai`.
 - Cele — Przekładaj brief na strukturę strony · Weryfikuj semantykę i responsywność · Oceń prototyp pod kątem dostępności.
 - Program i zakres — 5 modułów, 20 lekcji, około 330 min z aktualnej zapowiedzi.
@@ -242,6 +250,8 @@ Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały 
 - Partia 1 — zalecana znajomość treści SN-015 „Bezpieczne korzystanie ze sztucznej inteligencji”.
 
 ## SN-014 · Tworzenie aplikacji z Codexem
+
+Wydanie 0.2.0 w prywatnym Studio. Trzy aplikacje, 105 kart, quizy i projekt. Zachowano brak certyfikatu. Aktywne źródła w oddzielnym prywatnym ZIP. [Odbiór 7B.3](AI_STAGE_7B3.md)
 
 - Kategoria i poziom — Sztuczna inteligencja · Automatyzacja · sredni. Slug `tworzenie-aplikacji-z-codexem`.
 - Cele — Przygotuj zadanie i kryteria odbioru · Przeglądaj różnice w kodzie · Uruchamiaj testy po każdej zmianie.
