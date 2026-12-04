@@ -205,7 +205,10 @@ export default async function Panel() {
           <h2>
             <ShoppingBag size={20} /> Zamówienia
           </h2>
-          <p>Nie masz jeszcze zamówień. Sprzedaż jest w przygotowaniu.</p>
+          <p>Sprawdź status płatności, zakupione produkty i dokumenty.</p>
+          <Link className="text-link" href="/panel/zamowienia">
+            Moje zamówienia
+          </Link>
         </section>
       </div>
     </AccountShell>

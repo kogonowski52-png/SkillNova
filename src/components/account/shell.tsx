@@ -27,7 +27,7 @@ const menu = [
   ["Postępy", "/panel#postepy", ChartNoAxesColumn],
   ["Egzaminy i wyniki", "/panel/egzaminy", ClipboardCheck],
   ["Certyfikaty", "/panel/certyfikaty", Award],
-  ["Zamówienia", "/panel#zamowienia", ShoppingBag],
+  ["Zamówienia", "/panel/zamowienia", ShoppingBag],
   ["Ustawienia konta", "/panel/ustawienia", Settings2],
   ["Zgłoszenia", "/panel/zgloszenia", CircleHelp],
 ] as const;

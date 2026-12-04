@@ -2,12 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Dashboard } from "@/components/admin/dashboard";
 import { Courses } from "@/components/admin/catalog";
-import {
-  Categories,
-  Offers,
-  Pricing,
-  Sales,
-} from "@/components/admin/commerce";
+import { Categories, Offers, Pricing } from "@/components/admin/commerce";
 import { Media } from "@/components/admin/media";
 import { Banks, Exams } from "@/components/admin/academy";
 import {
@@ -173,8 +168,6 @@ export default async function AdminSection({
     case "pakiety":
     case "sciezki":
       return <Offers kind={section} />;
-    case "sprzedaz":
-      return <Sales />;
     case "cms":
       return <Cms query={query} />;
     case "blog":

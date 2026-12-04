@@ -1,10 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Boxes,
-  CircleDollarSign,
-  ExternalLink,
-} from "lucide-react";
+import { ArrowUpRight, Boxes, CircleDollarSign } from "lucide-react";
 import { categories as originalCategories } from "@/data/categories";
 import { priceLabel } from "@/domain/course";
 import { adminHref } from "@/lib/admin/access";
@@ -488,38 +483,6 @@ export async function Offers({ kind }: { kind: "pakiety" | "sciezki" }) {
           )}
         </div>
       )}
-    </>
-  );
-}
-
-export async function Sales() {
-  await need("pricing");
-  return (
-    <>
-      <PageTitle
-        title="Sprzedaż"
-        kicker="Handel"
-        description="Zamówienia i płatności będą dostępne po wdrożeniu integracji operatora."
-      />
-      <Card
-        title="Przygotowanie do sprzedaży"
-        description="Konfiguracja oferty jest dostępna w katalogu, cenniku i pakietach."
-      >
-        <div className="adm-card-body adm-stack">
-          <div className="adm-inline">
-            <Badge status="planned">HotPay i Autopay · planowane</Badge>
-          </div>
-          <p>
-            Raporty finansowe, zamówienia, płatności, abonamenty i promocje
-            pojawią się po uruchomieniu właściwych funkcji sprzedaży.
-          </p>
-          <div>
-            <LinkButton href={adminHref("cennik")} secondary>
-              <ExternalLink size={16} /> Otwórz cennik
-            </LinkButton>
-          </div>
-        </div>
-      </Card>
     </>
   );
 }

@@ -1,0 +1,33 @@
+# Sprzedaż testowa Kursavio
+
+Etap 8A obejmuje jednorazowe zamówienia kursów i próbę syntetycznego pakietu. Ceny pochodzą z `products` i `prices`. Uprawnienia i zapisy do nauki wykorzystują istniejące `course_entitlements` oraz `enrollments`. Symulator nie obciąża rachunku. Bez jawnego trybu lokalnego aplikacja wyświetla wyłączony checkout.
+
+| Obszar | Trasy |
+| --- | --- |
+| Koszyk | `/koszyk`, `POST /api/koszyk` |
+| Zamówienie | `/zamowienie` |
+| Płatność testowa | `/platnosc-testowa/[id]`, `POST /api/platnosci/testowe` |
+| Panel kursanta | `/panel/zamowienia`, `/panel/zamowienia/[id]`, `/panel/zamowienia/[id]/potwierdzenie` |
+| Administracja | `/administracja/sprzedaz`, `/administracja/zamowienia`, `/administracja/zamowienia/[id]`, `/administracja/platnosci`, `POST /administracja/zamowienia/eksport` |
+
+Migracje `202612040002`–`202612040005` tworzą schemat, checkout, płatności i administrację. Piętnaście nowych tabel pozostaje w `app_private` z RLS. Aplikacja używa ograniczonych funkcji RPC. Katalog, recenzje, definicje produktów, materiały i wcześniejsze uprawnienia pozostają we własnych strukturach. [Baza danych](DATABASE.md)
+
+```mermaid
+sequenceDiagram
+  participant K as Kursant
+  participant A as Kursavio
+  participant P as PostgreSQL
+  participant S as Symulator
+  participant W as Worker
+  K->>A: Potwierdź koszyk i dokumenty
+  A->>P: Porównaj migawkę i utwórz zamówienie
+  P-->>K: Numer zamówienia
+  K->>S: Rozpocznij próbę płatności
+  S->>A: Podpisane powiadomienie
+  A->>P: Zapisz zdarzenie i stan finansowy
+  W->>P: Przyznaj dostęp i zaplanuj potwierdzenie
+  W->>W: Dostarcz wiadomości do lokalnego Mailpit
+  K->>A: Otwórz zamówienie i lekcję
+```
+
+[Checkout](CART_AND_CHECKOUT.md) · [Stany zamówienia](ORDER_LIFECYCLE.md) · [Bezpieczeństwo](ORDER_SECURITY.md) · [Uruchomienie lokalne](PAYMENT_SIMULATOR.md)

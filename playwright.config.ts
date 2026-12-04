@@ -25,6 +25,16 @@ export default defineConfig({
   projects: [
     { name: "functional", testMatch: "**/site.e2e.ts" },
     {
+      name: "commerce",
+      testMatch: "**/commerce.e2e.ts",
+      use: { trace: "off" },
+    },
+    {
+      name: "stage8a-screenshots",
+      testMatch: "**/stage8a.capture.ts",
+      use: { reducedMotion: "reduce", trace: "off" },
+    },
+    {
       name: "supabase",
       testMatch: [
         "**/supabase.e2e.ts",

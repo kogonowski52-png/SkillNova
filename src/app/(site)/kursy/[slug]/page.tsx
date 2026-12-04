@@ -11,6 +11,9 @@ import {
   FileText,
   Play,
 } from "lucide-react";
+import { AddProduct } from "@/components/commerce/cart";
+import { sellableProduct } from "@/lib/commerce/server";
+import { gross } from "@/lib/commerce/model";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CourseCard, CourseCover, coverSource } from "@/components/course-card";
 import { Accordion, SectionIntro } from "@/components/sections";
@@ -30,7 +33,9 @@ export async function generateMetadata({ params }: Props) {
     notFound();
   }
   return pageMeta(course.seo.title, course.seo.description, `/kursy/${slug}`, {
-    index: course.status === "published",
+    index:
+      course.status === "published" &&
+      !course.slug.startsWith("test-sprzedazy-"),
     image: coverSource(course.cover.art, course.cover.asset),
   });
 }
@@ -47,6 +52,8 @@ export default async function CoursePage({ params }: Props) {
   const published = live && course.access === "public_sample";
   const freeCourse = live && course.access === "account_free";
   const category = categoryById[course.category];
+  const product =
+    live && course.access === "paid" ? await sellableProduct(slug) : null;
   const related = publicCourses
     .filter((item) => item.category === course.category && item.slug !== slug)
     .slice(0, 4);
@@ -60,7 +67,9 @@ export default async function CoursePage({ params }: Props) {
             "Jak otworzyć kurs?",
             freeCourse
               ? "Zaloguj się i zapisz na kurs w panelu nauki."
-              : "Zaloguj się na konto z aktywnym dostępem. Sprzedaż kursów pozostaje wyłączona.",
+              : product
+                ? "W symulacji zamówienia dostęp pojawi się po potwierdzeniu płatności testowej."
+                : "Zaloguj się na konto z aktywnym dostępem. Sprzedaż kursów pozostaje wyłączona.",
           ],
           [
             "Jak uzyskam certyfikat?",
@@ -177,7 +186,9 @@ export default async function CoursePage({ params }: Props) {
                       <strong className="purchase-price">
                         {published || freeCourse
                           ? "Bezpłatnie"
-                          : priceLabel(course.price)}
+                          : product
+                            ? gross(product.amount)
+                            : priceLabel(course.price)}
                       </strong>
                     </div>
                     {published ? (
@@ -186,6 +197,8 @@ export default async function CoursePage({ params }: Props) {
                           <Play size={16} /> Otwórz lekcję
                         </Link>
                       </Button>
+                    ) : product ? (
+                      <AddProduct product={product} />
                     ) : live ? (
                       <Button asChild>
                         <Link href={`/nauka/${slug}`}>

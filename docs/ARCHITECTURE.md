@@ -41,3 +41,7 @@ Osobne trasy egzaminu renderują przypiętą projekcję migawek z PostgreSQL. In
 ## Centrum zarządzania
 
 Trasy administracji używają odrębnego AdminShell oraz wspólnych tabel, filtrów i formularzy. Server Actions używają sesji operatora. Warstwa SQL rozstrzyga dostęp i zatwierdza zmiany w istniejących tabelach domenowych. CMS publikuje wyłącznie ustrukturyzowane projekcje treści. Biblioteka edukacyjna używa prywatnego Storage oraz potwierdzania integralności pomiędzy zapisem obiektu i metadanych. [Narzędzia właściciela](ADMINISTRATION.md)
+
+## Sprzedaż Etapu 8A
+
+Checkout, zamówienie, próba, zdarzenie i realizacja mają odrębne granice. PostgreSQL odpowiada za skład i grosze z aktywnego katalogu, idempotencję i kontrolę współbieżności. Adapter uwierzytelnia i normalizuje zdarzenia. Worker przejmuje trwały stan realizacji oraz kolejkę poczty poza obsługą webhooka. Używa istniejącego mechanizmu uprawnień LMS. [Diagram procesu](COMMERCE.md)

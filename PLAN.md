@@ -77,3 +77,12 @@ Pięć prywatnych wydań graficznych ma własne projekty, podręczniki i materia
 ## Etap 7C.2
 
 Pięć nowych kursów w prywatnym Studio, osobna kontrola formatu paczek i powtórzenie importu. Stan 40 kursów obejmuje zakres niezależnego odbioru, zgodność ofert i plan zależności przyszłych pakietów. Kolejna praca nad sprzedażą ma opis techniczny w dokumentacji. [Raport Etapu 7C.2](docs/DESIGN_STAGE_7C2.md)
+
+
+## Etap 8A
+
+1. Wykorzystać istniejące produkty i ceny w koszyku gościa i konta. Zamknąć zmianę ceny, zawartości i dokumentów kluczem aktualnej propozycji.
+2. Oddzielić zamówienie, próbę, zweryfikowane zdarzenia i realizację. Przyznawać kursy z migawki za pomocą istniejących uprawnień LMS.
+3. Uruchomić symulator, kolejkę Mailpit i syntetyczne produkty wyłącznie w lokalnym środowisku testowym.
+4. Przygotować historię, dokumenty, obsługę zamówień, raport, bezpieczny CSV i widok gotowości kursów.
+5. Zweryfikować bezpieczeństwo, odtworzenie po awarii, migracje, obraz Docker i widoki Chromium. Zachować prywatne szkice i archiwa.

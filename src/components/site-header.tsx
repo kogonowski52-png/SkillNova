@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  ChevronDown,
-  Heart,
-  ShoppingBag,
-} from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Heart } from "lucide-react";
 import { platformSettings } from "@/lib/website";
 import { getCatalog } from "@/lib/catalog";
 import { getAccount } from "@/lib/auth/session";
@@ -14,6 +8,7 @@ import { signOut } from "@/lib/auth/actions";
 import { normalize } from "@/domain/text";
 import { Brand } from "./brand";
 import { CategoryIcon, categoryStyle } from "./category-visual";
+import { CartHeader } from "./commerce/cart";
 import { MenuDisclosure } from "./menus";
 import { HeaderSearch } from "./search";
 import { Button } from "./ui/button";
@@ -41,6 +36,7 @@ export async function SiteHeader() {
     <>
       <Link href="/panel">Pulpit</Link>
       <Link href="/panel/kursy">Moje kursy</Link>
+      <Link href="/panel/zamowienia">Moje zamówienia</Link>
       <Link href="/ulubione">Ulubione</Link>
       <Link href="/panel/ustawienia">Ustawienia konta</Link>
       {account && can(account.role, "desk") && (
@@ -60,13 +56,7 @@ export async function SiteHeader() {
         <Brand name={settings.brand.name} logo={settings.brand.logo} />
         <HeaderSearch items={searchItems} />
         <div className="header-user">
-          <Link
-            className="icon-button"
-            href="/akademia#zakupy"
-            aria-label="Koszyk — zapowiedź"
-          >
-            <ShoppingBag size={21} />
-          </Link>
+          <CartHeader />
           <Link
             className="icon-button"
             href="/ulubione"
@@ -98,6 +88,9 @@ export async function SiteHeader() {
             </>
           )}
         </div>
+        <div className="header-shopping-mobile">
+          <CartHeader />
+        </div>
         <MenuDisclosure mobile>
           <nav aria-label="Nawigacja mobilna">
             {navigation.map(([label, href]) => (
@@ -106,7 +99,7 @@ export async function SiteHeader() {
               </Link>
             ))}
             <Link href="/#kategorie">Kategorie</Link>
-            <Link href="/akademia#zakupy">Koszyk</Link>
+            <Link href="/koszyk">Koszyk</Link>
             {account ? (
               accountLinks
             ) : (

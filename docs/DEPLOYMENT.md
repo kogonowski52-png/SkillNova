@@ -53,3 +53,7 @@ Zastosuj migracje Etapu 4 przed aktualizacją obrazu i skonfiguruj prywatny Stor
 ## Administracja Etapu 5
 
 Zastosuj migracje `202612030009`–`202612030015` przed przełączeniem aplikacji. Właściciel musi potwierdzić TOTP dla krytycznych operacji. Skonfiguruj atestację biblioteki i limit reverse proxy przed włączeniem przesyłania plików. Ustaw `KURSAVIO_RELEASE` na identyfikator publikowanego wydania. Weryfikuj TLS, wysyłkę poczty i kopie zapasowe przez właściwe narzędzia dostawcy. Produkcyjne operacje wydawania certyfikatów wymagają zatwierdzonego wystawcy, adresu weryfikacji i serwerowego klucza z Etapu 4. [Biblioteka](MEDIA_LIBRARY.md) · [Uprawnienia](ADMIN_PERMISSIONS.md)
+
+## Sprzedaż Etapu 8A
+
+Zastosuj migracje `202612040002`–`202612040005`. Produkcyjny runtime ma domyślne `KURSAVIO_SALES_MODE=off`. Instalacja fixture, sygnowanie lokalnego webhooka i przetwarzanie testowe wymagają środowiska izolowanego, odrębnych kluczy oraz loopback Auth, Supabase i Mailpit. Worker kolejki uruchamia się jako oddzielny proces `npm run commerce:worker`. [Konfiguracja testowa](PAYMENT_SIMULATOR.md) · [Warunki uruchomienia sprzedaży](SALES_LAUNCH_CHECKLIST.md)

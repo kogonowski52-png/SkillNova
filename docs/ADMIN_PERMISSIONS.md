@@ -17,3 +17,12 @@ Macierz po stronie aplikacji znajduje się w `src/lib/admin/access.ts`. W Postgr
 Krytyczne operacje sprawdzają w JWT podpisanym przez Supabase Auth poziom `aal2`. Kod TOTP jest weryfikowany przez Supabase. Główna macierz działa również po zmianie roli w tej samej sesji, ponieważ serwer odczytuje rolę z bazy. Użytkownik nie może zmienić swojej roli ani zawiesić samego siebie. Roli właściciela nie można zawiesić. Odebranie roli drugiemu właścicielowi wymaga pozostającego aktywnego właściciela jako operatora. Pierwsze nadanie uprawnień jest oddzielną operacją SQL z audytem.
 
 Uprawnienie do recenzji eksperckiej nadaje właściciel konta innej, kwalifikowanej osobie po sprawdzeniu kompetencji i zapisaniu uzasadnienia. Uprawnienie dotyczy administratorów i właścicieli. Recenzent zatwierdzający kurs musi być inną osobą niż ta, która przekazała go do recenzji. Sama zmiana roli nie zatwierdza kursów ani dokumentów.
+
+| Uprawnienie sprzedaży | Kursant | Redaktor | Obsługa | Administrator | Właściciel |
+| --- | --- | --- | --- | --- | --- |
+| Własne zamówienia | Tak | Tak | Tak | Tak | Tak |
+| `sales_support` · lista i ograniczone szczegóły | — | — | Tak | Tak | Tak |
+| `sales_ops` · pełne szczegóły, raport i gotowość | — | — | — | Tak | Tak |
+| Eksport CSV i ponowienie realizacji | — | — | — | AAL2 i audyt | AAL2 i audyt |
+
+Zarządzanie krytycznymi ustawieniami pozostaje uprawnieniem właściciela. Etap 8A nie udostępnia przełącznika sprzedaży produkcyjnej. [Szczegóły projekcji](SALES_ADMINISTRATION.md)

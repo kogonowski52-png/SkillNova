@@ -15,7 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/blog",
     "/akademia",
     ...articles.map((article) => `/blog/${article.slug}`),
-    ...publishedCourses.map((course) => `/kursy/${course.slug}`),
+    ...publishedCourses
+      .filter((course) => !course.slug.startsWith("test-sprzedazy-"))
+      .map((course) => `/kursy/${course.slug}`),
   ];
   const overrides = await Promise.all(paths.map((path) => getSeo(path)));
   return paths.flatMap((path, index) =>

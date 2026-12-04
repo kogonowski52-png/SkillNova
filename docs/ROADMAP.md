@@ -7,7 +7,7 @@
 5. Rozbudowany panel administracyjny.
 6. System tworzenia, edycji i masowego importowania kursów.
 7. Przygotowanie 100 pełnowartościowych kursów wraz z materiałami edukacyjnymi.
-8. Koszyk, płatności BLIK, szybkie przelewy, karty, faktury i zamówienia.
+8. Etap 8A obejmuje koszyk, zamówienia i płatności testowe. Etap 8B obejmuje przyszłą integrację operatora i rozliczenia.
 9. Pakiety, ścieżki zawodowe i abonamenty.
 10. Newsletter, promocje, program poleceń i narzędzia marketingowe.
 11. SEO, blog, analityka i optymalizacja konwersji.
@@ -40,3 +40,8 @@ Partia 7B.3 domyka produkcję piętnastu prywatnych kursów AI. Wykonano projekt
 Partia 7C.1 dodaje pięć prywatnych szkiców z Canvy, Photoshopa, Figmy i projektowania logo. W lokalnym Studio dostępna jest odrębna recenzja paczek projektowych. Łącznie przygotowano 35 kursów. Przed decyzją o sprzedaży pierwszych 30 wykonaj próby w aplikacjach docelowych, sprawdź prawa, ofertę, nagrania i banki. Kolejny etap produkcji wymaga odrębnej decyzji. [Odbiór 7C.1](DESIGN_STAGE_7C1.md) · [Macierz braków](LAUNCH_READINESS_FIRST_30.md)
 
 Partia 7C.2 domyka dziesięć prywatnych kursów graficznych. Łącznie przygotowano 40 kursów. Odbiór obejmuje materiał, stan uprawnień, narzędzia, fizyczne próby i dopasowanie oferty. Plan Etapu 8 analizuje sprzedaż i operatorów bez zmian wdrożeniowych. [Raport 7C.2](DESIGN_STAGE_7C2.md) · [Gotowość 40 kursów](LAUNCH_READINESS_FIRST_40.md) · [Plan Etapu 8](PAYMENTS_STAGE_8_PLAN.md)
+
+
+## Sprzedaż i płatności
+
+Etap 8A wprowadza lokalnie zweryfikowany checkout, symulator płatności, automatyczny dostęp do syntetycznych produktów, historię klienta i raportowanie. Produkcja pozostaje wyłączona. Etap 8B wymaga wyboru operatora, potwierdzenia warunków działalności nierejestrowanej oraz odrębnego odbioru prawnego i rozliczeniowego. [Etap 8A](COMMERCE.md) · [Plan 8B](PAYMENTS_STAGE_8B_PLAN.md)

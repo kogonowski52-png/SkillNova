@@ -32,3 +32,7 @@ Wszystkie adresy w tabeli zaczynają się od `/administracja`.
 | System                 | `/dokumenty`, `/ustawienia`, `/audyt`, `/system`, `/mfa`                                                                                              |
 
 Kursant otwiera własne sprawy w `/panel/zgloszenia`. Opublikowane dodatkowe dokumenty są dostępne pod `/informacje/[slug]`. Pobieranie i przesyłanie plików używa odrębnych kontrolowanych tras pod `/administracja/materialy` i `/administracja/certyfikaty`.
+
+## Handel Etapu 8A
+
+Pulpit `/administracja/sprzedaz`, rejestr `/administracja/zamowienia` oraz `/administracja/platnosci` odczytują syntetyczne dane testowe. Pulpit gotowości pokazuje trzy pierwsze produkty do niezależnego odbioru. Eksport i ponowienie realizacji wymagają MFA i zapisują audyt. [Instrukcja sprzedaży](SALES_ADMINISTRATION.md)

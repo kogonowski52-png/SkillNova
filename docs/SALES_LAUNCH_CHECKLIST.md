@@ -1,0 +1,14 @@
+# Warunki uruchomienia sprzedaży
+
+Bieżące wydanie dopuszcza wyłącznie symulator na loopback z odrębnymi kluczami i testową konfiguracją bazy. Produkcyjna flaga środowiskowa ani parametr przychodzącego żądania nie uruchomi produkcyjnej sprzedaży. Następna implementacja musi bramkować uruchomienie łącznie po stronie aplikacji, bazy i konfiguracji operatora.
+
+- [ ] Właściciel zatwierdził uruchomienie po zaliczeniu prób sandbox i akceptacji ryzyk.
+- [ ] Operator potwierdził działalność nierejestrowaną i zakończył weryfikację sprzedawcy.
+- [ ] Dane sprzedawcy, warunki kursu, treść zgód oraz obowiązki informacyjne są zatwierdzone prawnie.
+- [ ] Potwierdzenie na trwałym nośniku, obsługa odstąpienia, reklamacji, zwrotów i rozliczeń przeszły odbiór.
+- [ ] Wybrane kursy mają niezależną recenzję treści i licencji, publikację, obowiązującą cenę i aktywny produkt.
+- [ ] Materiały, LMS, projekty, warunki certyfikacji i informacja o czasie dostępu zgadzają się z ofertą.
+- [ ] TLS, domena, poczta, sekrety, monitoring, limity, RLS i odzyskanie po awarii zweryfikowano w odrębnym wdrożeniu.
+- [ ] Dostęp do rozliczeń, eksport, retencja, pseudonimizacja i audyt mają zatwierdzone procedury.
+
+[Plan 8B](PAYMENTS_STAGE_8B_PLAN.md) · [Gotowość produktów](LAUNCH_READINESS_FIRST_40.md)

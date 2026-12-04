@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 8A · lokalna sprzedaż testowa · 4 grudnia 2026
+
+Koszyk gościa i konta, checkout z migawką ceny i warunków, osobne próby płatności, podpisany webhook i worker działają na izolowanych danych. Potwierdzony zakup nadaje kurs przez istniejący mechanizm LMS. Panel klienta pokazuje historię i dokumenty, a administracja rejestr sprzedaży, raporty i gotowość trzech pierwszych kandydatów. Eksport CSV i ponowienie realizacji wykorzystują MFA oraz audyt. [Raport odbioru](docs/COMMERCE_STAGE_8A_REPORT.md) · [Galeria 24 zrzutów](docs/screenshots/stage-8a/README.md)
+
+Zaliczone zostały ESLint, TypeScript, build, 94 testy jednostkowe, 12 testów publicznych w Chromium, 28 scenariuszy PostgreSQL/Supabase i 9 scenariuszy sprzedaży w Chromium z usługami lokalnymi. Kontrola obrazu Docker, czystej instalacji, aktualizacji bazy oraz audyt zależności zakończyły się poprawnie. Porównano 40 publicznych zapowiedzi i prywatnych wersji z katalogiem bazowym i manifestem Etapu 7C.2. Zweryfikowano sumy ośmiu archiwów. Sprzedaż produkcyjna i podłączenie operatora pozostają odrębnymi decyzjami. [Warunki uruchomienia](docs/SALES_LAUNCH_CHECKLIST.md)
+
 ## Etap 7C.2 · kampanie, systemy marki, fotografia, montaż i e-booki · 4 grudnia 2026
 
 Pięć kursów SN-036–SN-040 w wydaniu 0.2.0 trafiło do lokalnego Studia jako prywatne szkice po walidacji, dry run i imporcie z MFA. Partia obejmuje 152 lekcje, 15 projektów oraz 17 filmów. Ukończono produkcję techniczną całej dziesiątki graficznej i 40 ze 100 kursów. Siedem poprzednich archiwów zachowano z potwierdzonymi sumami. Próby fizyczne, prawa, aplikacje docelowe i niezależna recenzja pozostają do wykonania. [Raport partii](docs/DESIGN_STAGE_7C2.md) · [Kategoria graficzna](docs/DESIGN_CATEGORY_REPORT.md) · [Gotowość 40 kursów](docs/LAUNCH_READINESS_FIRST_40.md)

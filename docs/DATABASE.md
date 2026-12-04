@@ -17,7 +17,7 @@ Identyfikatory `SN-xxx` i slugi są stabilne. Klucz kursu i wersji powiązano z 
 
 Planowane szkolenia podstawowe kosztują 29,99 zł, średniozaawansowane 39,99 zł, a zaawansowane 49,99–59,99 zł zależnie od czasu. Minikurs może później użyć przedziału 14,99–19,99 zł. Osiem wcześniejszych zer zostało usuniętych z danych. Bezpłatna jest publiczna lekcja próbna. Produkty pozostają wyłączone, a czasy Premium to 30 i 365 dni.
 
-Funkcja wewnętrzna `grant_course_access` obsługuje nadanie dostępu z jednoznacznym źródłem i identyfikatorem zdarzenia. W przyszłości zweryfikowany webhook płatności może skorzystać z tej funkcji transakcyjnie. Abonament i ręczne nadanie nie wymagają zmiany klucza kursu.
+Funkcja wewnętrzna `grant_course_access` obsługuje nadanie dostępu z jednoznacznym źródłem i identyfikatorem zdarzenia. Zweryfikowana płatność testowa korzysta z tej funkcji transakcyjnie podczas realizacji. Abonament i ręczne nadanie nie wymagają zmiany klucza kursu.
 
 Dziennik `admin_audit` odczytuje właściciel bazy przez połączenie administracyjne. Operacja nadania tej samej roli lub tego samego dostępu zapisana ponownie jako identyczne żądanie nie duplikuje wpisu w audycie.
 
@@ -32,3 +32,7 @@ Trzy migracje Etapu 4 dodają prywatne banki, wydania pytań, pule egzaminów, m
 ## Administracja Etapu 5
 
 Nowe struktury prywatne obejmują recenzje wersji, kwalifikacje recenzentów, zawieszenia, biblioteki i rezerwacje plików, sprawy klientów, wiadomości, ustawienia oraz edycje treści i przekierowania. Widoczność katalogu nadal wynika z tabel kursów. Kursy archiwizowane zachowują uprawnienia. Istniejące tabele kursów, cen, użytkowników, egzaminów, certyfikatów i audytu pozostają podstawą operacji. RLS oraz statyczne projekcje RPC ograniczają dane do przypisanej roli. [Bezpieczeństwo administracji](ADMIN_SECURITY.md)
+
+## Sprzedaż Etapu 8A
+
+Migracje `202612040002`–`202612040005` dodają prywatne `carts`, `cart_items`, `orders`, `order_items`, `order_item_courses`, `payment_attempts`, `payment_events`, `fulfillment_events`, `order_status_history`, `order_legal_acceptances` i `notification_outbox`. `commerce_test_config`, `commerce_test_products`, `commerce_documents` i `commerce_rate` obsługują konfigurację, dokumenty i limity. Żadna migracja nie instaluje sekretu, nie aktywuje oferty ani nie zmienia kursu handlowego. [Cykl i integralność](ORDER_LIFECYCLE.md)

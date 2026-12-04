@@ -25,3 +25,7 @@ Zod sprawdza typ i strukturę bloków. Tekst renderuje React, kod i formuły są
 ## Etap 4
 
 RLS i prywatny schemat chronią banki oraz klucze odpowiedzi. Otwarte podejścia i odpowiedzi należą do jednego konta. Próby zapisu oraz końcowa ocena używają tej samej blokady. Dokument dostępny jest właścicielowi przez osobny prywatny bucket. Publiczny QR zawiera wyłącznie losowy identyfikator dokumentu. [Bezpieczeństwo oceniania](EXAM_SECURITY.md) · [Prywatność certyfikatów](CERTIFICATES.md)
+
+## Sprzedaż Etapu 8A
+
+Testowe płatności nie korzystają z klucza service role. Webhook sprawdza HMAC na niezmienionych bajtach, a przyjęcie zdarzenia porównuje sesję, środowisko, kwotę i walutę z wierszem próby oraz zamówienia. Sprzedaż jest domyślnie wyłączona, a baza ogranicza nadania symulowane do syntetycznych kursów. [Zabezpieczenia](ORDER_SECURITY.md)

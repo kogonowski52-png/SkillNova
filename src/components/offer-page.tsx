@@ -8,6 +8,9 @@ import {
   Layers3,
   LockKeyhole,
 } from "lucide-react";
+import { AddProduct } from "@/components/commerce/cart";
+import { sellableProduct } from "@/lib/commerce/server";
+import { gross } from "@/lib/commerce/model";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { categoryStyle } from "@/components/category-visual";
 import { CourseCard, CourseCover, coverSource } from "@/components/course-card";
@@ -59,6 +62,7 @@ export async function OfferPage({
   );
   if (!categoryById[offer.category]) notFound();
   const isPath = type === "sciezki";
+  const product = !isPath ? await sellableProduct(slug) : null;
   return (
     <>
       <section
@@ -114,21 +118,35 @@ export async function OfferPage({
                     art={offer.art}
                     priority
                   />
-                  <span className="course-status">W przygotowaniu</span>
+                  <span className="course-status">
+                    {product ? "Pakiet testowy" : "W przygotowaniu"}
+                  </span>
                 </div>
                 <div className="course-purchase-info">
                   <div className="course-purchase-price">
                     <div>
-                      <span className="eyebrow">Planowana cena zestawu</span>
+                      <span className="eyebrow">
+                        {product
+                          ? "Cena zestawu w teście"
+                          : "Planowana cena zestawu"}
+                      </span>
                       <strong className="purchase-price">
-                        {priceLabel(offer.price)}
+                        {product
+                          ? gross(product.amount)
+                          : priceLabel(offer.price)}
                       </strong>
                     </div>
-                    <Button disabled>
-                      <LockKeyhole size={16} /> Zakup niedostępny
-                    </Button>
+                    {product ? (
+                      <AddProduct product={product} />
+                    ) : (
+                      <Button disabled>
+                        <LockKeyhole size={16} /> Zakup niedostępny
+                      </Button>
+                    )}
                   </div>
-                  <h2>Co przewiduje cena?</h2>
+                  <h2>
+                    {product ? "Co obejmuje cena?" : "Co przewiduje cena?"}
+                  </h2>
                   <ul className="purchase-facts">
                     <li>
                       <Check size={15} />

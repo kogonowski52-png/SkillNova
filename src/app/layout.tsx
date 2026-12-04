@@ -7,6 +7,7 @@ import "./globals.css";
 import "./experience.css";
 import "./account.css";
 import "./assessment.css";
+import "./commerce.css";
 
 export const dynamic = "force-dynamic";
 

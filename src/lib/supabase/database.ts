@@ -73,6 +73,35 @@ export type Database = {
     };
     Views: Empty;
     Functions: {
+      commerce_catalog: Rpc<
+        { entries?: unknown; course_slug?: string },
+        unknown
+      >;
+      commerce_cart: Rpc<
+        { operation: string; payload?: Record<string, unknown> },
+        unknown
+      >;
+      commerce_customer: Rpc<
+        { section: string; target?: string; page_no?: number },
+        unknown
+      >;
+      commerce_payment: Rpc<
+        {
+          operation: string;
+          target: string;
+          request_key?: string;
+          selected_method?: string;
+        },
+        unknown
+      >;
+      commerce_machine: Rpc<
+        { operation: string; raw: string; issued: number; signature: string },
+        unknown
+      >;
+      commerce_admin: Rpc<
+        { section: string; filters?: Record<string, unknown>; target?: string },
+        unknown
+      >;
       studio_production_categories: Rpc<Record<string, never>, unknown>;
       studio_move_lesson: Rpc<
         {

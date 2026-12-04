@@ -2,6 +2,7 @@
 
 import { platformSettings } from "@/lib/website";
 import { redirect } from "next/navigation";
+import { syncGuestCart } from "@/lib/commerce/server";
 import { z } from "zod";
 import { authDatabase } from "@/lib/supabase/server";
 import { authCanRun, authOrigin, isLocalAuth } from "@/lib/supabase/config";
@@ -118,6 +119,7 @@ export async function signIn(
     return { error: "Adres e-mail lub hasło są nieprawidłowe." };
   }
   await clearRecovery();
+  await syncGuestCart(db);
   redirect(safeReturnPath(form.get("next")));
 }
 
@@ -182,7 +184,10 @@ export async function confirmEmail(
     if (data.session) await db.auth.signOut({ scope: "local" });
     return { error: serviceError };
   }
-  if (data.session) redirect("/panel");
+  if (data.session) {
+    await syncGuestCart(db);
+    redirect("/panel");
+  }
   return {
     message:
       "Potwierdzenie zapisane. Jeśli to zmiana adresu, sprawdź również drugą skrzynkę.",
