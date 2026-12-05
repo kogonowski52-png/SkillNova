@@ -1,3 +1,5 @@
+import { MarketingBanner } from "@/components/marketing/banner";
+import { Signup } from "@/components/marketing/public";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -366,6 +368,12 @@ export default async function CoursePage({ params }: Props) {
           </div>
         </div>
       </section>
+      {course.status === "coming_soon" && (
+        <div className="container marketing-narrow">
+          <Signup course={course.id} />
+        </div>
+      )}
+      <MarketingBanner place="course" />
     </>
   );
 }

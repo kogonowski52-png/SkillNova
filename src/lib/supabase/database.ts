@@ -74,6 +74,13 @@ export type Database = {
     };
     Views: Empty;
     Functions: {
+      marketing_public: Rpc<{ place: string; target?: string }, unknown>;
+      marketing_admin_read: Rpc<
+        { section: string; page_no?: number; target?: string },
+        unknown
+      >;
+      marketing_admin_write: Rpc<{ operation: string; data?: object }, unknown>;
+      marketing_customer: Rpc<{ operation: string; payload?: object }, unknown>;
       offer_admin_list: Rpc<
         {
           section: string;

@@ -50,3 +50,7 @@ Migracje `202612040010`–`202612040014` dodają prywatne rejestry refundacji, s
 ## Etap 9
 
 Siedem migracji Etapu 9 dodaje pięć prywatnych tabel z RLS. Są to `offer_versions`, `offer_version_courses`, `premium_periods`, `path_completions` i `path_project_reviews`. Istniejące wiersze dostępów otrzymują opcjonalny początek. Migawki i warunki uczenia pozostają przy pozycjach istniejących zamówień. [Wersjonowanie](OFFER_VERSIONING.md)
+
+## Migracje marketingowe
+
+Migracje `202612040022`–`202612040027` dodają 14 tabel prywatnych z RLS. Zapis celu kampanii i jego wersji jest odrębny od zgód operacyjnych. Koszyk przechowuje kod testowy, zamówienie migawkę atrybucji, a pozycja cenę przed rabatem obok kwoty rzeczywiście zapłaconej. Publiczne odczyty marketingu ograniczają się do jawnych projekcji. [Model rabatów](DISCOUNT_CODES.md) · [Procedury i RLS](MARKETING_SECURITY.md)

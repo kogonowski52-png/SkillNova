@@ -112,4 +112,8 @@ Pięć nowych kursów w prywatnym Studio, osobna kontrola formatu paczek i powt�
 
 ## Etap 9
 
-Zakres odbioru opisuje [raport Etapu 9](docs/PACKAGES_STAGE_9_REPORT.md). Właściciel zatwierdza oferty, warunki dostępu i zasady publikacji przed uruchomieniem sprzedaży. Marketing pozostaje w [planie Etapu 10](docs/MARKETING_STAGE_10_PLAN.md).
+Zakres odbioru opisuje [raport Etapu 9](docs/PACKAGES_STAGE_9_REPORT.md). Właściciel zatwierdza oferty, warunki dostępu i zasady publikacji przed uruchomieniem sprzedaży. Odbiór marketingu opisano w [raporcie Etapu 10](docs/MARKETING_STAGE_10_REPORT.md).
+
+## Etap 10
+
+Zrealizowano odseparowany zakres marketingu i sprawdzono jego powiązania z istniejącymi zamówieniami. Przed produkcją obowiązują odbiór prawny i decyzja właściciela, konfiguracja dostawcy poczty, weryfikacja domeny i gotowość promowanych kursów. Etap 11 jest na etapie dokumentacji. [Bramki uruchomienia](docs/MARKETING_LAUNCH_CHECKLIST.md) · [Plan Etapu 11](docs/SEO_STAGE_11_PLAN.md)

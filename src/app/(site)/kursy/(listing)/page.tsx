@@ -1,3 +1,4 @@
+import { MarketingBanner } from "@/components/marketing/banner";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, SearchX, X } from "lucide-react";
 import { Breadcrumb } from "@/components/breadcrumb";
@@ -184,6 +185,7 @@ export default async function Catalog({
           )}
         </div>
       </section>
+      <MarketingBanner place="catalog" />
     </>
   );
 }

@@ -74,6 +74,7 @@ export const menu = [
       ["pakiety", "Pakiety", "pricing", "box"],
       ["sciezki", "Ścieżki zawodowe", "pricing", "route"],
       ["premium", "Kursavio Premium", "pricing", "box"],
+      ["marketing", "Marketing", "website", "website"],
       ["sprzedaz", "Sprzedaż", "sales_ops", "cart"],
       ["finanse", "Finanse", "sales_ops", "chart"],
       ["zwroty", "Zwroty", "sales_ops", "price"],

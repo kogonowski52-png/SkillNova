@@ -1,5 +1,11 @@
 # Postęp projektu
 
+## Etap 10 · marketing w środowisku testowym · 5 grudnia 2026
+
+Newsletter z potwierdzeniem zapisu, preferencje, kampanie i kolejka Mailpit, automatyzacje, polecenia, rabaty w istniejącym checkout, historia cen, strony docelowe i raporty korzystają z lokalnego PostgreSQL i Supabase. Przygotowano 39 zrzutów Chromium, 14 szablonów e-mail w dwóch formatach i 15 kreacji. Publiczne strony pokazują zapowiedzi. Produkcja, płatności, wysyłka zewnętrzna i reklamy pozostają wyłączone. [Raport odbioru](docs/MARKETING_STAGE_10_REPORT.md) · [Galeria](docs/screenshots/stage-10/README.md) · [Plan Etapu 11](docs/SEO_STAGE_11_PLAN.md)
+
+Zaliczone zostały ESLint, TypeScript, build, 137 testów jednostkowych i 84 scenariusze Playwright. Sprawdzono czystą i aktualizowaną bazę oraz integralność ośmiu archiwów i 40 prywatnych szkiców.
+
 ## Etap 9 · pakiety, ścieżki i Premium · 5 grudnia 2026
 
 Wspólny checkout zapisuje wersje pakietów, ścieżek i zakres Premium. Izolowane zamówienia obsługują 30 i 365 dni, zakup kolejnego okresu, wygaśnięcie oraz zwrot konkretnego okresu. Panel kursanta korzysta z postępu LMS, a syntetyczna ścieżka wydaje certyfikat w dotychczasowym systemie. Dodano wersjonowanie ofert, raporty i osiem prywatnych propozycji pakietów. [Raport Etapu 9](docs/PACKAGES_STAGE_9_REPORT.md) · [Cennik i składy](docs/PACKAGES_PRICING_PROPOSALS.md)

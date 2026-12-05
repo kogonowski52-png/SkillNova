@@ -1,0 +1,331 @@
+.marketing-masthead {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 86% 30%, #50397d, transparent 58%), #211830;
+  overflow: hidden;
+}
+.marketing-masthead-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(1.3rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 7vw, 6.2rem);
+}
+.marketing-masthead h1 {
+  font-size: clamp(2.6rem, 6.8vw, 5.6rem);
+  line-height: 0.97;
+  letter-spacing: -0.065em;
+  margin: 0.8rem 0 1.15rem;
+}
+.marketing-masthead p {
+  color: #eee3fc;
+  max-width: 42ch;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  margin-block: 0.9rem 1.6rem;
+}
+.marketing-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.marketing-light-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.6rem;
+  color: #2b2040;
+  background: #ffd2bc;
+  padding: 0.75rem 1rem;
+  font-weight: 850;
+}
+.marketing-light-button:hover {
+  background: #fff1e9;
+}
+.marketing-letter {
+  transform: rotate(3deg);
+  background: #fff8ee;
+  color: #30234b;
+  border: 1px solid #fff;
+  padding: clamp(1rem, 4vw, 2.4rem);
+  border-radius: 1rem;
+  box-shadow: 0 12px 42px #211230b3;
+}
+.marketing-letter strong {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2.8rem);
+  line-height: 1.12;
+  margin: 0.7rem 0 1rem;
+}
+.marketing-letter > div {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding-top: 0.35rem;
+}
+.marketing-narrow {
+  max-width: 55rem;
+}
+.marketing-signup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #b7a5da;
+  border-radius: 1rem;
+  background: color-mix(in srgb, #9a75cf 10%, transparent);
+  margin-block: 1.2rem;
+}
+.marketing-signup h2 {
+  margin: 0.1rem 0 0.45rem;
+}
+.marketing-signup-compact {
+  padding: 0.85rem;
+  margin-block: 0;
+  border-color: #a6a0c780;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+.marketing-signup-compact h2 {
+  font-size: 1.1rem;
+}
+.marketing-form {
+  display: grid;
+  gap: 0.65rem;
+}
+.marketing-form > label:not(.marketing-check) {
+  display: grid;
+  gap: 0.32rem;
+  font-weight: 750;
+}
+.marketing-form p {
+  margin: 0.18rem 0;
+  font-size: 0.86rem;
+}
+.marketing-form
+  :is(input:not([type="checkbox"], [type="hidden"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--adm-line, #9183a8);
+  padding: 0.55rem 0.65rem;
+  min-height: 2.55rem;
+  color: var(--adm-text, #211830);
+  background: var(--adm-surface, #fff);
+  font: inherit;
+}
+.marketing-form textarea {
+  resize: vertical;
+}
+.marketing-form button {
+  justify-self: start;
+}
+.marketing-form .marketing-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.marketing-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.marketing-check input {
+  flex: 0 0 auto;
+  margin-top: 0.4em;
+  accent-color: #5940c9;
+}
+.marketing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.marketing-stack {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.marketing-card {
+  border: 1px solid var(--adm-line, #ded5ea);
+  border-radius: 0.85rem;
+  padding: clamp(0.85rem, 2vw, 1.5rem);
+  background: var(--adm-surface, var(--surface, #fff));
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.marketing-card :is(h1, h2, h3, p) {
+  margin-top: 0.3rem;
+}
+.marketing-notice {
+  border-left: 4px solid #6b50c6;
+  padding: 0.65rem 1rem;
+  background: color-mix(in srgb, #8769c8 12%, transparent);
+}
+.marketing-preference {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.marketing-preference p {
+  margin: 0;
+}
+.marketing-page-image {
+  position: relative;
+  height: auto;
+  aspect-ratio: 1.5;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 15px 35px #0f0927a3;
+}
+.marketing-page-image .course-cover {
+  height: 100%;
+}
+.marketing-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.4rem 0.8rem;
+  padding: 1rem;
+  margin: 1rem auto;
+}
+.marketing-banner > img {
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+.marketing-banner > :not(img) {
+  grid-column: 2;
+}
+.marketing-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.65rem;
+}
+.marketing-fields > label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 750;
+}
+.marketing-fields > label > input,
+.marketing-fields > label > select {
+  width: 100%;
+  min-width: 0;
+}
+.marketing-admin-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.marketing-admin-links .adm-button[aria-current="page"] {
+  background: var(--adm-accent);
+  color: var(--adm-accent-fg);
+}
+.marketing-admin-row {
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--adm-line, #ded5ea);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  overflow-wrap: anywhere;
+}
+.marketing-admin-row :is(p, h3) {
+  margin: 0.16rem 0;
+}
+.marketing-admin-row form {
+  margin-top: 0.4rem;
+}
+.marketing-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+.marketing-metrics div {
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--adm-soft, #f1ebfe);
+}
+.marketing-metrics dd {
+  margin: 0;
+  font-weight: 850;
+  font-size: 1.1rem;
+}
+.marketing-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.marketing-editor preview {
+  min-width: 0;
+}
+.marketing-editor iframe {
+  display: block;
+  max-width: 100%;
+  height: 520px;
+  border: 1px solid var(--adm-line, #ded5ea);
+  border-radius: 0.7rem;
+  background: white;
+}
+.marketing-block {
+  padding: 0.6rem;
+  border: 1px solid var(--adm-line, #ded5ea);
+  border-radius: 0.55rem;
+}
+.marketing-block-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.marketing-block-toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+@media (max-width: 720px) {
+  .marketing-masthead-grid,
+  .marketing-grid,
+  .marketing-editor {
+    grid-template-columns: 1fr;
+  }
+  .marketing-letter {
+    transform: none;
+  }
+  .marketing-admin-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.marketing-signup-compact,
+.marketing-signup-compact > div,
+.marketing-signup-compact form {
+  min-width: 0;
+}
+.marketing-signup-compact .button {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.marketing-signup-compact .button svg {
+  flex: none;
+}
+.marketing-signup-compact .marketing-check {
+  font-size: 0.78rem;
+}
+.marketing-masthead-grid > div {
+  min-width: 0;
+}
+.marketing-page-image {
+  width: 100%;
+}
+@media (max-width: 380px) {
+  .marketing-signup-compact .button {
+    padding-inline: 0.45rem;
+    line-height: 1.2;
+  }
+}

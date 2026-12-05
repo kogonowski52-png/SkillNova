@@ -1,3 +1,4 @@
+import { Signup } from "@/components/marketing/public";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CourseCover } from "@/components/course-card";
@@ -39,6 +40,9 @@ export default async function BlogPage() {
             </div>
           </article>
         ))}
+        <div className="marketing-narrow">
+          <Signup />
+        </div>
       </section>
     </>
   );

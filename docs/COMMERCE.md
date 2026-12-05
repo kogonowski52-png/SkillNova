@@ -45,3 +45,7 @@ Panel testowy przyjmuje zgłoszenia i wnioski, wystawia prywatne dokumenty oraz 
 ## Etap 9
 
 Wspólny checkout przyjmuje cztery rodzaje produktów testowych. Premium 30 i 365 to dwa warianty jednorazowej płatności. Każdy zakup przechodzi ten sam zapis płatności i realizację. [Pakiety](COURSE_BUNDLES.md) · [Premium](PREMIUM.md)
+
+## Rabaty i źródła sprzedaży
+
+Testowy checkout rozlicza jeden kod w groszach i utrwala pozycje netto przed utworzeniem próby płatności. Raport marketingowy czyta zweryfikowane zamówienia i zwroty, a kampania korzysta z istniejącej ewidencji kosztów. [Kody rabatowe](DISCOUNT_CODES.md) · [Budżet](MARKETING_BUDGET.md)

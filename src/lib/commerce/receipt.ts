@@ -18,11 +18,17 @@ export function receiptText(order: OrderDetail) {
     "",
     ...order.items.flatMap((item) => [
       `${item.title} · ${gross(item.amount)}`,
+      (item.discountAmount ?? 0) > 0
+        ? `Cena przed rabatem ${gross(item.listAmount ?? item.amount)} · rabat ${gross(item.discountAmount ?? 0)}`
+        : "",
       accessPolicy(item.accessDays),
       ...item.courses.map(
         (course) => `  ${course.title} · wersja ${course.version}`,
       ),
     ]),
+    ...((order.discountAmount ?? 0) > 0
+      ? [`Rabat łącznie ${gross(order.discountAmount ?? 0)}`]
+      : []),
     `Razem: ${gross(order.total)} (PLN)`,
     "",
     ...order.documents.flatMap((document) => [

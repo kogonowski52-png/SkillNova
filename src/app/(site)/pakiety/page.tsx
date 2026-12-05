@@ -1,3 +1,4 @@
+import { MarketingBanner } from "@/components/marketing/banner";
 import type { Query } from "@/lib/admin/data";
 import { OffersPage } from "@/components/offers-page";
 import { offerTypes } from "@/lib/offer-pages";
@@ -12,5 +13,10 @@ export default async function Page({
 }: {
   searchParams: Promise<Query>;
 }) {
-  return <OffersPage oferta={type} query={await searchParams} />;
+  return (
+    <>
+      <MarketingBanner place="bundle" />
+      <OffersPage oferta={type} query={await searchParams} />
+    </>
+  );
 }

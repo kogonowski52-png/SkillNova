@@ -1,0 +1,15 @@
+Sprawdź dane przed obliczeniami.
+
+Kursavio · Akademia Kompetencji Online
+
+Sprawdź dane przed obliczeniami.
+
+Oddziel nagłówki od danych, sprawdź format liczb i policz liczbę pustych wierszy. Na końcu porównaj wynik na kilku przykładach.
+
+Otwórz Kursavio — https://kursavio.pl/kampanie/excel-od-podstaw
+
+Możesz zmienić preferencje lub wycofać zgodę w każdej chwili.
+
+Preferencje i wypisanie — https://kursavio.pl/newsletter
+
+Wiadomość testowa Kursavio.

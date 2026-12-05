@@ -93,9 +93,14 @@ export function CheckoutSummary({ cart }: { cart: Cart }) {
               ),
           )}
         </ul>
+        {cart.discount && (
+          <p>
+            Kod {cart.discount.code} · rabat {gross(cart.discount.amount)}
+          </p>
+        )}
         <div className="commerce-amount">
           <span>Razem do zapłaty</span>
-          <strong>{gross(cart.subtotal)}</strong>
+          <strong>{gross(cart.total ?? cart.subtotal)}</strong>
         </div>
         <p>
           Po potwierdzeniu symulowanej płatności materiały odblokują się w

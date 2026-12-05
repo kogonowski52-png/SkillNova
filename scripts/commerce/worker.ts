@@ -1,3 +1,4 @@
+import { marketingCycle } from "../../src/lib/marketing/outbox";
 import { setTimeout as pause } from "node:timers/promises";
 import { z } from "zod";
 import { commerceConfig, localOrigin } from "../../src/lib/commerce/config";
@@ -246,6 +247,11 @@ async function main() {
       }
     } catch {
       process.stderr.write("Kursavio commerce: odłożono cykl workera.\n");
+    }
+    try {
+      await marketingCycle();
+    } catch {
+      process.stderr.write("Kursavio marketing: odłożono cykl workera.\n");
     }
     if (process.argv.includes("--once")) return;
     if (!stopping) await pause(1500);

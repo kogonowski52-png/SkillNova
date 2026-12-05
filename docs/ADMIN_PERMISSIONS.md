@@ -40,3 +40,7 @@ Obsługa może rejestrować sprawy, przypisywać, przygotowywać szkice i odpowi
 ## Etap 9
 
 Odczyt i skład ofert wymagają uprawnienia cennika. Zapis, archiwizacja i zatwierdzenie wymagają MFA, a zatwierdzenie syntetycznego programu wymaga drugiego administratora. Odczyt okresów wymaga roli obsługującej dostępy. Eksport raportu i decyzje przy certyfikacie ścieżki wymagają MFA.
+
+## Operacje marketingowe
+
+Panel stosuje istniejące role i centralne uprawnienia. Krytyczna akceptacja kampanii i promocji wymaga AAL2, dopuszczonej roli i innego administratora przy zatwierdzeniu. Eksport odbiorców jest ograniczony do właściciela z AAL2 i rejestrowany. [Macierz marketingu](MARKETING_SECURITY.md)

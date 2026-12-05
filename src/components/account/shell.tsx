@@ -38,6 +38,8 @@ const menu = [
   ["Moje dokumenty", "/panel/dokumenty", NotebookPen],
   ["Reklamacje", "/panel/reklamacje", CircleHelp],
   ["Zwroty", "/panel/zwroty", ShoppingBag],
+  ["Komunikacja", "/panel/ustawienia/komunikacja", Settings2],
+  ["Polecenia", "/panel/polecenia", Heart],
   ["Ustawienia konta", "/panel/ustawienia", Settings2],
   ["Zgłoszenia", "/panel/zgloszenia", CircleHelp],
 ] as const;

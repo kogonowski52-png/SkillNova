@@ -73,6 +73,8 @@ const item = z.object({
   period: period.nullish(),
   id: productId,
   priceId: z.string(),
+  listAmount: money.optional(),
+  discountAmount: money.optional(),
   title: z.string(),
   category: z.string(),
   amount: money,
@@ -113,6 +115,17 @@ export const documentSchema = z.object({
 export const cartSchema = z.object({
   items: linesSchema,
   subtotal: money,
+  total: money.optional(),
+  discountCode: z.string().nullish(),
+  attribution: z.record(z.string(), z.string()).nullish(),
+  discount: z
+    .object({
+      code: z.string(),
+      amount: money,
+      revision: z.int(),
+      allocations: z.record(z.string(), money),
+    })
+    .nullish(),
   ready: z.boolean(),
   overlap: z.boolean(),
   pending: z.boolean(),
@@ -128,6 +141,8 @@ export const orderSchema = z.object({
   status: paymentStatus,
   fulfillment: fulfillmentStatus,
   review: review.nullable(),
+  subtotal: money.optional(),
+  discountAmount: money.optional(),
   total: money,
   paidAt: z.string().nullable(),
   fulfilledAt: z.string().nullable(),
@@ -247,6 +262,7 @@ export const errors: Record<string, string> = {
   unavailable:
     "Co najmniej jedna pozycja jest teraz niedostępna. Sprawdź koszyk.",
   owned: "Masz już dostęp do tego kursu.",
+  discount: "Kod nie jest dostępny dla tego zamówienia. Sprawdź koszyk.",
   full: "Koszyk mieści maksymalnie 12 produktów.",
   changed:
     "Cena, zawartość koszyka lub warunki się zmieniły. Sprawdź podsumowanie i ponownie potwierdź oświadczenia.",

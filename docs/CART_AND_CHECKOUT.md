@@ -7,3 +7,7 @@ Baza odrzuca produkt spoza odseparowanej listy testowej, kurs bez gotowości pub
 Checkout wymaga zweryfikowanego konta, a zamówienie testowe dodatkowo adresu `example.test` lub `kursavio.test`. Dane ograniczają się do UUID konta i potwierdzonego e-maila. Warunki, dostarczenie, rozpoczęcie i informacja o odstąpieniu mają własne nienaznaczone pola. Marketing jest osobnym opcjonalnym polem i nie uruchamia wysyłki. Teksty testowe identyfikują symulację.
 
 Baza wylicza odcisk SHA-256 z identyfikatora klienta, rewizji, warunków, składu produktu, kursów, cen i uprawnień. Złożenie zamówienia porównuje go z aktualną projekcją pod blokadą koszyka. Konflikt otwiera aktualne podsumowanie i czyści oświadczenia. Powtórzenie użytego klucza z identyczną treścią zwraca istniejące zamówienie. Zmiana treści pod tym samym kluczem powoduje odmowę. Migawki zachowują kwoty, aktualne przy zakupie tytuły, wersje, zakres i teksty dokumentów. Strona szczegółów pokazuje przygotowane do pobrania potwierdzenie testowe.
+
+## Testowy kod rabatowy
+
+Zmiany reguły, kwot pozycji lub dostępności zmieniają odcisk checkoutu i wymagają ponownego potwierdzenia. PostgreSQL rezerwuje limit kodu z zamówieniem, zapisuje rabat na każdej pozycji i rozlicza płatność w pełnych groszach. [Rezerwacje i przypadki graniczne](DISCOUNT_CODES.md)

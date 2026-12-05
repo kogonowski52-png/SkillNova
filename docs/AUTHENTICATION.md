@@ -16,3 +16,7 @@ Wersje regulaminu i polityki publikuj po akceptacji właściciela. Wstaw jeden r
 Wgraj HTML dla confirmation, recovery i email-change w ustawieniach Supabase Auth. Dla wdrożenia z własnym systemem wysyłki dostępne są warianty tekstowe oraz szablony powitania i bezpieczeństwa. GoTrue wysyła potwierdzenie, reset i zmianę adresu. Powitanie i dodatkowe powiadomienia wymagają podłączenia odpowiednich zdarzeń w systemie wysyłki. Sam szablon nie inicjuje wiadomości.
 
 Wniosek o usunięcie jest rejestrowany i nie zmienia automatycznie stanu konta. Właściciel rozpatruje go z uwzględnieniem zasad retencji, w tym przyszłych danych sprzedażowych.
+
+## Adres konta i preferencje
+
+Zmiana adresu w Supabase Auth odłącza dotychczasowe zgody marketingowe i anuluje oczekujące wysyłki do starego adresu. Nowy adres wymaga własnego potwierdzenia. Usunięcie konta zatrzymuje komunikację i zachowuje minimalną historię decyzji zgodnie z polityką retencji do zatwierdzenia. [Zgody marketingowe](MARKETING_CONSENTS.md)

@@ -1,5 +1,5 @@
+import { Signup } from "@/components/marketing/public";
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
 import { brand } from "@/data/brand";
 import { getCatalog } from "@/lib/catalog";
 import { getHomepage, platformSettings, publicContent } from "@/lib/website";
@@ -67,14 +67,7 @@ export async function SiteFooter() {
               </ul>
             </div>
           ))}
-          <div className="footer-news">
-            <Mail size={21} />
-            <h2>Newsletter</h2>
-            <p>Zapisy otworzymy przed premierą kursów.</p>
-            <Link href="/akademia#newsletter">
-              Informacje o premierze <ArrowUpRight size={14} />
-            </Link>
-          </div>
+          <Signup compact />
         </div>
         <div className="footer-bottom">
           <span>

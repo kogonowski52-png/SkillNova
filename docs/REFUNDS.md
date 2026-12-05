@@ -9,3 +9,7 @@ Przy potwierdzeniu zwrotu system zapisuje zdarzenie finansowe, potwierdzenie tes
 ## Etap 9
 
 Syntetyczne pakiety i ścieżki korzystają z istniejących alokacji. Zwrot w Premium może zakończyć pojedynczy okres, także przed startem, zachowując następne okresy i inne źródła. [Zwroty Premium](PREMIUM_REFUNDS.md)
+
+## Zamówienia z rabatem
+
+Podstawą zwrotu pozycji jest rzeczywista kwota utrwalona na pozycji zamówienia. Częściowy zwrot nie przywraca wykorzystanego kodu. Późna płatność po wygaśnięciu rezerwacji trafia do istniejącej obsługi, gdzie można odrębnie uzgodnić wpłatę. [Rozliczenie rabatów](DISCOUNT_CODES.md)

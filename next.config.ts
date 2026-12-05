@@ -34,6 +34,13 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/newsletter/:section(potwierdzenie|preferencje|wypisz)",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
+      },
     ];
   },
 };

@@ -62,4 +62,8 @@ Etap 8C dodaje lokalną obsługę zwrotów, zgłoszeń, dokumentów i rozliczeń
 
 ## Etap 9
 
-Pakiety, ścieżki i Premium korzystają z odseparowanego checkoutu. Prace marketingowe pozostają w planie do odrębnego odbioru. [Raport](PACKAGES_STAGE_9_REPORT.md) · [Plan Etapu 10](MARKETING_STAGE_10_PLAN.md)
+Pakiety, ścieżki i Premium korzystają z odseparowanego checkoutu. Marketing ma osobny raport odbioru. [Raport](PACKAGES_STAGE_9_REPORT.md) · [Plan Etapu 10](MARKETING_STAGE_10_PLAN.md)
+
+## Etap 10 · marketing
+
+System testowy obejmuje newsletter, kampanie, automatyzacje, kody rabatowe, polecenia, CMS, atrybucję i budżet. Uruchomienie produkcyjne wymaga spełnienia warunków odbioru. Etap 11 ma wyłącznie udokumentowany plan. [Odbiór Etapu 10](MARKETING_STAGE_10_REPORT.md) · [Plan Etapu 11](SEO_STAGE_11_PLAN.md)

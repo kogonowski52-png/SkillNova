@@ -54,3 +54,7 @@ Etap 8B oddziela referencję, sesję, płatność, zdarzenie i konto dostawcy. G
 ## Etap 9
 
 Oferta ma wersję prywatną. Wspólny checkout zapisuje cenę, typ, zasady i uporządkowany skład zamówienia. Realizacja korzysta z istniejących uprawnień LMS, a okres Premium jest związany z pozycją zamówienia. [Wersjonowanie](OFFER_VERSIONING.md)
+
+## Marketing i sprzedaż
+
+Marketing wykorzystuje konto, katalog, checkout i ewidencję kosztów. Prywatne procedury PostgreSQL przechowują dowody zgód, rezerwacje rabatów, harmonogramy i migawki źródeł zamówienia. Worker dzieli cykl wykonania z procesem sprzedażowym i utrzymuje odrębne zadania i limity dla poczty marketingowej. [Integracja marketingowa](MARKETING.md) · [Bezpieczeństwo marketingu](MARKETING_SECURITY.md)

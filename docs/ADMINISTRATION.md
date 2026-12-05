@@ -45,3 +45,7 @@ W obszarze płatności dostępne są centrum operatora, kolejka uzgadniania, mon
 ## Etap 9
 
 Sekcje Pakiety, Ścieżki i Kursavio Premium pokazują wersje, skład, ceny z cennika i bramkę gotowości. Edytor przeszukuje katalog po nazwie i identyfikatorze z paginacją SQL. Centrum finansowe prowadzi do raportu rodzajów produktu, a Premium pokazuje daty i zakresy uprawnień. [Wersjonowanie](OFFER_VERSIONING.md)
+
+## Centrum marketingowe
+
+Pod `/administracja/marketing` znajdują się m.in. lista odbiorców, kreator z podglądem mobilnym, harmonogramy, kody, promocje, CMS i raporty. Dane adresowe są maskowane w widoku, a eksport podlega odrębnej autoryzacji i audytowi. [Kampanie](EMAIL_CAMPAIGNS.md) · [Krytyczne uprawnienia](MARKETING_SECURITY.md)

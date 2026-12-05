@@ -28,3 +28,7 @@ Przed uruchomieniem potwierdź wersje dokumentów, terminy konsumenckie, kwalifi
 ## Etap 9
 
 Przed sprzedażą pakietów lub Premium zatwierdź dokładny zakres biblioteki, indywidualne prawa do kursów, dostępność materiałów, zasady określania okresów oraz ceny. Przyjmij procedurę zmian kursów przypiętych do certyfikacji i zwrotów okresów. Automatyczne odnowienie wymaga odrębnego odbioru. [Premium](PREMIUM.md)
+
+## Promocje i wysyłka marketingowa
+
+Decyzja o uruchomieniu sklepu oraz decyzja o wysyłce marketingowej są odrębne. Przed prezentacją publicznych promocji wymagane są przegląd udokumentowanej historii cen, akceptacja zasad, odbiór treści, gotowość produktów i weryfikacja wypisania. [Bramki marketingu](MARKETING_LAUNCH_CHECKLIST.md)

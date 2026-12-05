@@ -1,3 +1,4 @@
+import { MarketingBanner } from "@/components/marketing/banner";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -207,6 +208,7 @@ export default async function PremiumPage() {
           ))}
         </div>
       </section>
+      <MarketingBanner place="premium" />
     </>
   );
 }

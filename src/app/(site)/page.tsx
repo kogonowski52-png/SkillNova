@@ -1,3 +1,5 @@
+import { MarketingBanner } from "@/components/marketing/banner";
+import { Signup } from "@/components/marketing/public";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -570,6 +572,10 @@ export default async function Home() {
         />
         <Accordion items={settings.faq ?? faq} />
       </section>
+      <section className="container marketing-narrow">
+        <Signup />
+      </section>
+      <MarketingBanner place="home" />
     </>
   );
 }
