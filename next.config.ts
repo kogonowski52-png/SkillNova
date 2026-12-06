@@ -35,13 +35,18 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        source: "/newsletter/:section(potwierdzenie|preferencje|wypisz)",
+      ...[
+        "/newsletter/:section(potwierdzenie|preferencje|wypisz)",
+        "/auth/potwierdzenie",
+        "/reset-hasla",
+        "/weryfikacja/:token",
+      ].map((source) => ({
+        source,
         headers: [
           { key: "Referrer-Policy", value: "no-referrer" },
           { key: "Cache-Control", value: "private, no-store" },
         ],
-      },
+      })),
     ];
   },
 };

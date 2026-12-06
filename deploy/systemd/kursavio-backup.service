@@ -1,0 +1,13 @@
+[Unit]
+Description=Kopia zapasowa stagingu Kursavio
+After=docker.service network-online.target
+OnFailure=kursavio-backup-alert.service
+
+[Service]
+Type=oneshot
+User=kursavio
+WorkingDirectory=/srv/kursavio/app
+EnvironmentFile=/etc/kursavio/maintenance.env
+UMask=0077
+ExecStart=/bin/bash /srv/kursavio/app/deploy/backup.sh
+TimeoutStartSec=2h

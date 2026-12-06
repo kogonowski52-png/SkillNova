@@ -1,0 +1,57 @@
+limit_req_zone $binary_remote_addr zone=web:10m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=account:10m rate=4r/s;
+limit_conn_zone $binary_remote_addr zone=connections:10m;
+server_tokens off;
+access_log off;
+error_log /dev/stderr crit;
+map $request_method $signed_storage_authorization {
+    default $http_authorization;
+    GET "";
+    HEAD "";
+}
+
+server {
+    listen 80 default_server;
+    server_name ${KURSAVIO_DOMAIN};
+    if ($host != "${KURSAVIO_DOMAIN}") { return 421; }
+    location ^~ /.well-known/acme-challenge/ { root /var/www/acme; }
+    location / { return 308 https://${KURSAVIO_DOMAIN}$request_uri; }
+}
+
+server {
+    listen 443 ssl default_server;
+    server_name ${KURSAVIO_DOMAIN};
+    ssl_certificate /etc/kursavio/tls/fullchain.pem;
+    ssl_certificate_key /etc/kursavio/tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    if ($host != "${KURSAVIO_DOMAIN}") { return 421; }
+
+    add_header Strict-Transport-Security "max-age=86400" always;
+    add_header X-Robots-Tag noindex always;
+    add_header Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
+    auth_basic "Kursavio staging";
+    auth_basic_user_file /etc/kursavio/htpasswd;
+    client_max_body_size 32m;
+    proxy_read_timeout 60s;
+    limit_req_status 429;
+    limit_conn_status 429;
+    limit_conn connections 40;
+    resolver 127.0.0.11 valid=10s ipv6=off;
+
+    set $app http://app:3000;
+    include /etc/nginx/kursavio-supabase.conf;
+
+    location ~ ^/(logowanie|rejestracja|reset-hasla|zapomniane-haslo|auth)(/|$) {
+        limit_req zone=account burst=12 nodelay;
+        include /etc/nginx/kursavio-forward.conf;
+        proxy_set_header Authorization "";
+        proxy_pass $app;
+    }
+    location ^~ /api/platnosci/ { return 404; }
+    location / {
+        limit_req zone=web burst=80 nodelay;
+        include /etc/nginx/kursavio-forward.conf;
+        proxy_set_header Authorization "";
+        proxy_pass $app;
+    }
+}

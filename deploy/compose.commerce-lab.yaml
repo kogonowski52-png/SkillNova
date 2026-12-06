@@ -1,0 +1,15 @@
+name: kursavio-commerce-worker-lab
+services:
+  commerce-worker:
+    image: ${KURSAVIO_COMMERCE_IMAGE:?}
+    network_mode: host
+    env_file: ["${KURSAVIO_COMMERCE_ENV_FILE:?}"]
+    environment:
+      KURSAVIO_DEPLOYMENT_ENV: isolated-test
+      KURSAVIO_MARKETING_MODE: "off"
+      KURSAVIO_ANALYTICS_MODE: "off"
+    restart: "no"
+    init: true
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 0.5

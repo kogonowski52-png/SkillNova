@@ -9,6 +9,6 @@ Dobór CPU i RAM poprzedź pomiarem współbieżności strony i osobno workerów
 
 Na potrzeby pierwszej próby stagingu aplikację można przydzielić do 2 vCPU i 1 GiB RAM. Punktem odniesienia jest około 140 MiB RSS dla rozgrzanej aplikacji plus zapas na równoległość i pliki. To przydział początkowy do pomiaru, bez gwarancji przepustowości. Użyj oddzielnych limitów i mierz maksymalne RSS workerów przy dwóch równoległych importach PDF. Rozmiar danych PostgreSQL i materiałów należy zmierzyć po odzyskaniu archiwów. Uwzględnij pojemność na poprzedni obraz, bieżący obraz, warstwy budowy na runnerze, wzrost bazy i odrębne kopie.
 
-## Warunek rozpoczęcia Etapu 12A
+## Odbiór Etapu 12A
 
-Odbiór Etapu 11.1 pozostaje otwarty. Wymaga pełnego przebiegu Gateway, HotPay offline i Finance oraz odtworzenia zatwierdzonych paczek Studia i weryfikacji prywatnych kopii kursów. [Gotowość wydania](RELEASE_READINESS.md)
+Zakres przygotowawczy wykonano przed zamknięciem Etapu 11.2. Pełny odbiór wymaga 21 prób płatności i finansów, odzyskania oryginalnych paczek oraz odtworzenia całej aplikacji z bazą i prywatnym Storage. [Raport Etapu 12A](STAGE_12A_REPORT.md) · [Gotowość wydania](RELEASE_READINESS.md)

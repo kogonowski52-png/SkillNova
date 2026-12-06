@@ -129,3 +129,7 @@ Naprawy marketingu, Auth, LMS, Studia i analityki przeszły odbiór w dostępnym
 ## Etap 11.2
 
 Odzyskanie oryginalnych kopii i test importu QA są warunkami zamknięcia odbioru obok pełnej regresji Gateway, HotPay offline i Finance. [Raport odzyskania](docs/STAGE_11_2_RECOVERY_REPORT.md)
+
+## Etap 12A
+
+Zakres przygotowawczy stagingu wykonano równolegle z otwartym odbiorem Etapu 11.2. Kolejny odbiór wymaga osobnego hosta, oryginalnych kopii kursów i pełnej próby odzyskania usług. [Raport](docs/STAGE_12A_REPORT.md)

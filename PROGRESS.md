@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 12A · przygotowanie wdrożenia · 6 grudnia 2026
+
+Przygotowano staging dla obu wariantów Supabase, HTTPS, ograniczenia dostępu, kopie szyfrowane oraz ręcznie zatwierdzane wdrożenia. Sprawdzono lokalny reverse proxy, migracje, bezpieczeństwo aplikacji i publiczne obciążenie do 100 klientów. Odbiór 11.2 pozostaje otwarty. Brakuje oryginalnych materiałów, 21 prób płatniczych i pełnego odtworzenia w nowym stagingu. [Raport](docs/STAGE_12A_REPORT.md)
+
 ## Etap 11.2 · odzyskiwanie i odbiór · 6 grudnia 2026
 
 Audyt wszystkich wersji SN-001–SN-040 wykazał w bieżącej bazie wyłącznie zapowiedzi 0.1.0. Potwierdzono poprawę healthchecku prywatnego Storage oraz próbę kopii i odtworzenia syntetycznych wolumenów. Przygotowano sekwencyjny runner płatności dla WSL2 lub testowego VPS. Cloud przerwał tworzenie odrębnej bazy z braku miejsca. Osiem archiwów, dwa ZIP QA i 21 wymaganych prób czekają na wykonanie. [Raport](docs/STAGE_11_2_RECOVERY_REPORT.md) · [Odzyskanie plików](docs/PRIVATE_ARCHIVE_RECOVERY.md)

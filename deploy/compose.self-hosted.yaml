@@ -1,0 +1,142 @@
+x-backend: &backend
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+  networks: [data]
+
+services:
+  edge:
+    networks:
+      frontend:
+        aliases: ["${KURSAVIO_DOMAIN:?}"]
+      data:
+    volumes:
+      - ./nginx/self-hosted.conf:/etc/nginx/kursavio-supabase.conf:ro
+      - ./nginx/auth-templates.conf:/etc/nginx/conf.d/auth-templates.conf:ro
+      - ../supabase/templates:/opt/kursavio/auth-templates:ro
+
+  app:
+    environment:
+      KURSAVIO_SUPABASE_URL: https://${KURSAVIO_DOMAIN:?}
+      KURSAVIO_SUPABASE_PUBLISHABLE_KEY: ${KURSAVIO_SUPABASE_ANON_KEY:?}
+
+  studio-worker:
+    environment:
+      KURSAVIO_SUPABASE_URL: https://${KURSAVIO_DOMAIN:?}
+      KURSAVIO_SUPABASE_PUBLISHABLE_KEY: ${KURSAVIO_SUPABASE_ANON_KEY:?}
+
+  db:
+    <<: *backend
+    image: ghcr.io/supabase/postgres:17.12.0.006
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      POSTGRES_PASSWORD: ${KURSAVIO_DB_PASSWORD:?}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ../scripts/lab/payment/postgres.sql:/etc/postgresql.schema.sql:ro
+    mem_limit: 3g
+    cpus: 2.5
+    shm_size: 256m
+    stop_grace_period: 1m
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+
+  auth:
+    <<: *backend
+    image: ghcr.io/supabase/gotrue:v2.199.0
+    depends_on:
+      db: { condition: service_healthy }
+    env_file: ["${KURSAVIO_AUTH_ENV_FILE:?}"]
+    # The second network allows only Auth to reach the approved SMTP service.
+    networks: [data, smtp]
+    environment:
+      API_EXTERNAL_URL: https://${KURSAVIO_DOMAIN:?}/auth/v1
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${KURSAVIO_DB_PASSWORD:?}@db:5432/postgres
+      GOTRUE_SITE_URL: https://${KURSAVIO_DOMAIN:?}
+      GOTRUE_URI_ALLOW_LIST: https://${KURSAVIO_DOMAIN:?}/auth/potwierdzenie
+      GOTRUE_JWT_SECRET: ${KURSAVIO_SUPABASE_JWT_SECRET:?}
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+      GOTRUE_PASSWORD_MIN_LENGTH: "12"
+      GOTRUE_MAILER_AUTOCONFIRM: "false"
+      GOTRUE_MAILER_SECURE_EMAIL_CHANGE_ENABLED: "true"
+      GOTRUE_SECURITY_UPDATE_PASSWORD_REQUIRE_CURRENT_PASSWORD: "true"
+      GOTRUE_MFA_TOTP_ENROLL_ENABLED: "true"
+      GOTRUE_MFA_TOTP_VERIFY_ENABLED: "true"
+      GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://edge:8081/confirmation.html
+      GOTRUE_MAILER_TEMPLATES_RECOVERY: http://edge:8081/recovery.html
+      GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE: http://edge:8081/email-change.html
+      GOTRUE_RATE_LIMIT_EMAIL_SENT: "30"
+    mem_limit: 512m
+    cpus: 0.75
+    healthcheck:
+      test: [CMD, wget, -Y, "off", --spider, -q, http://127.0.0.1:9999/health]
+      interval: 15s
+      timeout: 4s
+      retries: 6
+
+  rest:
+    <<: *backend
+    image: ghcr.io/supabase/postgrest:v16.6
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${KURSAVIO_DB_PASSWORD:?}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_EXTRA_SEARCH_PATH: public,extensions
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_DB_POOL: "12"
+      PGRST_JWT_SECRET: ${KURSAVIO_SUPABASE_JWT_SECRET:?}
+    mem_limit: 512m
+    cpus: 0.75
+
+  storage:
+    <<: *backend
+    image: ghcr.io/supabase/storage-api:v1.103.0
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://supabase_storage_admin:${KURSAVIO_DB_PASSWORD:?}@db:5432/postgres
+      AUTH_JWT_SECRET: ${KURSAVIO_SUPABASE_JWT_SECRET:?}
+      ANON_KEY: ${KURSAVIO_SUPABASE_ANON_KEY:?}
+      SERVICE_KEY: ${KURSAVIO_SUPABASE_SERVICE_KEY:?}
+      FILE_SIZE_LIMIT: "52428800"
+      STORAGE_BACKEND: file
+      STORAGE_FILE_BACKEND_PATH: /mnt/file
+      TENANT_ID: kursavio-stage
+      STORAGE_S3_BUCKET: local
+      STORAGE_S3_REGION: local
+      VECTOR_ENABLED: "false"
+      VECTOR_STORE_MIGRATIONS_ENABLED: "false"
+      IMAGE_TRANSFORMATION_ENABLED: "false"
+    volumes:
+      - storage:/mnt
+    mem_limit: 768m
+    cpus: 1
+    healthcheck:
+      test: [CMD, wget, -Y, "off", --spider, -q, http://127.0.0.1:5000/status]
+      interval: 15s
+      timeout: 4s
+      retries: 6
+
+networks:
+  data:
+    internal: true
+  smtp:
+
+volumes:
+  database:
+  storage:

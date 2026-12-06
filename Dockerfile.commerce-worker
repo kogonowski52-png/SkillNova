@@ -1,0 +1,16 @@
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY tsconfig.json ./
+COPY src ./src
+COPY scripts/commerce ./scripts/commerce
+RUN node_modules/.bin/esbuild scripts/commerce/worker.ts --bundle --platform=node --target=node24 --format=cjs --outfile=/build/worker.cjs
+
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY --from=build /build/worker.cjs ./
+COPY public/brand ./public/brand
+COPY src/lib/assessment/font-assets ./src/lib/assessment/font-assets
+USER node
+ENTRYPOINT ["node", "/app/worker.cjs"]

@@ -1,0 +1,63 @@
+name: Kursavio staging candidate
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+        description: Publish staging images to GHCR after verification
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - run: npm run build
+      - name: Build commit-tagged images
+        shell: bash
+        run: |
+          set -euo pipefail
+          registry="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --build-arg SITE_INDEXABLE=false -t "$registry/app:$GITHUB_SHA" .
+          docker build -f Dockerfile.studio-worker -t "$registry/studio:$GITHUB_SHA" .
+          docker build -f Dockerfile.commerce-worker -t "$registry/commerce-lab:$GITHUB_SHA" .
+          printf '%s\n' "$registry" > "$RUNNER_TEMP/kursavio-registry"
+      - name: Verify the application image
+        shell: bash
+        run: |
+          set -euo pipefail
+          registry=$(cat "$RUNNER_TEMP/kursavio-registry")
+          app=$(docker run -d -p 127.0.0.1:3800:3000 -e KURSAVIO_CATALOG_MODE=demo -e SITE_INDEXABLE=false "$registry/app:$GITHUB_SHA")
+          trap 'docker rm -f "$app" >/dev/null' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --max-time 5 --fail -sS http://127.0.0.1:3800/api/readiness
+          curl -fsSI http://127.0.0.1:3800/kursy | grep -iq '^x-robots-tag:.*noindex'
+      - name: Publish reviewed image candidates
+        if: inputs.publish
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          registry=$(cat "$RUNNER_TEMP/kursavio-registry")
+          for service in app studio commerce-lab; do
+            docker push "$registry/$service:$GITHUB_SHA"
+            docker image inspect --format '{{join .RepoDigests "\\n"}}' "$registry/$service:$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          done

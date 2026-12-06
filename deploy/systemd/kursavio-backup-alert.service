@@ -1,0 +1,8 @@
+[Unit]
+Description=Powiadomienie o błędzie kopii Kursavio
+
+[Service]
+Type=oneshot
+User=kursavio
+EnvironmentFile=-/etc/kursavio/maintenance.env
+ExecStart=/bin/bash /srv/kursavio/app/deploy/backup-alert.sh
