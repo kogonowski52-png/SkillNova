@@ -1,0 +1,116 @@
+services:
+  db:
+    image: ghcr.io/supabase/postgres:17.12.0.006
+    container_name: kursavio-e2e-db
+    networks: [backend]
+    command: [postgres, -D, /etc/postgresql]
+    environment:
+      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD:?}
+      POSTGRES_HOST: /var/run/postgresql
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./postgres.sql:/etc/postgresql.schema.sql:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, template1]
+      interval: 2s
+      timeout: 2s
+      retries: 45
+
+  auth:
+    image: ghcr.io/supabase/gotrue:v2.199.0
+    networks: [backend]
+    environment:
+      API_EXTERNAL_URL: http://127.0.0.1:${LAB_API_PORT:?}/auth/v1
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${LAB_DB_PASSWORD:?}@db:5432/${LAB_DATABASE:?}
+      GOTRUE_SITE_URL: ${LAB_APP_ORIGIN:?}
+      GOTRUE_URI_ALLOW_LIST: http://127.0.0.1:3135/auth/potwierdzenie,http://127.0.0.1:3141/auth/potwierdzenie,http://127.0.0.1:3130/auth/potwierdzenie
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "false"
+      GOTRUE_MAILER_SECURE_EMAIL_CHANGE_ENABLED: "true"
+      GOTRUE_SMTP_HOST: mailpit
+      GOTRUE_SMTP_PORT: "1025"
+      GOTRUE_SMTP_ADMIN_EMAIL: test@kursavio.test
+      GOTRUE_SMTP_SENDER_NAME: Kursavio QA
+      GOTRUE_JWT_SECRET: ${LAB_JWT_SECRET:?}
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_MFA_TOTP_ENROLL_ENABLED: "true"
+      GOTRUE_MFA_TOTP_VERIFY_ENABLED: "true"
+    healthcheck:
+      test: [CMD, wget, -Y, "off", --spider, -q, http://127.0.0.1:9999/health]
+      interval: 2s
+      timeout: 2s
+      retries: 45
+
+  rest:
+    image: ghcr.io/supabase/postgrest:v16.6
+    networks: [backend]
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${LAB_DB_PASSWORD:?}@db:5432/${LAB_DATABASE:?}
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${LAB_JWT_SECRET:?}
+
+  storage:
+    image: ghcr.io/supabase/storage-api:v1.103.0
+    networks: [backend]
+    environment:
+      DATABASE_URL: postgres://supabase_storage_admin:${LAB_DB_PASSWORD:?}@db:5432/${LAB_DATABASE:?}
+      AUTH_JWT_SECRET: ${LAB_JWT_SECRET:?}
+      ANON_KEY: ${LAB_ANON_KEY:?}
+      SERVICE_KEY: ${LAB_SERVICE_KEY:?}
+      FILE_SIZE_LIMIT: "52428800"
+      STORAGE_BACKEND: file
+      STORAGE_FILE_BACKEND_PATH: /mnt/file
+      TENANT_ID: kursavio-test
+      STORAGE_S3_BUCKET: local
+      STORAGE_S3_REGION: local
+      VECTOR_ENABLED: "false"
+      VECTOR_STORE_MIGRATIONS_ENABLED: "false"
+      IMAGE_TRANSFORMATION_ENABLED: "false"
+    volumes:
+      - storage:/mnt
+    healthcheck:
+      test: [CMD, wget, -Y, "off", --spider, -q, http://127.0.0.1:5000/status]
+      interval: 2s
+      timeout: 2s
+      retries: 45
+
+  api:
+    image: ghcr.io/supabase/kong:2.8.1
+    networks: [backend, edge]
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /opt/kursavio/kong.yaml
+      KONG_NGINX_WORKER_PROCESSES: "1"
+      KONG_ADMIN_LISTEN: "off"
+    volumes:
+      - ./kong.yaml:/opt/kursavio/kong.yaml:ro
+    ports:
+      - 127.0.0.1:${LAB_API_PORT:?}:8000
+
+  mailpit:
+    image: ghcr.io/supabase/mailpit:v1.31.3
+    networks: [backend, edge]
+    environment:
+      MP_DISABLE_VERSION_CHECK: "true"
+      MP_SMTP_DISABLE_RDNS: "true"
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mail:/data
+    ports:
+      - 127.0.0.1:${LAB_MAIL_PORT:?}:8025
+
+volumes:
+  db:
+  storage:
+  mail:
+
+networks:
+  backend:
+    internal: true
+  edge:

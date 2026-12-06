@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 11.2 · odzyskiwanie i odbiór · 6 grudnia 2026
+
+Audyt wszystkich wersji SN-001–SN-040 wykazał w bieżącej bazie wyłącznie zapowiedzi 0.1.0. Potwierdzono poprawę healthchecku prywatnego Storage oraz próbę kopii i odtworzenia syntetycznych wolumenów. Przygotowano sekwencyjny runner płatności dla WSL2 lub testowego VPS. Cloud przerwał tworzenie odrębnej bazy z braku miejsca. Osiem archiwów, dwa ZIP QA i 21 wymaganych prób czekają na wykonanie. [Raport](docs/STAGE_11_2_RECOVERY_REPORT.md) · [Odzyskanie plików](docs/PRIVATE_ARCHIVE_RECOVERY.md)
+
 ## Etap 11.1 · regresja techniczna · 6 grudnia 2026
 
 Naprawiono zapis ustawień marketingu i lokalne dostarczanie poczty Auth. Wydzielone dane umożliwiły powtórzenie odbioru LMS, certyfikatów i Studia. Lokalna analityka zyskała sześć zdarzeń, lejek wizyt i próbną retencję. W laboratorium bazowym zaliczono 52 z 53 prób, w tym 9/9 Commerce, 6/6 Offers i 8/8 Marketing. Dalszy odbiór wymaga dwóch prywatnych paczek QA, laboratoriów płatniczych i weryfikacji archiwów. [Wyniki Etapu 11.1](docs/STAGE_11_1_REGRESSION_REPORT.md) · [Gotowość wydania](docs/RELEASE_READINESS.md)

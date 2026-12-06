@@ -36,3 +36,20 @@ Dla pozostałych trybów podmień nazwę środowiska i katalog wyników. `--star
 Baza Etapu 11.1 zrealizowała oddzielne zestawy istniejących poleceń Playwright z wyjątkiem próby zależnej od oryginalnych ZIP, zatem pełna bramka `base` obecnie zgłasza brak archiwów. Oddzielne konfiguracje Supabase na 54335 i 54345 oraz kontener z wymaganymi bazami nie były dostępne. Weryfikacja startu tych usług i ich scenariusze pozostają otwarte. [Raport testów](STAGE_11_1_REGRESSION_REPORT.md)
 
 Pełne migracje sprawdza `bash scripts/seo/check-upgrade.sh --fresh`. Bez parametru skrypt odtwarza stan Etapu 10 i sprawdza aktualizację oraz zachowanie danych. Obie próby tworzą nowe tymczasowe bazy we wskazanym lokalnym kontenerze. `scripts/lab/check-stage11-1.sql` sprawdza naprawę ustawień i lejek na wydzielonej bazie syntetycznej w wycofywanej transakcji.
+
+## Etap 11.2 · odseparowany runner dla Docker Desktop z WSL2 lub VPS
+
+Na testowym WSL2 włącz integrację z Docker Desktop. Na VPS użyj lokalnego Docker Engine z Compose v2 przez `/var/run/docker.sock`. Użyj Node 24, npm i Chromium dla Playwright. Sprawdź, czy miejsce na dysku Dockera i w katalogu roboczym ma przynajmniej 6 GiB zapasu. Sprawdź dostępność portów aplikacji 3130, 3131, 3135, 3136, 3141 oraz API i Mailpit 54335, 54336, 54345, 54346. Usuń konflikt portów przez zatrzymanie własnego laboratorium zgodnie z jego instrukcją, zachowując wolumeny.
+
+```bash
+npm ci
+npx playwright install chromium
+npm run build
+mkdir -p -m 700 "$HOME/kursavio-lab"
+node scripts/lab/payment.mjs all "$HOME/kursavio-lab" --check-config
+node scripts/lab/payment.mjs all "$HOME/kursavio-lab"
+```
+
+Na komputerze z już działającym Chromium możesz wskazać jego ścieżkę przez `PLAYWRIGHT_CHROMIUM`. Skrypt przyjmuje również pojedynczy tryb `gateway`, `hotpay` lub `finance`. Każde uruchomienie tworzy prywatny katalog z wynikami i jednorazowymi sekretami. Zestawy uruchamiają się przez dotychczasowy `scripts/lab/regression.mjs`. Gateway otrzymuje własny PostgreSQL i testową bramkę, a HotPay i Finance korzystają kolejno z odrębnego PostgreSQL i transportu offline. Compose publikuje API i Mailpit tylko na loopback, a baza, Auth, REST i Storage korzystają z wewnętrznej sieci. Skrypt zachowuje wolumeny po zatrzymaniu swoich kontenerów. Przekazując wynik, udostępnij raport przypadków bez plików środowiskowych.
+
+Kontrola `--check-config` potwierdza deklaracje Compose i nie uruchamia usług. W Cloud próba utworzenia PostgreSQL zakończyła się błędem VFS `no space left on device` przed startem kontenera. Brak wyniku Playwright dla tych trzech zestawów pozostaje blokerem. [Raport](STAGE_11_2_RECOVERY_REPORT.md)

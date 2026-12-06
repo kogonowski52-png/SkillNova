@@ -125,3 +125,7 @@ Zakres obejmuje techniczne SEO, czytelnię i szkice CMS, preferencje urządzenia
 ## Etap 11.1
 
 Naprawy marketingu, Auth, LMS, Studia i analityki przeszły odbiór w dostępnym laboratorium. Do zamknięcia pełnego zakresu pozostały oryginalne paczki QA, trzy odseparowane zestawy płatności i finansów oraz kontrola kopii kursów. [Odbiór](docs/STAGE_11_1_REGRESSION_REPORT.md)
+
+## Etap 11.2
+
+Odzyskanie oryginalnych kopii i test importu QA są warunkami zamknięcia odbioru obok pełnej regresji Gateway, HotPay offline i Finance. [Raport odzyskania](docs/STAGE_11_2_RECOVERY_REPORT.md)

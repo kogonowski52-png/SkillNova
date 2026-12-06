@@ -1,8 +1,8 @@
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { once } from "node:events";
 import { createConnection } from "node:net";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { setTimeout } from "node:timers/promises";
 import {
   commerceConfig,
@@ -112,9 +112,19 @@ async function requireFreePort(origin) {
 }
 const group = groups[lane];
 const output = resolve(destination ?? "");
+const sandbox = resolve(
+  lane === "base"
+    ? "/workspace/scratch"
+    : (env.KURSAVIO_LAB_WORKDIR ?? "/workspace/scratch"),
+);
+const relativeOutput = relative(sandbox, output);
 requireTest(
-  group && output.startsWith("/workspace/scratch/"),
-  "Użyj trybu base, gateway, hotpay albo finance i katalogu w /workspace/scratch.",
+  group &&
+    relativeOutput &&
+    !relativeOutput.startsWith("..") &&
+    !isAbsolute(relativeOutput) &&
+    realpathSync(sandbox) === sandbox,
+  "Wskaż zestaw i katalog wyników w prywatnym katalogu laboratorium.",
 );
 requireTest(
   options.every((option) => ["--check", "--start-app"].includes(option)),

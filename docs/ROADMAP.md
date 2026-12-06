@@ -75,3 +75,7 @@ Etap 11 rozwija SEO, blog, preferencje i lokalny pomiar. Odbiór Search Console,
 ## Etap 11.1
 
 Uzupełnij odbiór o Gateway, HotPay offline, Finance i import dwóch zweryfikowanych paczek Studia. Odzyskaj osiem archiwów i sprawdź stan 40 wersji przed przejściem do 12A. [Gotowość wydania](RELEASE_READINESS.md)
+
+## Etap 11.2
+
+Odzyskanie oryginalnych kopii i test importu QA są warunkami zamknięcia odbioru obok pełnej regresji Gateway, HotPay offline i Finance. [Raport odzyskania](STAGE_11_2_RECOVERY_REPORT.md)
