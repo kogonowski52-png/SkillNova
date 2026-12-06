@@ -57,6 +57,7 @@ test("lokalny odbiornik respektuje zgodę, a raport wymaga MFA", async ({
     page.getByRole("heading", { name: "Dostęp do raportu" }),
   ).toBeVisible();
   await verifyMfa(operator);
+  await page.context().clearCookies({ name: /^sb-.*-auth-token(?:\.\d+)?$/ });
   await browserSession(page, operator);
   await page.reload();
   await expect(

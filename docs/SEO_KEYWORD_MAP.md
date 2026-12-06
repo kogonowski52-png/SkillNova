@@ -901,4 +901,3 @@ Propozycje wynikają z publicznych programów zapowiedzi i ich celów. Pierwszyc
 - Pytania: Jakich podstaw potrzebuję, żeby przećwiczyć zagadnienie „Opisz zakres i rezultat pracy”? Czy zapowiedź obejmuje ćwiczenie „Ustal zasady współpracy i wyceny”?
 - Powiązane kursy: [Skuteczne poszukiwanie pracy](https://kursavio.pl/kursy/skuteczne-poszukiwanie-pracy), [LinkedIn i budowanie marki zawodowej](https://kursavio.pl/kursy/linkedin-i-budowanie-marki-zawodowej).
 - Artykuł, pakiet lub ścieżka: [Plan nauki, który da się pogodzić z pracą](https://kursavio.pl/blog/plan-nauki-po-pracy).
-

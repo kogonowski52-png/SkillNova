@@ -33,34 +33,51 @@ export async function AnalyticsCenter({ query }: { query: Query }) {
         description="Aktywność po zgodzie oraz potwierdzona sprzedaż w laboratorium."
       />
       <div className="adm-stack">
-        <Card title="Stan pomiaru">
-          <p>
-            Wewnętrzny odbiornik testowy:{" "}
-            {analyticsConfig() ? "skonfigurowany" : "wyłączony"}.
-          </p>
-          <p>
-            Google Analytics, Google Ads i Meta są wyłączone. Raport obejmuje
-            wyłącznie dane lokalne.
-          </p>
-          <p>
-            <Link href="/administracja/marketing/raporty">
+        <Card
+          title="Stan pomiaru"
+          description="Raport wykorzystuje dane z odseparowanego środowiska."
+        >
+          <div className="adm-card-body">
+            <dl className="adm-details">
+              <div>
+                <dt>Odbiornik wewnętrzny</dt>
+                <dd>
+                  {analyticsConfig()
+                    ? "Skonfigurowany w laboratorium"
+                    : "Wyłączony"}
+                </dd>
+              </div>
+              <div>
+                <dt>Google Analytics, Google Ads i Meta</dt>
+                <dd>Wyłączone</dd>
+              </div>
+            </dl>
+            <Link className="text-link" href="/administracja/marketing/raporty">
               Raporty kampanii i udokumentowanych kosztów
             </Link>
-          </p>
+          </div>
         </Card>
         {!mfa ? (
           <Card title="Dostęp do raportu">
-            <p>
+            <p className="adm-card-body">
               Potwierdź dostęp kodem uwierzytelniającym.{" "}
-              <Link href="/administracja/mfa">Potwierdź dostęp</Link>
+              <Link className="text-link" href="/administracja/mfa">
+                Potwierdź dostęp
+              </Link>
             </p>
           </Card>
         ) : report?.error || !report?.data ? (
           <ReadProblem />
         ) : (
           <>
-            <Card title="Okres">
-              <nav className="pill-row" aria-label="Okres analityki">
+            <Card
+              title="Okres"
+              description="Porównanie z bezpośrednio poprzedzającym okresem o tej samej długości."
+            >
+              <nav
+                className="adm-card-body pill-row"
+                aria-label="Okres analityki"
+              >
                 {[7, 30, 90].map((period) => (
                   <Link
                     className="pill"
@@ -72,16 +89,11 @@ export async function AnalyticsCenter({ query }: { query: Query }) {
                   </Link>
                 ))}
               </nav>
-              <p>
-                Porównanie z bezpośrednio poprzedzającym okresem o tej samej
-                długości.
-              </p>
             </Card>
-            <Card title="Etapy ścieżki do zakupu">
-              <p>
-                Liczby oznaczają zdarzenia. W tym raporcie ruch po zgodzie i
-                zamówienia testowe mają odrębne populacje.
-              </p>
+            <Card
+              title="Etapy ścieżki do zakupu"
+              description="Liczby oznaczają zdarzenia. Ruch po zgodzie i zamówienia testowe mają odrębne populacje."
+            >
               {Object.keys(counts).length || Object.keys(past).length ? (
                 <Table
                   caption="Zdarzenia po zgodzie"
@@ -100,7 +112,9 @@ export async function AnalyticsCenter({ query }: { query: Query }) {
                   ]}
                 />
               ) : (
-                <p>Brak zebranych zdarzeń w wybranych okresach.</p>
+                <p className="adm-card-body">
+                  Brak zebranych zdarzeń w wybranych okresach.
+                </p>
               )}
             </Card>
             <Card title="Popularne strony">
@@ -115,19 +129,33 @@ export async function AnalyticsCenter({ query }: { query: Query }) {
               />
             </Card>
             <Card title="Potwierdzona sprzedaż testowa">
-              <p>
-                Zamówienia: {orders}. Poprzedni okres: {num(previous.orders)}.
-              </p>
-              <p>
-                Wartość brutto zamówień po rabatach: {gross(num(current.gross))}
-                . Średnie zamówienie:{" "}
-                {orders ? gross(Math.round(num(current.gross) / orders)) : "—"}.
-              </p>
-              <p>
-                <Link href="/administracja/finanse">
+              <div className="adm-card-body">
+                <dl className="adm-details">
+                  <div>
+                    <dt>Zamówienia bieżące</dt>
+                    <dd>{orders}</dd>
+                  </div>
+                  <div>
+                    <dt>Zamówienia w poprzednim okresie</dt>
+                    <dd>{num(previous.orders)}</dd>
+                  </div>
+                  <div>
+                    <dt>Wartość brutto po rabatach</dt>
+                    <dd>{gross(num(current.gross))}</dd>
+                  </div>
+                  <div>
+                    <dt>Średnie zamówienie</dt>
+                    <dd>
+                      {orders
+                        ? gross(Math.round(num(current.gross) / orders))
+                        : "—"}
+                    </dd>
+                  </div>
+                </dl>
+                <Link className="text-link" href="/administracja/finanse">
                   Zwroty, korekty i rozrachunki
                 </Link>
-              </p>
+              </div>
               <Table
                 caption="Produkty w potwierdzonych zamówieniach"
                 rows={list(current.products)}

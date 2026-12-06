@@ -738,26 +738,28 @@ export async function SeoCenter({ query }: { query: Query }) {
       />
       <div className="adm-stack">
         <Card title="Gotowość do indeksowania">
-          <p>
-            Adres kanoniczny: {siteUrl.origin}. Indeksowanie globalne:{" "}
-            {indexingEnabled() ? "włączone" : "wyłączone"}.
-          </p>
-          <p>
-            Znacznik HTML Search Console:{" "}
-            {searchConsoleVerification() ? "skonfigurowany" : "nieaktywny"}.
-            Weryfikacja domeny i przesłanie mapy wymagają dostępu właściciela.
-          </p>
-          <nav className="pill-row" aria-label="Narzędzia SEO">
-            <Link href="/sitemap.xml" className="pill">
-              Mapa witryny
-            </Link>
-            <Link href="/robots.txt" className="pill">
-              Robots.txt
-            </Link>
-            <Link href="/administracja/blog" className="pill">
-              Blog i szkice
-            </Link>
-          </nav>
+          <div className="adm-card-body">
+            <p>
+              Adres kanoniczny: {siteUrl.origin}. Indeksowanie globalne:{" "}
+              {indexingEnabled() ? "włączone" : "wyłączone"}.
+            </p>
+            <p>
+              Znacznik HTML Search Console:{" "}
+              {searchConsoleVerification() ? "skonfigurowany" : "nieaktywny"}.
+              Weryfikacja domeny i przesłanie mapy wymagają dostępu właściciela.
+            </p>
+            <nav className="pill-row" aria-label="Narzędzia SEO">
+              <Link href="/sitemap.xml" className="pill">
+                Mapa witryny
+              </Link>
+              <Link href="/robots.txt" className="pill">
+                Robots.txt
+              </Link>
+              <Link href="/administracja/blog" className="pill">
+                Blog i szkice
+              </Link>
+            </nav>
+          </div>
         </Card>
         <Card title="Audyt katalogu">
           <Filters path={path} query={query} search="Szukaj po ścieżce" />

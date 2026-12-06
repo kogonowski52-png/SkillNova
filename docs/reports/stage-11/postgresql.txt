@@ -2,7 +2,7 @@ BEGIN
 DO
 INSERT 0 100000
 INSERT 0 10000
-                                                                              QUERY PLAN                                                                              
+                                                                              QUERY PLAN
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Limit  (cost=2139.24..2139.27 rows=12 width=40) (actual time=16.170..16.173 rows=12 loops=1)
    Buffers: shared hit=938
@@ -31,7 +31,7 @@ INSERT 0 10000
  Execution Time: 16.208 ms
 (25 rows)
 
-                                                                QUERY PLAN                                                                 
+                                                                QUERY PLAN
 -------------------------------------------------------------------------------------------------------------------------------------------
  Aggregate  (cost=105.09..105.10 rows=1 width=40) (actual time=5.254..5.255 rows=1 loops=1)
    Buffers: shared hit=447
@@ -50,7 +50,7 @@ INSERT 0 10000
  Execution Time: 5.274 ms
 (15 rows)
 
-                                                                     QUERY PLAN                                                                     
+                                                                     QUERY PLAN
 ----------------------------------------------------------------------------------------------------------------------------------------------------
  Delete on analytics_local_events  (cost=626.55..2077.13 rows=0 width=0) (actual time=32.107..32.108 rows=0 loops=1)
    Buffers: shared hit=41135

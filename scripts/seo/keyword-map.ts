@@ -3,11 +3,11 @@ import { bundles, paths } from "../../src/data/offers";
 import { articles } from "../../src/data/editorial";
 import { articleTopic } from "../../src/data/blog-topics";
 
-process.stdout.write(`# Robocza mapa intencji SEO
+let document = `# Robocza mapa intencji SEO
 
 Propozycje wynikają z publicznych programów zapowiedzi i ich celów. Pierwszych 40 wpisów wymaga porównania z prywatną wersją programu podczas odbioru. Pytania to hipotezy do recenzji redakcyjnej. Wpisy nie zmieniają zatwierdzonych metadanych i nie są publikowane przez aplikację. Zestaw odtworzysz przez \`tsx scripts/seo/keyword-map.ts\`.
 
-`);
+`;
 
 for (const course of allCourses.filter(
   ({ status }) => status === "coming_soon",
@@ -50,7 +50,7 @@ for (const course of allCourses.filter(
           `[Ścieżka: ${path.title}](https://kursavio.pl/sciezki/${path.slug})`,
       ),
   ].join(", ");
-  process.stdout.write(`## ${course.id} · ${course.title}
+  document += `## ${course.id} · ${course.title}
 
 - Tytuł SEO: ${course.title} – program kursu
 - Opis SEO: ${course.summary.split(". Program opiera")[0].replace(/[.]$/, "")}. W planie: ${goal.toLocaleLowerCase("pl")}${alternative ? ` oraz ${alternative.toLocaleLowerCase("pl")}` : ""}.
@@ -59,5 +59,7 @@ for (const course of allCourses.filter(
 - Powiązane kursy: ${links || "do wyboru podczas recenzji"}.
 - Artykuł, pakiet lub ścieżka: ${suggested || "do rozważenia po przygotowaniu treści"}.
 
-`);
+`;
 }
+
+process.stdout.write(document.trimEnd() + "\n");

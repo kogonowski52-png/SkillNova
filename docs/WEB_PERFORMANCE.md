@@ -15,3 +15,5 @@ Lighthouse 13.7.0 i Chromium 156, trzy zimne uruchomienia każdego profilu na lo
 Usunięto globalne wczesne ładowanie czterech wariantów fontów. Czcionki nadal są lokalne. Niezbędny obraz hero zachowuje priorytet, a okładki i obrazy poniżej początku widoku korzystają z odroczonego ładowania. Audyt potwierdził 115 zasobów graficznych w publicznych odpowiedziach po zmianie. Desktop i mobile odnotowały niższy LCP oraz wyższy TBT. Test nie mierzył INP ani percentyla danych terenowych.
 
 W osobnej, pustej bazie wykonano próbę ze 100 000 zdarzeń i 10 000 zamówień. Pomiar planu wykonania zwrócił 16,208 ms dla 12 popularnych stron, 5,274 ms dla agregacji sprzedaży i 32,175 ms dla próbnego usunięcia starych zdarzeń. Dane wycofano. Nie mierzono syntetycznego katalogu 1000 kursów i biblioteki 500 artykułów. Dane nie prognozują wydajności produkcyjnego VPS.
+
+Rozgrzany proces Node miał około 140 MiB RSS po żądaniach strony głównej, katalogu i bloga. To obserwacja pojedynczego procesu bez roboczej kolejki, a nie limit pamięci ani wielkość pod obciążeniem. Obraz waży około 280 MB. VFS w pełnym laboratorium zużywał znacznie więcej miejsca przez sposób przechowywania warstw.
