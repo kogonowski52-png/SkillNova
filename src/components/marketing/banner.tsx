@@ -26,6 +26,7 @@ export async function MarketingBanner({
     return (
       <aside
         key={str(row.id)}
+        data-analytics-promotion
         className="container marketing-card marketing-banner"
         aria-label="Informacja od Kursavio"
       >
@@ -40,7 +41,11 @@ export async function MarketingBanner({
         <strong>{str(row.title)}</strong>
         {text?.text && <p>{text.text}</p>}
         {link?.href && (
-          <Link className="text-link" href={link.href}>
+          <Link
+            className="text-link"
+            href={link.href}
+            data-analytics-selection="promotion"
+          >
             {link.text}
           </Link>
         )}

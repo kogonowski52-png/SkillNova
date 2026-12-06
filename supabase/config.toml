@@ -51,3 +51,7 @@ content_path = "./supabase/templates/recovery.html"
 [auth.email.template.email_change]
 subject = "Potwierdź zmianę adresu w Kursavio"
 content_path = "./supabase/templates/email-change.html"
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

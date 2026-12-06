@@ -8,7 +8,19 @@ export const analyticsEvents = [
   "add_to_cart",
   "remove_from_cart",
   "begin_checkout",
+  "select_item",
+  "view_promotion",
+  "select_promotion",
 ] as const;
+
+export const analyticsVisitCookie = "kursavio-analytics-visit";
+export const analyticsVisitMaxAge = 30 * 60;
+
+export type LocalAnalyticsEvent =
+  | { event: (typeof analyticsEvents)[number]; path: string }
+  | { event: "add_payment_info"; path: "/zamowienie" }
+  | { event: "sign_up"; path: "/rejestracja" }
+  | { event: "generate_lead"; path: "/newsletter" };
 
 export const publicAnalyticsPath = z
   .string()

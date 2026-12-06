@@ -1,5 +1,7 @@
 "use server";
 
+import { collectCompletedAction } from "@/lib/marketing/analytics-server";
+
 import { platformSettings } from "@/lib/website";
 import { redirect } from "next/navigation";
 import { syncGuestCart } from "@/lib/commerce/server";
@@ -178,6 +180,8 @@ export async function confirmEmail(
   });
   if (error)
     return { error: "Link wygasł lub został już użyty. Zamów nową wiadomość." };
+  if (parsed.data.kind === "signup")
+    await collectCompletedAction({ event: "sign_up", path: "/rejestracja" });
   await clearRecovery();
   if (parsed.data.kind === "recovery") {
     if (data.session && (await markRecovery(db))) redirect("/reset-hasla");

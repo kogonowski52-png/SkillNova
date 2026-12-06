@@ -36,3 +36,7 @@ Decyzja o uruchomieniu sklepu oraz decyzja o wysyłce marketingowej są odrębne
 ## Etap 11
 
 Projekcja zakupu i zwrotu Etapu 11 jest lokalna. Aktywacja przyszłego dostawcy wymaga dowodu poprawnego odbioru tylko potwierdzonych zamówień, powtórzeń, rabatów, pełnych i częściowych zwrotów oraz odrębnych leadów. [Konwersje](CONVERSION_TRACKING.md)
+
+## Etap 11.1
+
+Potwierdzono pełny zestaw Commerce i zwrot po rabacie w laboratorium. Odbiór Gateway, HotPay offline i Finance wciąż wymaga wydzielonej infrastruktury. Sprawdzenie prywatnych wersji kursów wymaga kopii właściciela. Produkcyjna sprzedaż, HotPay sandbox i LIVE oczekują na odrębny odbiór. [Gotowość wydania](RELEASE_READINESS.md)

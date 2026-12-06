@@ -18,7 +18,12 @@ export async function AnalyticsCenter({ query }: { query: Query }) {
   const { db, mfa } = await need("pricing");
   const requested = Number(param(query, "dni", "30"));
   const days = [7, 30, 90].includes(requested) ? requested : 30;
-  const report = mfa ? await db.rpc("analytics_local_report", { days }) : null;
+  const [report, funnel] = mfa
+    ? await Promise.all([
+        db.rpc("analytics_local_report", { days }),
+        db.rpc("analytics_local_funnel", { days }),
+      ])
+    : [null, null];
   const result = obj(report?.data);
   const current = obj(result.current);
   const previous = obj(result.previous);
@@ -115,6 +120,30 @@ export async function AnalyticsCenter({ query }: { query: Query }) {
                 <p className="adm-card-body">
                   Brak zebranych zdarzeń w wybranych okresach.
                 </p>
+              )}
+            </Card>
+            <Card
+              title="Lejek wizyt ze zgodą"
+              description="Wizyta jest liczona raz na etap, gdy zdarzenia nastąpią w kolejności w ciągu tej samej wizyty."
+            >
+              {funnel?.error || !funnel?.data ? (
+                <ReadProblem />
+              ) : (
+                <dl className="adm-card-body adm-details">
+                  {[
+                    ["visits", "Wizyty"],
+                    ["catalog", "Katalog"],
+                    ["item", "Szczegóły kursu"],
+                    ["cart", "Koszyk"],
+                    ["checkout", "Zamówienie"],
+                    ["payment", "Dane płatności"],
+                  ].map(([stage, label]) => (
+                    <div key={stage}>
+                      <dt>{label}</dt>
+                      <dd>{num(obj(funnel.data)[stage])}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
             </Card>
             <Card title="Popularne strony">

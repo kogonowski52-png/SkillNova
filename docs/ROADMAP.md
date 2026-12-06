@@ -71,3 +71,7 @@ System testowy obejmuje newsletter, kampanie, automatyzacje, kody rabatowe, pole
 ## Etap 11
 
 Etap 11 rozwija SEO, blog, preferencje i lokalny pomiar. Odbiór Search Console, tagów i produkcyjnego indeksowania wymaga decyzji właściciela. Etap 12 pozostaje planem wdrożenia. [Raport](SEO_STAGE_11_REPORT.md) · [Plan wdrożenia](DEPLOYMENT_STAGE_12_PLAN.md)
+
+## Etap 11.1
+
+Uzupełnij odbiór o Gateway, HotPay offline, Finance i import dwóch zweryfikowanych paczek Studia. Odzyskaj osiem archiwów i sprawdź stan 40 wersji przed przejściem do 12A. [Gotowość wydania](RELEASE_READINESS.md)

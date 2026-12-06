@@ -41,6 +41,26 @@ test("rejestracja i potwierdzenie, koszyk gościa, zakup, Mailpit, kurs, prywatn
   baseURL,
 }) => {
   test.setTimeout(80000);
+  let visit: string | undefined;
+  if (process.env.KURSAVIO_ANALYTICS_MODE === "local") {
+    await page.goto("/kursy");
+    await page.getByRole("button", { name: "Dostosuj ustawienia" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("checkbox", { name: /Analityka/ }).check();
+    await dialog.getByRole("button", { name: "Zapisz ustawienia" }).click();
+    await expect
+      .poll(async () => {
+        visit = (await page.context().cookies()).find(
+          (cookie) => cookie.name === "kursavio-analytics-visit",
+        )?.value;
+        return visit;
+      })
+      .toMatch(/^[a-f0-9-]{36}$/);
+  }
+  const locallyRecorded = (event: "sign_up" | "add_payment_info") =>
+    adminSql(
+      `select count(*) from app_private.analytics_local_events where visit_id='${visit}' and event='${event}'`,
+    );
   await page.goto("/koszyk");
   await expect(
     page.getByRole("heading", { name: "Twój koszyk jest pusty" }),
@@ -59,8 +79,10 @@ test("rejestracja i potwierdzenie, koszyk gościa, zakup, Mailpit, kurs, prywatn
   const identity = credentials("zakup-e2e");
   const after = Date.now();
   await signUpInBrowser(page, identity, "Kursant testowy");
+  if (visit) expect(locallyRecorded("sign_up")).toBe("0");
   await confirmInBrowser(page, identity.email, "signup", after);
   await expect(page).toHaveURL(/\/panel$/);
+  if (visit) expect(locallyRecorded("sign_up")).toBe("1");
   const purchaser = api();
   expect((await purchaser.auth.signInWithPassword(identity)).error).toBeNull();
   await page.goto("/zamowienie");
@@ -75,11 +97,18 @@ test("rejestracja i potwierdzenie, koszyk gościa, zakup, Mailpit, kurs, prywatn
     page.locator("#dane-zamowienia input:invalid").first(),
   ).toBeFocused();
   const orderId = await checkoutInBrowser(page);
+  if (visit) expect(locallyRecorded("add_payment_info")).toBe("0");
   await page.getByRole("button", { name: "Przejdź do symulatora" }).click();
   await expect(page).toHaveURL(/\/platnosc-testowa\//);
   await expect(
     page.getByRole("heading", { name: "Symulator płatności" }),
   ).toBeVisible();
+  if (visit) expect(locallyRecorded("add_payment_info")).toBe("1");
+  if (process.env.KURSAVIO_STAGE11_SCREENSHOTS === "11.1")
+    await page.screenshot({
+      path: "docs/screenshots/stage-11.1/platnosc-testowa.png",
+      animations: "disabled",
+    });
   expect((await page.request.get(privateFile)).status()).toBe(404);
   await page.getByText("Scenariusze techniczne").click();
   await page.getByRole("button", { name: "Powtórz powiadomienie" }).click();

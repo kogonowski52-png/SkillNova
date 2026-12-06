@@ -8,17 +8,27 @@ import {
   type analyticsEvents,
 } from "@/lib/marketing/analytics";
 
+let pending = Promise.resolve();
+
 export function recordNavigation(
   event: (typeof analyticsEvents)[number],
   path: string,
 ) {
   if (!publicAnalyticsPath.safeParse(path).success) return;
-  void fetch("/api/analityka", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event, path }),
-    keepalive: true,
-  }).catch(() => {});
+  pending = pending
+    .then(() =>
+      fetch("/api/analityka", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event, path }),
+        keepalive: true,
+        signal: AbortSignal.timeout(6000),
+      }),
+    )
+    .then(
+      () => {},
+      () => {},
+    );
 }
 
 export function reportCartChange(event: "add_to_cart" | "remove_from_cart") {
@@ -51,6 +61,52 @@ export function AnalyticsNavigation({ enabled }: { enabled: boolean }) {
     window.addEventListener("kursavio-cart-analytics", handleCart);
     return () =>
       window.removeEventListener("kursavio-cart-analytics", handleCart);
+  }, [enabled, path]);
+  useEffect(() => {
+    if (!enabled) return;
+    function handleClick(event: MouseEvent) {
+      const link =
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>("[data-analytics-selection]")
+          : null;
+      const selection = link?.dataset.analyticsSelection;
+      if (selection === "item" || selection === "promotion")
+        recordNavigation(
+          selection === "item" ? "select_item" : "select_promotion",
+          path,
+        );
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.intersectionRatio < 0.5) continue;
+          recordNavigation("view_promotion", path);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    const observePromotions = () => {
+      document
+        .querySelectorAll("[data-analytics-promotion]")
+        .forEach((banner) => {
+          if (banner.hasAttribute("data-analytics-observed")) return;
+          banner.setAttribute("data-analytics-observed", "");
+          observer.observe(banner);
+        });
+    };
+    observePromotions();
+    const changes = new MutationObserver(observePromotions);
+    changes.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("click", handleClick, { capture: true });
+    return () => {
+      observer.disconnect();
+      changes.disconnect();
+      document
+        .querySelectorAll("[data-analytics-observed]")
+        .forEach((item) => item.removeAttribute("data-analytics-observed"));
+      document.removeEventListener("click", handleClick, { capture: true });
+    };
   }, [enabled, path]);
   return null;
 }

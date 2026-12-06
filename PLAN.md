@@ -121,3 +121,7 @@ Zrealizowano odseparowany zakres marketingu i sprawdzono jego powiązania z istn
 ## Etap 11
 
 Zakres obejmuje techniczne SEO, czytelnię i szkice CMS, preferencje urządzenia, lokalne raporty testowe i przygotowanie wdrożenia. Stan weryfikacji i blokady są zapisane w [raporcie](docs/SEO_STAGE_11_REPORT.md).
+
+## Etap 11.1
+
+Naprawy marketingu, Auth, LMS, Studia i analityki przeszły odbiór w dostępnym laboratorium. Do zamknięcia pełnego zakresu pozostały oryginalne paczki QA, trzy odseparowane zestawy płatności i finansów oraz kontrola kopii kursów. [Odbiór](docs/STAGE_11_1_REGRESSION_REPORT.md)

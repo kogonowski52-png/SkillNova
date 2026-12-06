@@ -16,6 +16,14 @@ trap 'docker exec "$container" dropdb -U postgres "$database"; rm -f "$work/infr
 docker exec "$container" pg_dump -U postgres --schema-only --no-owner --no-privileges -n auth -n storage -n extensions postgres > "$work/infrastructure.sql"
 sed -E '/^CREATE POLICY (entitled_material|certificate_owner_pdf|certificate_operator_pdf|admin_material_select|admin_material_insert|admin_material_delete|studio_[A-Za-z_]+|project_packages_(read|insert)) /d; /^CREATE TRIGGER (kursavio_|marketing_account_).+ ON auth.users /d' "$work/infrastructure.sql" | run -q
 run -qc 'create extension if not exists pgcrypto with schema extensions'
+if [[ "${1:-}" == "--fresh" ]]; then
+  for file in supabase/migrations/*.sql; do
+    run -q -1 < "$file"
+  done
+  run -q < scripts/seo/check-database.sql
+  printf '%s\n' 'Komplet migracji na pustej bazie z infrastrukturą Auth i Storage zaliczony.'
+  exit
+fi
 for file in supabase/migrations/2026120{3,4}*.sql; do
   run -q -1 < "$file"
 done

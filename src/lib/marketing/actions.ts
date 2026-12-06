@@ -1,5 +1,7 @@
 "use server";
 
+import { collectCompletedAction } from "@/lib/marketing/analytics-server";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -82,6 +84,11 @@ export async function confirmMarketing(form: FormData) {
       /* Expired and unavailable use the same outcome. */
     }
   }
+  if (ok)
+    await collectCompletedAction({
+      event: "generate_lead",
+      path: "/newsletter",
+    });
   redirect("/newsletter?stan=" + (ok ? "potwierdzono" : "link"));
 }
 

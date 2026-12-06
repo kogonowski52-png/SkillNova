@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { analyticsVisitCookie } from "@/lib/marketing/analytics";
 import {
   privacyChoice,
   privacyCookie,
@@ -57,5 +58,6 @@ export async function POST(request: Request) {
     maxAge: privacyMaxAge,
     secure: request.headers.get("origin")?.startsWith("https://") ?? false,
   });
+  response.cookies.delete(analyticsVisitCookie);
   return response;
 }

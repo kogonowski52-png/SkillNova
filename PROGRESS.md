@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 11.1 · regresja techniczna · 6 grudnia 2026
+
+Naprawiono zapis ustawień marketingu i lokalne dostarczanie poczty Auth. Wydzielone dane umożliwiły powtórzenie odbioru LMS, certyfikatów i Studia. Lokalna analityka zyskała sześć zdarzeń, lejek wizyt i próbną retencję. W laboratorium bazowym zaliczono 52 z 53 prób, w tym 9/9 Commerce, 6/6 Offers i 8/8 Marketing. Dalszy odbiór wymaga dwóch prywatnych paczek QA, laboratoriów płatniczych i weryfikacji archiwów. [Wyniki Etapu 11.1](docs/STAGE_11_1_REGRESSION_REPORT.md) · [Gotowość wydania](docs/RELEASE_READINESS.md)
+
 ## Etap 11 · SEO, blog i prywatność · 6 grudnia 2026
 
 Rozszerzono techniczne SEO, blog i administrację, zapisano 20 szkiców i wprowadzono wersjonowane preferencje urządzenia oraz lokalną analitykę. Zewnętrzni dostawcy oraz indeksowanie podglądu pozostają wyłączeni. [Raport Etapu 11](docs/SEO_STAGE_11_REPORT.md)

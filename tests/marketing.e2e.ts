@@ -55,6 +55,26 @@ async function shot(page: Page, name: string, fullPage = false) {
     caret: "hide",
   });
 }
+async function analyticsVisit(page: Page) {
+  if (process.env.KURSAVIO_ANALYTICS_MODE !== "local") return;
+  await page.goto("/kursy");
+  await page.getByRole("button", { name: "Dostosuj ustawienia" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("checkbox", { name: /Analityka/ }).check();
+  await dialog.getByRole("button", { name: "Zapisz ustawienia" }).click();
+  const findVisit = async () =>
+    (await page.context().cookies()).find(
+      (cookie) => cookie.name === "kursavio-analytics-visit",
+    )?.value;
+  await expect.poll(findVisit).toMatch(/^[a-f0-9-]{36}$/);
+  const visit = key(await findVisit());
+  return (event: "generate_lead" | "view_promotion" | "select_promotion") =>
+    Number(
+      adminSql(
+        `select count(*) from app_private.analytics_local_events where visit_id='${visit}' and event='${event}'`,
+      ),
+    );
+}
 async function actorPair() {
   const [maker, checker] = await Promise.all([
     staff("admin", "Operator QA"),
@@ -134,6 +154,7 @@ test("double opt-in gościa, działanie linków POST, wycofanie przed wysyłką 
 }) => {
   const { maker, checker } = await actorPair();
   const email = address(credentials("newsletter").email);
+  const analytics = await analyticsVisit(page);
   await page.goto("/newsletter");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await shot(page, "newsletter-formularz", true);
@@ -151,9 +172,11 @@ test("double opt-in gościa, działanie linków POST, wycofanie przed wysyłką 
       `select status from app_private.marketing_contacts where email='${email}'`,
     ),
   ).toBe("pending");
+  if (analytics) expect(analytics("generate_lead")).toBe(0);
   await shot(page, "newsletter-potwierdzenie");
   await page.getByRole("button", { name: "Potwierdzam zapis" }).click();
   await expect(page.getByRole("status")).toContainText("została potwierdzona");
+  if (analytics) expect(analytics("generate_lead")).toBe(1);
   expect(
     await marketingMachine("confirm", {
       token: confirm.searchParams.get("token"),
@@ -781,6 +804,25 @@ test("historia cen, uprawnienia promocji, treści prywatne i dobrowolne przypisa
   expect(
     (await open.rpc("marketing_public", { place: "home", target: slug })).data,
   ).toHaveLength(1);
+  const analytics = await analyticsVisit(page);
+  if (analytics) {
+    await page.goto("/");
+    const promotion = page
+      .locator("[data-analytics-promotion]")
+      .filter({ hasText: "Program ćwiczeń Kursavio QA" })
+      .first();
+    await promotion.scrollIntoViewIfNeeded();
+    await expect.poll(() => analytics("view_promotion")).toBeGreaterThan(0);
+    expect(analytics("select_promotion")).toBe(0);
+    await promotion.getByRole("link", { name: "Katalog" }).click();
+    await expect(page).toHaveURL(/\/kursy$/);
+    await expect.poll(() => analytics("select_promotion")).toBe(1);
+    if (process.env.KURSAVIO_STAGE11_SCREENSHOTS === "11.1")
+      await page.screenshot({
+        path: "docs/screenshots/stage-11.1/katalog-po-promocji.png",
+        animations: "disabled",
+      });
+  }
   await addViaDatabase(poor.client, sheet.product);
   const attributionPayload = {
     sources: {

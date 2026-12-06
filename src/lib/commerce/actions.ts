@@ -1,5 +1,7 @@
 "use server";
 
+import { collectCompletedAction } from "@/lib/marketing/analytics-server";
+
 import { createHash, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -87,6 +89,10 @@ export async function startPayment(
     });
     const started = await startGatewayAttempt(result?.data, input.key);
     if (!started) return errorResult(result?.data);
+    await collectCompletedAction(
+      { event: "add_payment_info", path: "/zamowienie" },
+      started.id,
+    );
     redirect(
       gateway.kind === "hotpay"
         ? `/panel/zamowienia/${input.id}`
@@ -114,6 +120,10 @@ export async function startPayment(
     method: input.method,
     idempotencyKey: input.key,
   });
+  await collectCompletedAction(
+    { event: "add_payment_info", path: "/zamowienie" },
+    id,
+  );
   redirect(checkoutUrl.pathname);
 }
 

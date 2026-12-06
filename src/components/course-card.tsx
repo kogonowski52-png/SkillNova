@@ -68,7 +68,11 @@ export async function CourseCard({ course }: { course: Course }) {
       <div className="course-body">
         <span className="course-category">{category.short}</span>
         <h3>
-          <Link href={`/kursy/${course.slug}`} className="course-link">
+          <Link
+            href={`/kursy/${course.slug}`}
+            className="course-link"
+            data-analytics-selection="item"
+          >
             {course.title}
           </Link>
         </h3>

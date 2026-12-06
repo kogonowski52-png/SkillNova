@@ -56,3 +56,7 @@ Starsze próby rejestracji, resetu i checkoutu nie otrzymały oczekiwanych odsy�
 | Wiadomości marketingowe | 0 |
 | Płatności | 0 |
 | Zwroty | 0 |
+
+## Kontynuacja w Etapie 11.1
+
+Wyniki tego dokumentu opisują historyczny przebieg Etapu 11. Naprawy, nowe wyniki i rejestr poszczególnych prób są w raporcie Etapu 11.1. [Raport regresji](STAGE_11_1_REGRESSION_REPORT.md)

@@ -35,7 +35,8 @@ const pathProduct = "test-commerce-sciezka";
 const chartFile = "/materialy/6b9f4ad8-f232-42fc-8ad5-3104712cd702";
 const base = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3162";
 const shots = process.env.KURSAVIO_STAGE9_SCREENSHOTS;
-const directory = "docs/screenshots/stage-9";
+const directory =
+  shots === "11.1" ? "docs/screenshots/stage-11.1" : "docs/screenshots/stage-9";
 type Buyer = Awaited<ReturnType<typeof verifiedApiUser>>;
 const id = (value: unknown) => {
   expect(value).toMatch(/^[a-f0-9-]{36}$/);
@@ -446,6 +447,8 @@ test("certyfikat ścieżki z wymaganym egzaminem, prywatny PDF, QR i korekta po 
   expect(owned.template).toBe("path-v1");
   const pdf = await page.request.get(`/certyfikaty/pliki/${certificate}`);
   expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  if (shots === "11.1")
+    await expect(page.locator(".lms-pdf-pages canvas")).toBeVisible();
   await capture(page, "certyfikat-sciezki");
   if (shots)
     await writeFile("/tmp/kursavio9-path-certificate.pdf", await pdf.body());
