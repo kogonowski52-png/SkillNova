@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { pageMeta } from "@/lib/website";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowRight, BookOpen, Check } from "lucide-react";
@@ -7,19 +9,13 @@ import { MarketingBanner } from "@/components/marketing/banner";
 import { marketingLandings } from "@/data/marketing-landings";
 import { getCatalog } from "@/lib/catalog";
 import { gross } from "@/lib/commerce/model";
-import { commerceMetadata } from "@/lib/commerce/server";
 import { marketingBlocks } from "@/lib/marketing/model";
 import { publicDatabase } from "@/lib/supabase/server";
 import { marketingConfig } from "@/lib/marketing/transport";
 import { list } from "@/lib/admin/data";
 
-export const metadata = commerceMetadata;
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
+type Props = { params: Promise<{ slug: string }> };
+const getLanding = cache(async (slug: string) => {
   const defaultPage = marketingLandings.find((item) => item.slug === slug);
   const custom = marketingConfig()
     ? list(
@@ -33,6 +29,25 @@ export default async function Page({
     : null;
   const blocks = marketingBlocks.safeParse(custom?.blocks).data;
   if (!defaultPage && (!custom || !blocks)) notFound();
+  return { defaultPage, custom, blocks };
+});
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const { defaultPage, custom } = await getLanding(slug);
+  return pageMeta(
+    typeof custom?.title === "string"
+      ? custom.title
+      : (defaultPage?.heading ?? "Kampania Kursavio"),
+    defaultPage?.intro ?? "Poznaj program i warunki nauki w Kursavio.",
+    `/kampanie/${slug}`,
+    { index: false },
+  );
+}
+
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const { defaultPage, custom, blocks } = await getLanding(slug);
   const catalog = await getCatalog();
   const course = catalog.courses.find(
     (item) => item.id === defaultPage?.course,

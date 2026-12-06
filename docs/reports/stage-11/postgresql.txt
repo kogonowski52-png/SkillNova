@@ -1,0 +1,70 @@
+BEGIN
+DO
+INSERT 0 100000
+INSERT 0 10000
+                                                                              QUERY PLAN                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2139.24..2139.27 rows=12 width=40) (actual time=16.170..16.173 rows=12 loops=1)
+   Buffers: shared hit=938
+   ->  Sort  (cost=2139.24..2139.47 rows=90 width=40) (actual time=16.169..16.171 rows=12 loops=1)
+         Sort Key: (count(*)) DESC, path
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=938
+         ->  GroupAggregate  (cost=2135.38..2137.18 rows=90 width=40) (actual time=14.059..16.089 rows=600 loops=1)
+               Group Key: path
+               Buffers: shared hit=932
+               ->  Sort  (cost=2135.38..2135.68 rows=120 width=32) (actual time=14.049..14.735 rows=20009 loops=1)
+                     Sort Key: path
+                     Sort Method: quicksort  Memory: 1081kB
+                     Buffers: shared hit=932
+                     ->  Bitmap Heap Scan on analytics_local_events  (cost=620.58..2131.24 rows=120 width=32) (actual time=0.785..4.058 rows=20009 loops=1)
+                           Recheck Cond: (recorded_at >= (now() - '30 days'::interval))
+                           Filter: (event = 'page_view'::text)
+                           Heap Blocks: exact=864
+                           Buffers: shared hit=932
+                           ->  Bitmap Index Scan on analytics_local_events_time  (cost=0.00..620.55 rows=24033 width=0) (actual time=0.713..0.714 rows=20009 loops=1)
+                                 Index Cond: (recorded_at >= (now() - '30 days'::interval))
+                                 Buffers: shared hit=68
+ Planning:
+   Buffers: shared hit=44
+ Planning Time: 0.150 ms
+ Execution Time: 16.208 ms
+(25 rows)
+
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=105.09..105.10 rows=1 width=40) (actual time=5.254..5.255 rows=1 loops=1)
+   Buffers: shared hit=447
+   ->  Bitmap Heap Scan on orders  (cost=4.53..105.08 rows=1 width=8) (actual time=0.562..5.090 rows=3451 loops=1)
+         Recheck Cond: (environment = 'test'::text)
+         Filter: ((status = 'paid'::text) AND (paid_at >= (now() - '30 days'::interval)))
+         Rows Removed by Filter: 6549
+         Heap Blocks: exact=371
+         Buffers: shared hit=447
+         ->  Bitmap Index Scan on orders_environment_time  (cost=0.00..4.53 rows=33 width=0) (actual time=0.530..0.531 rows=10002 loops=1)
+               Index Cond: (environment = 'test'::text)
+               Buffers: shared hit=76
+ Planning:
+   Buffers: shared hit=10
+ Planning Time: 0.108 ms
+ Execution Time: 5.274 ms
+(15 rows)
+
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Delete on analytics_local_events  (cost=626.55..2077.13 rows=0 width=0) (actual time=32.107..32.108 rows=0 loops=1)
+   Buffers: shared hit=41135
+   ->  Bitmap Heap Scan on analytics_local_events  (cost=626.55..2077.13 rows=24033 width=6) (actual time=7.917..12.571 rows=39971 loops=1)
+         Recheck Cond: (recorded_at < (now() - '90 days'::interval))
+         Heap Blocks: exact=1030
+         Buffers: shared hit=1164
+         ->  Bitmap Index Scan on analytics_local_events_time  (cost=0.00..620.55 rows=24033 width=0) (actual time=1.336..1.337 rows=39971 loops=1)
+               Index Cond: (recorded_at < (now() - '90 days'::interval))
+               Buffers: shared hit=134
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.049 ms
+ Execution Time: 32.175 ms
+(13 rows)
+
+ROLLBACK

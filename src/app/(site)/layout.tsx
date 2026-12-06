@@ -1,3 +1,11 @@
+import { analyticsConfig } from "@/lib/marketing/analytics-server";
+import { cookies } from "next/headers";
+import { PrivacyPreferences } from "@/components/marketing/privacy";
+import {
+  currentPrivacy,
+  privacyCookie,
+  privacyHistory,
+} from "@/lib/marketing/privacy";
 import { CartProvider } from "@/components/commerce/cart";
 import { siteCart } from "@/lib/commerce/server";
 import { FavoritesProvider } from "@/components/favorites";
@@ -17,6 +25,7 @@ export default async function SiteLayout({
     accountFavorites(),
     siteCart(),
   ]);
+  const history = privacyHistory((await cookies()).get(privacyCookie)?.value);
   return (
     <CartProvider
       key={account?.id ?? "guest"}
@@ -38,6 +47,12 @@ export default async function SiteLayout({
       >
         <main id="tresc">{children}</main>
       </FavoritesProvider>
+
+      <PrivacyPreferences
+        history={history}
+        initial={currentPrivacy(history)}
+        analyticsAvailable={!!analyticsConfig()}
+      />
       <SiteFooter />
     </CartProvider>
   );

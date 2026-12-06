@@ -1,13 +1,20 @@
 import { CartContent } from "@/components/commerce/cart";
 import { CommerceHeading } from "@/components/commerce/views";
-import { commerceMetadata, quoteCart, siteCart } from "@/lib/commerce/server";
+import { quoteCart, siteCart } from "@/lib/commerce/server";
 import { Button } from "@/components/ui/button";
 import { updateMarketingCart } from "@/lib/marketing/actions";
 import { marketingConfig } from "@/lib/marketing/transport";
 import { trackingKeys, trackingValue } from "@/lib/marketing/model";
 import { gross } from "@/lib/commerce/model";
 
-export const metadata = { title: "Koszyk", ...commerceMetadata };
+import { meta } from "@/lib/seo";
+
+export const metadata = meta(
+  "Koszyk",
+  "Sprawdź wybrane kursy, materiały i warunki dostępu.",
+  "/koszyk",
+  { index: false },
+);
 export default async function CartPage({
   searchParams,
 }: {

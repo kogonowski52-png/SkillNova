@@ -3,7 +3,7 @@ import { cache } from "react";
 import { permanentRedirect } from "next/navigation";
 import { articles as defaults } from "@/data/editorial";
 import { publicDatabase } from "@/lib/supabase/server";
-import { meta } from "@/lib/seo";
+import { meta, pathRequiresNoIndex } from "@/lib/seo";
 import { z } from "zod";
 
 export const asset = z
@@ -49,6 +49,25 @@ const blogSchema = z.object({
   art: z.number().int().min(0).max(15).optional(),
   image: asset.optional(),
   tags: z.array(z.string()).optional(),
+  updated: z.iso.date().optional(),
+  sources: z
+    .array(
+      z.tuple([
+        z.string().min(1),
+        z
+          .url({ protocol: /^https$/, hostname: z.regexes.domain })
+          .refine((value) => {
+            const url = new URL(value);
+            return !url.username && !url.password;
+          }),
+      ]),
+    )
+    .max(15)
+    .optional(),
+  related_courses: z
+    .array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/))
+    .max(8)
+    .optional(),
   sections: pairs,
   seo_title: z.string().optional(),
   seo_description: z.string().optional(),
@@ -85,6 +104,9 @@ export type PublicArticle = {
   seoTitle?: string;
   seoDescription?: string;
   tags?: string[];
+  updated?: string;
+  sources?: readonly (readonly [string, string])[];
+  relatedCourses?: string[];
 };
 export const getArticles = cache(async (): Promise<PublicArticle[]> => {
   const saved = await publicContent("blog");
@@ -119,6 +141,9 @@ export const getArticles = cache(async (): Promise<PublicArticle[]> => {
       seoTitle: value.seo_title,
       seoDescription: value.seo_description,
       tags: value.tags,
+      updated: value.updated ?? row.date ?? undefined,
+      sources: value.sources,
+      relatedCourses: value.related_courses,
     });
   }
   return [...records.values()];
@@ -143,24 +168,25 @@ export async function pageMeta(
   options: Parameters<typeof meta>[3] = {},
 ) {
   const override = await getSeo(path);
-  const base = meta(
+  const canonical =
+    options.canonical === undefined ? override?.canonical : options.canonical;
+  return meta(
     override?.title ?? title,
     override?.description ?? description,
     path,
     {
       ...options,
       index: options.index !== false && override?.index !== false,
+      canonical:
+        canonical && pathRequiresNoIndex(canonical) ? undefined : canonical,
       image: override?.image ?? options.image,
     },
   );
-  return override?.canonical
-    ? { ...base, alternates: { canonical: override.canonical } }
-    : base;
 }
 export async function redirectOldPath(path: string) {
   const result = await publicDatabase()?.rpc("website_redirect", { path });
   const target = internalLink.safeParse(result?.data);
-  if (target.success) permanentRedirect(target.data);
+  if (target.success && target.data !== path) permanentRedirect(target.data);
 }
 const settingsSchema = z.object({
   registration: z.boolean(),

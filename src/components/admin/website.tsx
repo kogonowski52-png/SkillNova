@@ -1,3 +1,4 @@
+import { indexingEnabled, searchConsoleVerification, siteUrl } from "@/lib/seo";
 import { createHash } from "node:crypto";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -225,6 +226,26 @@ function ContentForm({
             maxLength={80000}
           />
           <Area name="tags" label="Tagi" value={lines(data.tags)} rows={2} />
+          <Field
+            name="updated"
+            label="Data istotnej aktualizacji"
+            type="date"
+            value={str(data.updated)}
+          />
+          <Area
+            name="sources"
+            label="Źródła"
+            value={pairLines(data.sources)}
+            rows={3}
+            hint="Każde źródło w osobnym wierszu jako nazwa | adres HTTPS."
+          />
+          <Area
+            name="related_courses"
+            label="Powiązane kursy"
+            value={lines(data.related_courses)}
+            rows={3}
+            hint="Wpisz identyfikator adresu kursu, po jednym w wierszu."
+          />
           <Field
             name="seo_title"
             label="Meta title"
@@ -716,6 +737,28 @@ export async function SeoCenter({ query }: { query: Query }) {
         }
       />
       <div className="adm-stack">
+        <Card title="Gotowość do indeksowania">
+          <p>
+            Adres kanoniczny: {siteUrl.origin}. Indeksowanie globalne:{" "}
+            {indexingEnabled() ? "włączone" : "wyłączone"}.
+          </p>
+          <p>
+            Znacznik HTML Search Console:{" "}
+            {searchConsoleVerification() ? "skonfigurowany" : "nieaktywny"}.
+            Weryfikacja domeny i przesłanie mapy wymagają dostępu właściciela.
+          </p>
+          <nav className="pill-row" aria-label="Narzędzia SEO">
+            <Link href="/sitemap.xml" className="pill">
+              Mapa witryny
+            </Link>
+            <Link href="/robots.txt" className="pill">
+              Robots.txt
+            </Link>
+            <Link href="/administracja/blog" className="pill">
+              Blog i szkice
+            </Link>
+          </nav>
+        </Card>
         <Card title="Audyt katalogu">
           <Filters path={path} query={query} search="Szukaj po ścieżce" />
           {report.failed ? (

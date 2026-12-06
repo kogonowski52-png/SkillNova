@@ -44,3 +44,7 @@ Odczyt i skład ofert wymagają uprawnienia cennika. Zapis, archiwizacja i zatwi
 ## Operacje marketingowe
 
 Panel stosuje istniejące role i centralne uprawnienia. Krytyczna akceptacja kampanii i promocji wymaga AAL2, dopuszczonej roli i innego administratora przy zatwierdzeniu. Eksport odbiorców jest ograniczony do właściciela z AAL2 i rejestrowany. [Macierz marketingu](MARKETING_SECURITY.md)
+
+## Etap 11
+
+Analityka korzysta z uprawnienia `pricing` na trasie i w RPC oraz wymaga AAL2 przy odczycie agregatów. Nie dodano eksportu analitycznego. Edycja SEO i bloga nadal korzysta z dotychczasowych uprawnień, audytu i MFA dla krytycznych zmian.

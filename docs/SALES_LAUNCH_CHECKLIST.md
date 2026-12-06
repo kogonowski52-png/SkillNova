@@ -32,3 +32,7 @@ Przed sprzedażą pakietów lub Premium zatwierdź dokładny zakres biblioteki, 
 ## Promocje i wysyłka marketingowa
 
 Decyzja o uruchomieniu sklepu oraz decyzja o wysyłce marketingowej są odrębne. Przed prezentacją publicznych promocji wymagane są przegląd udokumentowanej historii cen, akceptacja zasad, odbiór treści, gotowość produktów i weryfikacja wypisania. [Bramki marketingu](MARKETING_LAUNCH_CHECKLIST.md)
+
+## Etap 11
+
+Projekcja zakupu i zwrotu Etapu 11 jest lokalna. Aktywacja przyszłego dostawcy wymaga dowodu poprawnego odbioru tylko potwierdzonych zamówień, powtórzeń, rabatów, pełnych i częściowych zwrotów oraz odrębnych leadów. [Konwersje](CONVERSION_TRACKING.md)

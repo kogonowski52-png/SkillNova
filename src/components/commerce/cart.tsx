@@ -33,6 +33,7 @@ import {
   type Lines,
   type Product,
 } from "@/lib/commerce/model";
+import { reportCartChange } from "@/components/marketing/analytics";
 import { Button } from "@/components/ui/button";
 
 const CartContext = createContext<{
@@ -91,6 +92,8 @@ export function CartProvider({
             ? "Usunięto z koszyka."
             : "Połączono koszyki.",
       );
+      if (operation === "add") reportCartChange("add_to_cart");
+      if (operation === "remove") reportCartChange("remove_from_cart");
       router.refresh();
       return true;
     } catch {

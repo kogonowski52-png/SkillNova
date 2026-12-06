@@ -54,3 +54,7 @@ Siedem migracji Etapu 9 dodaje pięć prywatnych tabel z RLS. Są to `offer_vers
 ## Migracje marketingowe
 
 Migracje `202612040022`–`202612040027` dodają 14 tabel prywatnych z RLS. Zapis celu kampanii i jego wersji jest odrębny od zgód operacyjnych. Koszyk przechowuje kod testowy, zamówienie migawkę atrybucji, a pozycja cenę przed rabatem obok kwoty rzeczywiście zapłaconej. Publiczne odczyty marketingu ograniczają się do jawnych projekcji. [Model rabatów](DISCOUNT_CODES.md) · [Procedury i RLS](MARKETING_SECURITY.md)
+
+## Etap 11
+
+Migracje z 6 grudnia dodają projekcję flag sitemap, walidację pól bloga i krawędzi przekierowań, prywatne zdarzenia lokalne oraz 20 szkiców w istniejącym CMS. Odczyt raportu wymaga uprawnienia cenowego oraz AAL2. [Zdarzenia](ANALYTICS_EVENTS.md)

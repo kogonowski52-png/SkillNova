@@ -29,3 +29,7 @@ RLS i prywatny schemat chronią banki oraz klucze odpowiedzi. Otwarte podejścia
 ## Sprzedaż Etapu 8A
 
 Testowe płatności nie korzystają z klucza service role. Webhook sprawdza HMAC na niezmienionych bajtach, a przyjęcie zdarzenia porównuje sesję, środowisko, kwotę i walutę z wierszem próby oraz zamówienia. Sprzedaż jest domyślnie wyłączona, a baza ogranicza nadania symulowane do syntetycznych kursów. [Zabezpieczenia](ORDER_SECURITY.md)
+
+## Etap 11
+
+Trasy prywatne mają dyrektywę noindex niezależnie od indeksowania domeny. Autoryzację, MFA i RLS zachowano. Serwer odrzuca zewnętrzne żądania zapisu preferencji oraz zdarzenia z danymi prywatnymi lub kwotami. [Polityka indeksowania](SEO_INDEXING_POLICY.md) · [Prywatność analityki](ANALYTICS_PRIVACY.md)

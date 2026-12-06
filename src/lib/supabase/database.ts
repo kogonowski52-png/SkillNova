@@ -257,6 +257,12 @@ export type Database = {
         unknown
       >;
       admin_certificate_file: Rpc<{ document: string }, unknown>;
+      analytics_record_local: Rpc<
+        { raw: string; issued: number; signature: string },
+        undefined
+      >;
+      analytics_local_report: Rpc<{ days: number }, unknown>;
+      website_sitemap_flags: Rpc<{ targets: string[] }, unknown>;
       website_seo: Rpc<{ path: string }, unknown>;
       platform_public_settings: Rpc<Empty, unknown>;
       website_public: Rpc<{ content_kind: string; target?: string }, unknown>;

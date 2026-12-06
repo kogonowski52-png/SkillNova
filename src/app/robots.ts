@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
-import { siteIndexable, siteUrl } from "@/lib/seo";
+import { indexingEnabled, siteUrl } from "@/lib/seo";
+export const dynamic = "force-dynamic";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    ...(siteIndexable && { sitemap: new URL("/sitemap.xml", siteUrl).href }),
+    ...(indexingEnabled() && {
+      sitemap: new URL("/sitemap.xml", siteUrl).href,
+    }),
   };
 }

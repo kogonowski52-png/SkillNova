@@ -167,6 +167,7 @@ function parseContent(form: RecordData) {
       "image",
       "seo_title",
       "seo_description",
+      "updated",
     ],
     seo: ["path", "title", "description", "image", "canonical"],
     policy: ["title", "body"],
@@ -182,6 +183,9 @@ function parseContent(form: RecordData) {
   }
   if (kind === "blog") {
     fields.tags = lines(form.tags);
+    if (str(form.sources)) fields.sources = pairs(form.sources);
+    if (str(form.related_courses))
+      fields.related_courses = lines(form.related_courses);
     fields.sections = pairs(form.sections);
     fields.minutes = validNumber(form.minutes);
     fields.art = validNumber(form.art) || 0;

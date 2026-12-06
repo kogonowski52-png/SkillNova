@@ -49,3 +49,7 @@ Sekcje Pakiety, Ścieżki i Kursavio Premium pokazują wersje, skład, ceny z ce
 ## Centrum marketingowe
 
 Pod `/administracja/marketing` znajdują się m.in. lista odbiorców, kreator z podglądem mobilnym, harmonogramy, kody, promocje, CMS i raporty. Dane adresowe są maskowane w widoku, a eksport podlega odrębnej autoryzacji i audytowi. [Kampanie](EMAIL_CAMPAIGNS.md) · [Krytyczne uprawnienia](MARKETING_SECURITY.md)
+
+## Etap 11
+
+Centrum SEO pokazuje stan indeksowania i znacznika Search Console oraz linki do mapy, robots i redakcji bloga. Widok Analityka używa istniejącego AdminShell i przedstawia zdarzenia lokalne oraz podsumowania potwierdzonych zamówień testowych. [SEO](SEO.md) · [Konwersje](CONVERSION_TRACKING.md)

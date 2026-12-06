@@ -1,0 +1,9 @@
+# Audyt publicznych adresów
+
+Porównanie zaczęło się od buildu wersji `0b000a3` na porcie 3100. Odtworzenie audytu: `PLAYWRIGHT_CHROMIUM=/usr/bin/chromium npm run seo:audit -- http://127.0.0.1:3101`. Chromium parsował odpowiedź HTML dla robota bez uruchamiania skryptów strony. Badanie uwzględniało tytuł, opis, nagłówki, język, canonical, robots, Open Graph, typy JSON-LD, obrazy, alt i odsyłacze.
+
+Zestaw zawiera 161 adresów, m.in. 100 zapowiedzi, osobny program lekcji próbnej i samą lekcję, 10 kategorii, 6 pakietów, 8 ścieżek, Premium, 6 kampanii, blog, strony informacyjne dostępne w demo i kontrolę prywatnych tras. Przed zmianami 155 adresów zwracało 200, 2 zwracały 307 do logowania, a 4 zwracały 404 (trzy później dodane kategorie bloga i adres kontrolny). 197 unikalnych linków wewnętrznych nie zawierało błędu HTTP 4xx ani 5xx.
+
+Po zmianach trzy kategorie odpowiadają 200. Jedno zamierzone 404 pozostaje w audycie. Żądania katalogu ze zwykłą paginacją mają własny canonical, a odfiltrowane wyniki dostają noindex bez kanonicznego celu. Test drugiej lokalnej instancji sprawdza sitemapę z flagą włączoną, przy braku publicznej ekspozycji portu.
+
+Końcowy audyt objął 158 odpowiedzi 200, 2 przekierowania do logowania i 1 kontrolne 404. Na 158 dostępnych stronach występują tytuł, opis, Open Graph i jeden H1. 157 podaje canonical, a odfiltrowana lista celowo go pomija. Porównano 200 unikalnych linków wewnętrznych i 115 publicznych obrazów. Brak błędów 4xx i 5xx w linkach i brak niedostępnych plików. Obrazy w HTML mają atrybut alt, przy dekoracji może być pusty. W katalogu pozostają powtórzenia tytułów dla widoków wyszukiwania i kilku różnych typów stron oraz wspólny opis wyników katalogu. Nie porównano automatycznie całych tekstów w celu oceny duplikacji semantycznej. [Wyniki źródłowe](reports/stage-11/README.md)

@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 11 · SEO, blog i prywatność · 6 grudnia 2026
+
+Rozszerzono techniczne SEO, blog i administrację, zapisano 20 szkiców i wprowadzono wersjonowane preferencje urządzenia oraz lokalną analitykę. Zewnętrzni dostawcy oraz indeksowanie podglądu pozostają wyłączeni. [Raport Etapu 11](docs/SEO_STAGE_11_REPORT.md)
+
 ## Etap 10 · marketing w środowisku testowym · 5 grudnia 2026
 
 Newsletter z potwierdzeniem zapisu, preferencje, kampanie i kolejka Mailpit, automatyzacje, polecenia, rabaty w istniejącym checkout, historia cen, strony docelowe i raporty korzystają z lokalnego PostgreSQL i Supabase. Przygotowano 39 zrzutów Chromium, 14 szablonów e-mail w dwóch formatach i 15 kreacji. Publiczne strony pokazują zapowiedzi. Produkcja, płatności, wysyłka zewnętrzna i reklamy pozostają wyłączone. [Raport odbioru](docs/MARKETING_STAGE_10_REPORT.md) · [Galeria](docs/screenshots/stage-10/README.md) · [Plan Etapu 11](docs/SEO_STAGE_11_PLAN.md)

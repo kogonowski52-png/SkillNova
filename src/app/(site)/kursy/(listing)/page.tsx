@@ -15,19 +15,41 @@ import {
   type FilterKey,
   type SearchParams,
 } from "@/domain/filters";
-import { meta } from "@/lib/seo";
+import { siteUrl, structuredData } from "@/lib/seo";
+import { pageMeta } from "@/lib/website";
 
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  const filters = parseFilters(await searchParams);
-  return meta(
-    "Katalog kursów online",
+  const { courses, categoryById, mode } = await getCatalog();
+  const names = Object.fromEntries(
+    Object.values(categoryById).map(({ id, name }) => [id, name]),
+  );
+  const { strona, ...filters } = parseFilters(await searchParams, names);
+  const number = Number(strona ?? 1);
+  const filtered = Object.keys(filters).length > 0;
+  const page = Math.min(
+    number,
+    Math.max(1, Math.ceil(courses.length / pageSize)),
+  );
+  const title =
+    page > 1 && !filtered
+      ? `Katalog kursów online – strona ${page}`
+      : "Katalog kursów online";
+  return pageMeta(
+    title,
     "Przeglądaj programy kursów Kursavio według kategorii, ceny i poziomu. Wybierz zajęcia dopasowane do Twojego celu.",
     "/kursy",
-    { index: Object.keys(filters).length === 0 },
+    {
+      index: !filtered && number === page && mode !== "unavailable",
+      canonical: filtered
+        ? false
+        : page > 1
+          ? `/kursy?strona=${page}`
+          : undefined,
+    },
   );
 }
 
@@ -51,6 +73,24 @@ export default async function Catalog({
 
   return (
     <>
+      {records.length > 0 &&
+        !Object.keys(filters).some((key) => key !== "strona") && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: structuredData({
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                itemListElement: records.map((course, index) => ({
+                  "@type": "ListItem",
+                  position: (page - 1) * pageSize + index + 1,
+                  name: course.title,
+                  url: new URL(`/kursy/${course.slug}`, siteUrl).href,
+                })),
+              }),
+            }}
+          />
+        )}
       <div className="page-banner">
         <div className="container">
           <Breadcrumb items={[["Kursy", "/kursy"]]} />

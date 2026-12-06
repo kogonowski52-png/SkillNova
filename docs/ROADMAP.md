@@ -67,3 +67,7 @@ Pakiety, ścieżki i Premium korzystają z odseparowanego checkoutu. Marketing m
 ## Etap 10 · marketing
 
 System testowy obejmuje newsletter, kampanie, automatyzacje, kody rabatowe, polecenia, CMS, atrybucję i budżet. Uruchomienie produkcyjne wymaga spełnienia warunków odbioru. Etap 11 ma wyłącznie udokumentowany plan. [Odbiór Etapu 10](MARKETING_STAGE_10_REPORT.md) · [Plan Etapu 11](SEO_STAGE_11_PLAN.md)
+
+## Etap 11
+
+Etap 11 rozwija SEO, blog, preferencje i lokalny pomiar. Odbiór Search Console, tagów i produkcyjnego indeksowania wymaga decyzji właściciela. Etap 12 pozostaje planem wdrożenia. [Raport](SEO_STAGE_11_REPORT.md) · [Plan wdrożenia](DEPLOYMENT_STAGE_12_PLAN.md)

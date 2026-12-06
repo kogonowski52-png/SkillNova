@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { catalogReader, getCatalog } from "@/lib/catalog";
 import { categoryStyle } from "@/components/category-visual";
 import { duration, formats, levels, priceLabel } from "@/domain/course";
+import { courseIndexable, siteUrl, structuredData } from "@/lib/seo";
 import { pageMeta, redirectOldPath } from "@/lib/website";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,9 +36,7 @@ export async function generateMetadata({ params }: Props) {
     notFound();
   }
   return pageMeta(course.seo.title, course.seo.description, `/kursy/${slug}`, {
-    index:
-      course.status === "published" &&
-      !course.slug.startsWith("test-sprzedazy-"),
+    index: courseIndexable(course),
     image: coverSource(course.cover.art, course.cover.asset),
   });
 }
@@ -109,6 +108,30 @@ export default async function CoursePage({ params }: Props) {
           ];
   return (
     <>
+      {courseIndexable(course) && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: structuredData({
+              "@context": "https://schema.org",
+              "@type": "Course",
+              name: course.title,
+              description: course.summary,
+              inLanguage: "pl",
+              url: new URL(`/kursy/${slug}`, siteUrl).href,
+              image: new URL(
+                coverSource(course.cover.art, course.cover.asset),
+                siteUrl,
+              ).href,
+              provider: {
+                "@type": "Organization",
+                name: "Kursavio",
+                url: siteUrl.origin,
+              },
+            }),
+          }}
+        />
+      )}
       <section className="course-stage" style={categoryStyle(category)}>
         <div className="container">
           <Breadcrumb

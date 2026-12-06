@@ -10,12 +10,23 @@ import {
 import { getOutline, learningHref } from "@/lib/lms/server";
 import { meta } from "@/lib/seo";
 
-export const metadata = meta(
-  "Bezpłatna lekcja próbna",
-  "Przećwicz tworzenie poleceń z kontekstem i formatem.",
-  "/kursy/pierwsze-polecenie-dla-ai/lekcja",
-  { index: false },
-);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const course = await catalogReader.findBySlug(slug);
+  if (course?.status !== "published" || course.access !== "public_sample") {
+    return { title: "Lekcja", robots: { index: false, follow: false } };
+  }
+  return meta(
+    "Bezpłatna lekcja próbna",
+    course.summary,
+    `/kursy/${slug}/lekcja`,
+    { index: false },
+  );
+}
 
 export default async function Lesson({
   params,

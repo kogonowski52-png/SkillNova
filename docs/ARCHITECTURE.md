@@ -58,3 +58,7 @@ Oferta ma wersję prywatną. Wspólny checkout zapisuje cenę, typ, zasady i upo
 ## Marketing i sprzedaż
 
 Marketing wykorzystuje konto, katalog, checkout i ewidencję kosztów. Prywatne procedury PostgreSQL przechowują dowody zgód, rezerwacje rabatów, harmonogramy i migawki źródeł zamówienia. Worker dzieli cykl wykonania z procesem sprzedażowym i utrzymuje odrębne zadania i limity dla poczty marketingowej. [Integracja marketingowa](MARKETING.md) · [Bezpieczeństwo marketingu](MARKETING_SECURITY.md)
+
+## Etap 11
+
+Publiczne metadane wykorzystują wspólną politykę SEO i wersje CMS. Projekcje SEO i zgód działają w warstwie serwera. Opcjonalny zbiór analityki w prywatnym schemacie jest odrębny od raportowania finansowego. [SEO](SEO.md) · [Prywatność analityki](ANALYTICS_PRIVACY.md)

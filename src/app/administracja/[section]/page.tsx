@@ -1,3 +1,4 @@
+import { AnalyticsCenter } from "@/components/admin/analytics";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { AdminOffers } from "@/components/offers/admin-offers";
@@ -173,6 +174,8 @@ export default async function AdminSection({
       return <Cms query={query} />;
     case "blog":
       return <BlogAdmin />;
+    case "analityka":
+      return <AnalyticsCenter query={query} />;
     case "seo":
       return <SeoCenter query={query} />;
     case "dokumenty":

@@ -117,3 +117,7 @@ Zakres odbioru opisuje [raport Etapu 9](docs/PACKAGES_STAGE_9_REPORT.md). Właś
 ## Etap 10
 
 Zrealizowano odseparowany zakres marketingu i sprawdzono jego powiązania z istniejącymi zamówieniami. Przed produkcją obowiązują odbiór prawny i decyzja właściciela, konfiguracja dostawcy poczty, weryfikacja domeny i gotowość promowanych kursów. Etap 11 jest na etapie dokumentacji. [Bramki uruchomienia](docs/MARKETING_LAUNCH_CHECKLIST.md) · [Plan Etapu 11](docs/SEO_STAGE_11_PLAN.md)
+
+## Etap 11
+
+Zakres obejmuje techniczne SEO, czytelnię i szkice CMS, preferencje urządzenia, lokalne raporty testowe i przygotowanie wdrożenia. Stan weryfikacji i blokady są zapisane w [raporcie](docs/SEO_STAGE_11_REPORT.md).

@@ -2,7 +2,7 @@
 
 ## Node i VPS
 
-Użyj Node.js 24 i lockfile z Git. W środowisku produkcyjnym przekaż `SITE_URL` z poprawnym origin HTTPS przy budowie. Włącz `SITE_INDEXABLE=true` po weryfikacji domeny i decyzji o indeksowaniu. Domyślna konfiguracja wyłącza indeksowanie. Parametry filtrów, nieukończone kursy i panel demo zachowują `noindex` również przy aktywnym indeksowaniu serwisu.
+Użyj Node.js 24 i lockfile z Git. Domena kanoniczna dla wszystkich środowisk to `https://kursavio.pl`. Włącz `SITE_INDEXABLE=true` po weryfikacji domeny i decyzji o indeksowaniu. Domyślna konfiguracja wyłącza indeksowanie. Parametry filtrów, nieukończone kursy i panel demo zachowują `noindex` również przy aktywnym indeksowaniu serwisu.
 
 ```bash
 npm ci
@@ -16,7 +16,7 @@ Na VPS użyj menedżera procesów i reverse proxy, które terminują HTTPS, narz
 ## Kontener
 
 ```bash
-docker build --build-arg SITE_URL=https://kursavio.pl --build-arg SITE_INDEXABLE=false -t kursavio .
+docker build --build-arg SITE_INDEXABLE=false -t kursavio .
 docker run --rm -p 127.0.0.1:3000:3000 kursavio
 ```
 
@@ -62,3 +62,7 @@ Zastosuj migracje `202612040002`–`202612040005`. Produkcyjny runtime ma domyś
 ## Etap 8B
 
 Etap 8B dodaje migracje `202612040006`–`202612040008`. Lokalne laboratorium wymaga osobnego Supabase, oddzielnych kluczy, serwera bramki i workera. Tryby `sandbox` i `live` są rozpoznawane, a sprzedaż w obu pozostaje zamknięta. [Instrukcja](HOTPAY_CONFIGURATION.md)
+
+## Etap 11
+
+Do sprawdzenia gotowości użyj `/api/health` i `/api/readiness`. Szczegóły dotyczące VFS, przekazania CA i kontekstu opisuje [budowa Docker](DOCKER_BUILD_RELIABILITY.md). Kolejność przyszłego uruchomienia opisuje [plan Etapu 12](DEPLOYMENT_STAGE_12_PLAN.md).

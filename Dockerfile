@@ -13,9 +13,8 @@ RUN --mount=type=bind,from=npm_cache,target=/root/.npm/_cacache,rw \
 
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
-ARG SITE_URL=https://kursavio.pl
 ARG SITE_INDEXABLE=false
-ENV SITE_URL=$SITE_URL SITE_INDEXABLE=$SITE_INDEXABLE NEXT_TELEMETRY_DISABLED=1
+ENV SITE_INDEXABLE=$SITE_INDEXABLE NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build

@@ -3,9 +3,14 @@ import {
   Signup,
   marketingAnswers,
 } from "@/components/marketing/public";
-import { commerceMetadata } from "@/lib/commerce/server";
+import { meta } from "@/lib/seo";
 
-export const metadata = { title: "Newsletter Kursavio", ...commerceMetadata };
+export const metadata = meta(
+  "Newsletter Kursavio",
+  "Poradniki o danych, AI i projektowaniu. W każdej chwili możesz zmienić preferencje.",
+  "/newsletter",
+  { index: false },
+);
 export default async function Page({
   searchParams,
 }: {

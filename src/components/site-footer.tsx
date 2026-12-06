@@ -76,6 +76,7 @@ export async function SiteFooter() {
           <div>
             <Link href="/polityka-prywatnosci">Prywatność</Link>
             <Link href="/regulamin">Regulamin</Link>
+            <a href="#preferencje-prywatnosci">Preferencje cookies</a>
             {policies
               .filter(
                 (row) => row.active && !row.archived && row.slug === "cookies",

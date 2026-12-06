@@ -9,3 +9,7 @@
 - [ ] Właściciel podjął odrębną decyzję o uruchomieniu każdej kampanii.
 
 Mailpit nie potwierdza dostarczalności do rzeczywistych skrzynek. Nie skonfigurowano dostawcy produkcyjnego.
+
+## Etap 11
+
+Przed aktywacją tagów zatwierdź wersję treści, podstawy i retencję. Przetestuj odmowę, odrębną zgodę i wycofanie w narzędziu sieciowym. Sprawdź aktualne kontrakty oraz izolację pomiaru konwersji. [Pomiar](CONVERSION_TRACKING.md)

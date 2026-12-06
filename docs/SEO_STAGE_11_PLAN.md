@@ -6,4 +6,4 @@
 4. Ocenić Google Analytics, Google Ads i Meta, ich cele, zakres danych, zarządzanie zgodami analitycznymi i retencję.
 5. Przygotować próby wydajności i dostępności oraz procedurę kontroli publikacji i monitorowania błędów.
 
-Ten etap obejmuje wyłącznie plan.
+Stan implementacji i odbioru opisano w [raporcie Etapu 11](SEO_STAGE_11_REPORT.md).

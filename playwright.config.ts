@@ -24,6 +24,9 @@ export default defineConfig({
       },
   projects: [
     { name: "functional", testMatch: "**/site.e2e.ts" },
+    { name: "seo", testMatch: "**/stage11-seo.e2e.ts" },
+    { name: "privacy", testMatch: "**/stage11-privacy.e2e.ts" },
+    { name: "analytics", testMatch: "**/stage11-analytics.e2e.ts" },
     {
       name: "offers",
       testMatch: "**/offers.e2e.ts",

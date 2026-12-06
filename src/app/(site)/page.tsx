@@ -1,3 +1,4 @@
+import { siteUrl, structuredData } from "@/lib/seo";
 import { MarketingBanner } from "@/components/marketing/banner";
 import { Signup } from "@/components/marketing/public";
 import Image from "next/image";
@@ -228,6 +229,18 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: structuredData({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Kursavio",
+            url: siteUrl.href,
+            inLanguage: "pl",
+          }),
+        }}
+      />
       <Hero
         plannedCount={
           publicCourses.filter((course) => course.status === "coming_soon")

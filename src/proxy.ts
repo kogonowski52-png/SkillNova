@@ -2,9 +2,18 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { authCookieOptions, supabaseConfig } from "@/lib/supabase/config";
 
+import { indexingEnabled, pathRequiresNoIndex } from "@/lib/seo";
+
 export async function proxy(request: NextRequest) {
   const config = supabaseConfig();
-  let response = NextResponse.next({ request });
+  function next() {
+    const response = NextResponse.next({ request });
+    if (!indexingEnabled() || pathRequiresNoIndex(request.nextUrl.pathname)) {
+      response.headers.set("X-Robots-Tag", "noindex");
+    }
+    return response;
+  }
+  let response = next();
   if (
     !config ||
     !request.cookies
@@ -18,7 +27,7 @@ export async function proxy(request: NextRequest) {
       getAll: () => request.cookies.getAll(),
       setAll: (entries) => {
         for (const { name, value } of entries) request.cookies.set(name, value);
-        response = NextResponse.next({ request });
+        response = next();
         for (const { name, value, options } of entries)
           response.cookies.set(name, value, options);
       },
