@@ -133,3 +133,7 @@ Odzyskanie oryginalnych kopii i test importu QA są warunkami zamknięcia odbior
 ## Etap 12A
 
 Zakres przygotowawczy stagingu wykonano równolegle z otwartym odbiorem Etapu 11.2. Kolejny odbiór wymaga osobnego hosta, oryginalnych kopii kursów i pełnej próby odzyskania usług. [Raport](docs/STAGE_12A_REPORT.md)
+
+## Etap 12B
+
+Po udostępnieniu dostępu uruchomić prywatny staging na VPS według istniejącego Compose. Sprawdzić zaporę, certyfikat, SMTP i alarm, odtworzyć kopię w odseparowanej instalacji, uruchomić 21 prób w oddzielnym laboratorium i wykonać pełne testy wydajności. Wstępne próby lokalne, wyniki i zależności ujęto w raporcie. [Etap 12B](docs/STAGE_12B_REPORT.md)

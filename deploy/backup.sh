@@ -57,18 +57,7 @@ resume
 name="kursavio-stage-$(date -u +%Y%m%dT%H%M%SZ).cms"
 digest=$(python3 scripts/ops/sealed-bundle.py seal "$scratch/plain" "$destination/$name" "$KURSAVIO_BACKUP_RECIPIENT_CERT")
 printf '%s  %s\n' "$digest" "$name" > "$destination/$name.sha256"
-sftp -q -b - -oBatchMode=yes -oStrictHostKeyChecking=yes "$KURSAVIO_BACKUP_SFTP" <<SFTP
-cd "$KURSAVIO_BACKUP_REMOTE_DIR"
-put "$destination/$name" "$name.part"
-get "$name.part" "$scratch/remote.cms"
-SFTP
-[[ $(sha256sum < "$scratch/remote.cms" | cut -d' ' -f1) == "$digest" ]]
-sftp -q -b - -oBatchMode=yes -oStrictHostKeyChecking=yes "$KURSAVIO_BACKUP_SFTP" <<SFTP
-cd "$KURSAVIO_BACKUP_REMOTE_DIR"
-put "$destination/$name.sha256" "$name.sha256.part"
-rename "$name.part" "$name"
-rename "$name.sha256.part" "$name.sha256"
-SFTP
+bash deploy/transfer-backup.sh "$destination/$name" "$scratch"
 if (( 10#$retention > 0 )); then
   find "$destination" -maxdepth 1 -type f -mtime "+$retention" \
     -regextype posix-extended -regex '.*/kursavio-stage-[0-9]{8}T[0-9]{6}Z\.cms(\.sha256)?' -delete

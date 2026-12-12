@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 12B · przygotowanie prywatnego stagingu
+
+Lokalnie zaliczono rotację sesji Studio Workera przy aktywnej CAPTCHA, syntetyczny import i prywatny PDF. Commerce Worker ponowił dostawę do Mailpit, a kopia testowa przeszła SFTP, kontrolę sum i odczyt. Na osobno odtworzonych usługach kursant z przyznanym dostępem pobrał prywatną próbkę. Wykonano dłuższe fale 10–100 klientów. Odbiór właścicielskiego VPS, 21 scenariuszy płatniczych, oryginałów kursów i pełnej próby wydajności pozostaje otwarty. [Raport](docs/STAGE_12B_REPORT.md)
+
 ## Etap 12A · przygotowanie wdrożenia · 6 grudnia 2026
 
 Przygotowano staging dla obu wariantów Supabase, HTTPS, ograniczenia dostępu, kopie szyfrowane oraz ręcznie zatwierdzane wdrożenia. Sprawdzono lokalny reverse proxy, migracje, bezpieczeństwo aplikacji i publiczne obciążenie do 100 klientów. Odbiór 11.2 pozostaje otwarty. Brakuje oryginalnych materiałów, 21 prób płatniczych i pełnego odtworzenia w nowym stagingu. [Raport](docs/STAGE_12A_REPORT.md)

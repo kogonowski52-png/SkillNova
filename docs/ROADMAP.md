@@ -83,3 +83,7 @@ Odzyskanie oryginalnych kopii i test importu QA są warunkami zamknięcia odbior
 ## Etap 12A
 
 Zakres przygotowawczy stagingu wykonano równolegle z otwartym odbiorem Etapu 11.2. Kolejny odbiór wymaga osobnego hosta, oryginalnych kopii kursów i pełnej próby odzyskania usług. [Raport](STAGE_12A_REPORT.md)
+
+## Etap 12B
+
+Próby lokalne potwierdziły sesję techniczną Studia, prywatny PDF, import syntetyczny, pocztę testową oraz ścieżkę od odtworzonej bazy do chronionego pliku. Następny odbiór obejmuje rzeczywisty VPS, niezależne kopie właścicielskie, 21 prób płatniczych i dłuższy ruch przez chronione trasy. Oryginały kursów pozostają osobnym warunkiem. [Etap 12B](STAGE_12B_REPORT.md)

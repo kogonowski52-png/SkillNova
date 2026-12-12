@@ -1,5 +1,7 @@
-import { readFile } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { randomInt, randomUUID } from "node:crypto";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { PDFArray, PDFDocument, PDFName } from "pdf-lib";
 import { renderBook } from "../scripts/courses/book";
@@ -468,4 +470,94 @@ test("partia wymaga MFA i jest atomowa przy rozbieżnej sumie", async () => {
       `delete from app_private.studio_jobs where id in ('${first}','${second}') and state='review';`,
     );
   }
+});
+
+test("konto techniczne importuje syntetyczny szkic i generuje prywatny PDF", async ({
+  page,
+}, testInfo) => {
+  const worker = process.env.KURSAVIO_STUDIO_MACHINE_TEST_USER_ID;
+  test.skip(
+    !worker || !/^[a-f0-9-]{36}$/.test(worker),
+    "Wymagana odrębna sesja techniczna przypisana do fixture.",
+  );
+  test.setTimeout(110_000);
+  const owner = await staff("superadmin", "Odbiór Studio QA");
+  await verifyMfa(owner);
+  await browserSession(page, owner);
+  const suffix = randomInt(90_000_000, 99_999_999);
+  const course = `SN-${suffix}`;
+  const source = testInfo.outputPath("source");
+  const zip = testInfo.outputPath("synthetic-studio.zip");
+  await mkdir(testInfo.outputDir, { recursive: true, mode: 0o700 });
+  const cli = (...args: string[]) =>
+    execFileSync(process.execPath, [
+      "--import",
+      "tsx",
+      "scripts/courses/cli.ts",
+      ...args,
+    ]);
+  cli("template", source, course, `staging-qa-${suffix}`, "excel", "0.1.0");
+  const metadata = join(source, "course.json");
+  const courseDetails = JSON.parse(await readFile(metadata, "utf8"));
+  courseDetails.title = "Syntetyczny odbiór sesji Studio";
+  courseDetails.subject = "Arkusze i formuły";
+  await writeFile(metadata, JSON.stringify(courseDetails));
+  const curriculum = join(source, "curriculum.json");
+  const outline = JSON.parse(await readFile(curriculum, "utf8"));
+  outline.materials.push({
+    code: "kontrola",
+    path: "materials/kontrola.csv",
+    lesson: "pierwsza-lekcja",
+    title: "Materiał syntetyczny",
+    fileVersion: "1.0.0",
+    kind: "attachment",
+  });
+  await mkdir(join(source, "materials"));
+  await writeFile(
+    join(source, "materials", "kontrola.csv"),
+    "pozycja,wartosc\nprzyklad,2\n",
+  );
+  await writeFile(curriculum, JSON.stringify(outline));
+  cli("pack", source, zip);
+  await page.goto(studio + "/import");
+  await page.locator("input[type=file]").setInputFiles(zip);
+  await page.getByRole("button", { name: "Sprawdź paczki" }).click();
+  await page.getByRole("link", { name: "Otwórz raport próbny" }).click();
+  await page
+    .getByLabel("Potwierdzam zakres paczki i import do wersji roboczej")
+    .check();
+  await page.getByRole("button", { name: "Zatwierdź import szkicu" }).click();
+  await expect
+    .poll(
+      () =>
+        adminSql(`
+    select count(*) from app_private.studio_jobs j
+    join public.courses c on c.id=j.course_id and c.status='draft'
+    join public.materials m on m.course_id=c.id and m.version=j.version and not m.published
+    join storage.objects o on o.bucket_id='kursavio-private-materials' and o.name=m.object_key
+    where j.course_id='${course}' and j.kind='import' and j.state='done' and j.worker='${worker}';
+  `),
+      { timeout: 35000 },
+    )
+    .toBe("1");
+
+  await page.goto(`${studio}/${course}/podrecznik?wersja=0.1.0`);
+  await page.getByRole("button", { name: "Zleć generowanie" }).click();
+  await expect
+    .poll(
+      () =>
+        adminSql(`
+    select count(*) from app_private.studio_jobs where course_id='${course}'
+      and kind='handbook' and state='done' and worker='${worker}';
+  `),
+      { timeout: 45000 },
+    )
+    .toBe("1");
+  await page.reload();
+  const link = page.getByRole("link", { name: "Podgląd PDF" }).first();
+  const href = await link.getAttribute("href");
+  expect(href).toBeTruthy();
+  const response = await page.request.get(href!);
+  expect(response.status()).toBe(200);
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });

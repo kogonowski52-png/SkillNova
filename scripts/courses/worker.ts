@@ -6,6 +6,7 @@ import { supabaseConfig } from "@/lib/supabase/config";
 import { sha256 } from "@/lib/studio/archive";
 import { inspectPackage, linkDocument } from "@/lib/studio/inspect";
 import { bookSource, renderBook, type PressStyle } from "./book";
+import { studioMachineSession } from "./worker-session";
 
 type Data = Record<string, unknown>;
 const obj = (value: unknown): Data =>
@@ -23,7 +24,16 @@ if (!/^[a-f0-9]{64}$/.test(secret))
   throw new Error("Błędna konfiguracja atestacji plików.");
 const endpoint = supabaseConfig();
 if (!endpoint) throw new Error("Brak konfiguracji Supabase.");
+const sessionFile = process.env.KURSAVIO_STUDIO_SESSION_FILE;
+const getMachineToken = sessionFile
+  ? studioMachineSession(
+      endpoint,
+      sessionFile,
+      setting("KURSAVIO_STUDIO_WORKER_USER_ID"),
+    )
+  : undefined;
 const db = createClient<Database>(endpoint.url, endpoint.key, {
+  ...(getMachineToken && { accessToken: getMachineToken }),
   auth: {
     persistSession: false,
     autoRefreshToken: true,
@@ -200,12 +210,24 @@ async function clearExpiredFiles() {
   }
 }
 async function work() {
-  const session = await db.auth.signInWithPassword({
-    email: setting("KURSAVIO_STUDIO_WORKER_EMAIL"),
-    password: setting("KURSAVIO_STUDIO_WORKER_PASSWORD"),
-  });
-  if (session.error)
-    throw new Error("Uwierzytelnienie workera nie powiodło się.");
+  if (getMachineToken) {
+    await getMachineToken();
+  } else {
+    if (
+      !["127.0.0.1", "localhost", "[::1]"].includes(
+        new URL(endpoint!.url).hostname,
+      )
+    )
+      throw new Error(
+        "Logowanie hasłem jest dostępne wyłącznie w lokalnym laboratorium.",
+      );
+    const session = await db.auth.signInWithPassword({
+      email: setting("KURSAVIO_STUDIO_WORKER_EMAIL"),
+      password: setting("KURSAVIO_STUDIO_WORKER_PASSWORD"),
+    });
+    if (session.error)
+      throw new Error("Uwierzytelnienie workera nie powiodło się.");
+  }
   let count = 0;
   let nextCleanup = 0;
   try {
@@ -254,7 +276,7 @@ async function work() {
       if (once || (max > 0 && count >= max)) break;
     }
   } finally {
-    await db.auth.signOut({ scope: "local" });
+    if (!getMachineToken) await db.auth.signOut({ scope: "local" });
   }
 }
 work().catch((error: unknown) => {

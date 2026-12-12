@@ -25,7 +25,7 @@ FROM node:24-bookworm-slim
 WORKDIR /app
 RUN --mount=type=bind,from=bundle,source=/worker,target=/worker \
     apt-get update \
-    && apt-get install -y --no-install-recommends chromium-headless-shell fonts-liberation ca-certificates \
+    && apt-get install -y --no-install-recommends chromium-headless-shell fonts-liberation ca-certificates util-linux \
     && rm -rf /var/lib/apt/lists/* \
     && cp -R /worker/. /app \
     && chmod -R a+rX /app/public

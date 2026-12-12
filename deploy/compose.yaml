@@ -64,6 +64,19 @@ services:
     profiles: [studio]
     image: ${KURSAVIO_STUDIO_IMAGE:?}
     env_file: ["${KURSAVIO_STUDIO_ENV_FILE:?}"]
+    environment:
+      KURSAVIO_STUDIO_SESSION_FILE: /var/lib/kursavio-studio/session.json
+    volumes:
+      - "${KURSAVIO_STUDIO_STATE_DIR:-/var/lib/kursavio/studio}:/var/lib/kursavio-studio"
+    entrypoint:
+      [
+        flock,
+        --no-fork,
+        --nonblock,
+        /var/lib/kursavio-studio/worker.lock,
+        node,
+        /app/worker.cjs,
+      ]
     networks: [frontend]
     init: true
     shm_size: 256m

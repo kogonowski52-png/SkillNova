@@ -1,6 +1,16 @@
 # Instalacja stagingu Kursavio na VPS
 
-Profil wyjściowy to 6 vCPU, 12 GB RAM i 100 GB NVMe, Ubuntu LTS, Docker Engine, Compose v2 oraz Node.js 24 do pracy z repozytorium. Obraz aplikacji zawiera Node 24. Profil przeznaczamy do próby odtworzenia i pomiaru z prawdziwymi danymi. [Pomiary](LOAD_TEST_REPORT.md)
+Profil wyjściowy to 6 vCPU, 12 GB RAM i 100 GB NVMe, Ubuntu 24.04 LTS, Docker Engine, Compose v2 oraz Node.js 24 do pracy z repozytorium. Obraz aplikacji zawiera Node 24. Profil przeznaczamy do próby odtworzenia i pomiaru z prawdziwymi danymi. [Pomiary](LOAD_TEST_REPORT.md)
+
+## Pierwsze połączenie w Etapie 12B
+
+Do uruchomienia potrzebne są adres VPS, użytkownik SSH i zaufany odcisk klucza hosta z konsoli dostawcy. Poproś o klucz publiczny osoby uruchamiającej staging i dodaj go do wskazanego konta przez konsolę dostawcy. Klucz prywatny zostaje u jego właściciela. Dodaj do `~/.ssh/known_hosts` klucz hosta zweryfikowany w konsoli dostawcy. Potem nawiąż pierwszą sesję z wymuszoną kontrolą klucza hosta.
+
+```bash
+ssh -o StrictHostKeyChecking=yes -i ~/.ssh/kursavio UZYTKOWNIK@ADRES_IP
+```
+
+Najpierw sprawdź logowanie drugą, niezależną sesją oraz dostęp przez konsolę. Dopiero wtedy zmieniaj reguły SSH lub zapory. Ustaw proponowany `staging.kursavio.pl` i odnawianie HTTPS tylko po odrębnej zgodzie właściciela na DNS. Lokalna próba HTTPS z osobnym CA nie ustanawia domeny VPS. Monitoruj `docker stats --no-stream`, `df -h`, `free -h`, `compose ps` i logi `monitor`; limity i rotacja logów kontenerów znajdują się w deklaracjach. [Raport 12B](STAGE_12B_REPORT.md)
 
 ## 1. Serwer i pierwsze logowanie
 
@@ -21,7 +31,7 @@ Profil wyjściowy to 6 vCPU, 12 GB RAM i 100 GB NVMe, Ubuntu LTS, Docker Engine,
 5. Jako `kursavio` przejdź do `/srv/kursavio/app`. Wybierz zweryfikowany commit. Skopiuj po jednym przykładzie z `deploy/` jako `stack.env`, `app.env`, `studio.env`, `auth.env` i `maintenance.env` do `/etc/kursavio`. Ustaw tryb 0600. Wskaż nazwę domeny stagingowej, obrazy z właściwym znacznikiem commita i zweryfikowany digest dla proxy. Wygeneruj unikalny `KURSAVIO_AUTH_FLOW_SECRET` (np. przez `openssl rand -hex 32`). Utwórz użytkownika HTTP Basic Auth interaktywnie przez `htpasswd -cB /etc/kursavio/staging.htpasswd NAZWA`. Hasła przekazuj zaufanym testerom przez prywatny kanał. Plik zawiera hashe. Nadaj prawo odczytu procesowi roboczemu Nginx w kontenerze. Na hoście możesz ustawić 0644 dla samego pliku przy katalogu /etc/kursavio 0700. Sekrety i klucze prywatne zachowują 0600.
 6. Wybierz jeden z wariantów. Układ wymaga wolnej podsieci 172.30.242.0/28. Jeśli jest zajęta, zmień ją zarówno w Compose, jak i w listach `allow` w konfiguracji Nginx.
 
-   - **Własny Supabase.** Ustaw `KURSAVIO_VARIANT=self-hosted` w konfiguracji utrzymania. Uruchom `node deploy/init-self-hosted-secrets.mjs /etc/kursavio/self-hosted.keys` i skopiuj wartości do czterech odpowiednich pól `stack.env`. Każda instalacja ma własne klucze i nową bazę. W `auth.env` skonfiguruj osobny SMTP i Turnstile stagingu. W `app.env` podaj odpowiadający mu klucz publiczny Turnstile. Compose dodaje adres i klucz publiczny Supabase. Admin aplikacji potrzebuje osobnej roli i TOTP. Studio Worker ma swój profil, odrębną tożsamość bez roli administracyjnej i klucz atestacji zgodny z bazą. Bazowy worker loguje się hasłem bez tokenu CAPTCHA. Przy włączonym CAPTCHA w Auth pozostaw profil `studio` wyłączony do zamknięcia odbioru tożsamości maszynowej.
+   - **Własny Supabase.** Ustaw `KURSAVIO_VARIANT=self-hosted` w konfiguracji utrzymania. Uruchom `node deploy/init-self-hosted-secrets.mjs /etc/kursavio/self-hosted.keys` i skopiuj wartości do czterech odpowiednich pól `stack.env`. Każda instalacja ma własne klucze i nową bazę. W `auth.env` skonfiguruj osobny SMTP i Turnstile stagingu. W `app.env` podaj odpowiadający mu klucz publiczny Turnstile. Compose dodaje adres i klucz publiczny Supabase. Admin aplikacji potrzebuje osobnej roli i TOTP. Studio Worker ma swój profil, odrębną tożsamość bez roli administracyjnej i klucz atestacji zgodny z bazą. Uruchom profil `studio` dopiero po rejestracji odrębnej sesji technicznej, weryfikacji CAPTCHA dla zwykłych użytkowników i odbiorze workera. [Procedura workera i poczty](STAGING_MAIL_AND_WORKERS.md)
    - **Zewnętrzny Supabase.** Ustaw `KURSAVIO_VARIANT=external` i zachowaj oddzielny, zatwierdzony projekt stagingowy dostawcy. W `app.env` ustaw HTTPS API i publiczny klucz projektu. Włącz potwierdzenia kont, bezpieczną zmianę e-maila, MFA, skonfiguruj Turnstile i przypisz SMTP w panelu. Włącz trzy szablony z `supabase/templates/`, ustaw `Site URL` na domenę stagingu i dodaj tylko dokładne HTTPS `/auth/potwierdzenie` do adresów powrotu. Użyj usługi libpq `kursavio-staging` z `sslmode=verify-full`, zaufanym CA i hasłem w pliku `pgpass` 0600. Po niezależnym potwierdzeniu identyfikatora projektu umieść poniższy znacznik w **tej jednej bazie stagingowej** i wpisz ten sam UUID do `KURSAVIO_STAGING_DATABASE_ID` w konfiguracji utrzymania. Migracja i eksport bez zgodnego UUID zatrzymają się.
 
    ```sql

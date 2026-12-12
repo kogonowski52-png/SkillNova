@@ -41,3 +41,16 @@ Przechowuj dwa niezależne egzemplarze szyfrogramu, z których jeden jest poza V
 5. Udokumentuj RPO i RTO po wykonaniu pełnej próby. Nocny harmonogram daje cel RPO do 24 godzin pod warunkiem potwierdzonej, codziennej kopii. Zmierzonego RTO całej instalacji obecnie brak.
 
 W Etapie 12A przeprowadzono zaszyfrowanie i odszyfrowanie syntetycznej pary bazy i materiałów, weryfikację manifestów i próbę odrzucenia zmienionego szyfrogramu. Dostępny Cloud nie miał miejsca na nową, odseparowaną instalację PostgreSQL, Auth, Storage i aplikacji. Poprzednia próba odtworzyła bazę oraz bajty wolumenów, a bieżący staging aplikacyjny i prywatny Storage były testowane w istniejącym laboratorium. [Raport](STAGE_12A_REPORT.md)
+
+## Odbiór transportu i katalogów w 12B
+
+Przygotuj dziesięć prywatnych katalogów poza checkoutem. Powtórz ten układ na trwałym dysku właściciela lub w zatwierdzonym magazynie. Lokalny katalog prób Cloud jest roboczy.
+
+```bash
+install -d -m 700 "$HOME/kursavio-sejf"
+for d in oryginaly paczki-lms podreczniki materialy-zrodlowe projekty nagrania banki-pytan manifesty kopie-postgresql kopie-storage; do
+  install -d -m 700 "$HOME/kursavio-sejf/$d"
+done
+```
+
+`deploy/transfer-backup.sh` stosuje tę samą procedurę odczytu zwrotnego co kopia okresowa. Możesz wskazać prywatny plik SSH przez `KURSAVIO_BACKUP_SSH_CONFIG`, np. z niestandardowym portem, osobną tożsamością i plikiem z przypiętym odciskiem hosta. Lokalny test 12B przesłał zaszyfrowaną próbkę po SFTP, odczytał ją zwrotnie i zweryfikował odzyskane bajty. Odbiorca Mailpit potwierdził alarm kopii wysłany przez lokalny adapter SMTP. Osobno przywrócono PostgreSQL i Storage wraz z GoTrue, PostgREST i aplikacją na nowych portach. Zachowanie ścieżki `/mnt` i identyfikatora backendu było konieczne do odczytu bajtów. W teście pełnej ścieżki aplikacji uprawniony kursant pobrał próbkę po podpisanym przekierowaniu, a gość i obce konto uzyskali odmowę. Właściwe konto SFTP poza VPS, docelowy timer, alarm u właściciela i RTO/RPO osobnej instalacji pozostają do potwierdzenia. [Raport 12B](STAGE_12B_REPORT.md)
