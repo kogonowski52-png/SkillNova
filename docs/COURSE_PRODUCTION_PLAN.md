@@ -1,6 +1,6 @@
 # Plan produkcji 100 zapowiedzi Kursavio
 
-Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) · [Etap 7B.3](AI_STAGE_7B3.md) · [Etap 7C.1](DESIGN_STAGE_7C1.md) · [Etap 7C.2](DESIGN_STAGE_7C2.md) W pierwszej partii najpierw przygotuj Excel i AI, potem Canva, grafikę i biuro, następnie marketing i e-commerce. Partie 4–5 obejmują pozostałe kategorie. W każdej partii zaczynaj od kursów podstawowych i przeprowadzaj krótką próbę licencyjną oraz kontrolę materiałów przed rozwinięciem kolejnych pozycji.
+Karty odtwarzają aktualne identyfikatory, programy i cele katalogu. Materiały i terminy opisują zakres planowany. Dopiski o ukończonych szkicach podają rzeczywisty zakres wydań prywatnych. [Etap 7B.1](AI_STAGE_7B1.md) · [Etap 7B.2](AI_STAGE_7B2.md) · [Etap 7B.3](AI_STAGE_7B3.md) · [Etap 7C.1](DESIGN_STAGE_7C1.md) · [Etap 7C.2](DESIGN_STAGE_7C2.md) Karty zachowują poprzednie oznaczenia grup. Aktualny przydział do 20 partii po pięć kursów, stan dostępności dawnych plików i kryteria odbioru opisuje Etap 7R.0. [Harmonogram](COURSE_PRODUCTION_MASTER_PLAN.md) · [Aktualny rejestr](COURSE_PRODUCTION_TRACKER.md)
 
 ## SN-001 · ChatGPT od podstaw
 

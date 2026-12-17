@@ -137,3 +137,7 @@ Zakres przygotowawczy stagingu wykonano równolegle z otwartym odbiorem Etapu 11
 ## Etap 12B
 
 Po udostępnieniu dostępu uruchomić prywatny staging na VPS według istniejącego Compose. Sprawdzić zaporę, certyfikat, SMTP i alarm, odtworzyć kopię w odseparowanej instalacji, uruchomić 21 prób w oddzielnym laboratorium i wykonać pełne testy wydajności. Wstępne próby lokalne, wyniki i zależności ujęto w raporcie. [Etap 12B](docs/STAGE_12B_REPORT.md)
+
+## Etap 7R.0
+
+Priorytet to przygotowanie 100 pełnych kursów w 20 partiach, odbiór jakości i kopii po każdej partii oraz całościowa próba platformy lokalnie. Zakres 7R.0 kończy się na audycie, planie, standardach i syntetycznym teście przekazania. Instalacja VPS następuje po produkcji i odbiorze lokalnym. [Plan produkcji](docs/COURSE_PRODUCTION_MASTER_PLAN.md)

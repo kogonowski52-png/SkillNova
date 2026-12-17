@@ -86,4 +86,13 @@ Zakres przygotowawczy stagingu wykonano równolegle z otwartym odbiorem Etapu 11
 
 ## Etap 12B
 
-Próby lokalne potwierdziły sesję techniczną Studia, prywatny PDF, import syntetyczny, pocztę testową oraz ścieżkę od odtworzonej bazy do chronionego pliku. Następny odbiór obejmuje rzeczywisty VPS, niezależne kopie właścicielskie, 21 prób płatniczych i dłuższy ruch przez chronione trasy. Oryginały kursów pozostają osobnym warunkiem. [Etap 12B](STAGE_12B_REPORT.md)
+Próby lokalne potwierdziły sesję techniczną Studia, prywatny PDF, import syntetyczny, pocztę testową oraz ścieżkę od odtworzonej bazy do chronionego pliku. Otwarte pozostają rzeczywisty VPS, niezależne kopie właścicielskie, 21 prób płatniczych i dłuższy ruch przez chronione trasy. Oryginały kursów pozostają osobnym warunkiem. [Etap 12B](STAGE_12B_REPORT.md)
+
+## Etap 7R · aktualna kolejność
+
+1. Audyt, plan 20 partii, standardy i próba kopii w 7R.0.
+2. Produkcja, niezależna recenzja i trwała kopia każdej partii po pięć kursów.
+3. Pełny odbiór lokalny treści i platformy, w tym odtworzenie całości, testy płatności w izolacji i wydajność.
+4. Instalacja VPS po zakończeniu odbioru lokalnego i odrębnej decyzji właściciela.
+
+[Plan etapów i gotowość partii 01](COURSE_PRODUCTION_MASTER_PLAN.md)

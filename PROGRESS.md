@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 7R.0 · przygotowanie produkcji 100 kursów
+
+Sprawdzono 100 zapowiedzi lokalnie i przygotowano 20 partii po pięć z kryteriami jakości oraz trwałym odbiorem kopii. Syntetyczną paczkę pobrano, odtworzono i zweryfikowano sumami. Partia 01 czeka na uruchomienie oraz potwierdzenie magazynu przez właściciela. Pełny odbiór lokalny poprzedza instalację na VPS. [Plan i gotowość](docs/COURSE_PRODUCTION_MASTER_PLAN.md)
+
 ## Etap 12B · przygotowanie prywatnego stagingu
 
 Lokalnie zaliczono rotację sesji Studio Workera przy aktywnej CAPTCHA, syntetyczny import i prywatny PDF. Commerce Worker ponowił dostawę do Mailpit, a kopia testowa przeszła SFTP, kontrolę sum i odczyt. Na osobno odtworzonych usługach kursant z przyznanym dostępem pobrał prywatną próbkę. Wykonano dłuższe fale 10–100 klientów. Odbiór właścicielskiego VPS, 21 scenariuszy płatniczych, oryginałów kursów i pełnej próby wydajności pozostaje otwarty. [Raport](docs/STAGE_12B_REPORT.md)

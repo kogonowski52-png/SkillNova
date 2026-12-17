@@ -35,7 +35,7 @@ Demo na porcie 3000 zwraca HTTP 200 z `noindex`. Kwalifikacja do wdrożenia wyma
 
 ## Oczekiwane prywatne wydania i wynik audytu
 
-Kolumna „Potwierdzona historia” zawiera wcześniejsze wersje wymienione w znanych raportach. Brak wcześniejszej wersji w raporcie nie rozstrzyga, czy jest w oryginalnym manifeście. Wszystkie wpisy `0.1.0` poniżej są zapowiedziami bez prywatnego wydania w dostępnej bazie. [Historyczne zestawienie 40 kursów](LAUNCH_READINESS_FIRST_40.md)
+Kolumna „Potwierdzona historia” zawiera wcześniejsze wersje wymienione w znanych raportach. Brak wcześniejszej wersji w raporcie nie rozstrzyga, czy jest w oryginalnym manifeście. Wszystkie wpisy `0.1.0` poniżej są zapowiedziami bez prywatnego wydania w dostępnej bazie. [Historyczne zestawienie 40 kursów](LAUNCH_READINESS_FIRST_40.md) Etap 7R.0 skorygował przypisanie pięciu pozycji AI do archiwów na podstawie pierwotnych raportów. [7B.1](AI_STAGE_7B1.md) · [7B.2](AI_STAGE_7B2.md) · [7B.3](AI_STAGE_7B3.md)
 
 | Kurs | Partia | Oczekiwane wydanie | Potwierdzona historia | Dostępna wersja |
 | --- | --- | --- | --- | --- |
@@ -43,17 +43,17 @@ Kolumna „Potwierdzona historia” zawiera wcześniejsze wersje wymienione w zn
 | SN-002 ChatGPT dla zaawansowanych | 7B.1 | 0.2.0 | — | 0.1.0 |
 | SN-003 Sztuka tworzenia skutecznych promptów | 7B.1 | 0.2.0 | — | 0.1.0 |
 | SN-004 AI w pracy biurowej | 7B.1 | 0.2.0 | — | 0.1.0 |
-| SN-005 AI w marketingu | 7B.1 | 0.2.0 | — | 0.1.0 |
+| SN-005 AI w marketingu | 7B.2 | 0.2.0 | — | 0.1.0 |
 | SN-006 AI dla przedsiębiorców | 7B.2 | 0.2.0 | — | 0.1.0 |
 | SN-007 Google Gemini od podstaw | 7B.2 | 0.2.0 | — | 0.1.0 |
 | SN-008 Claude AI od podstaw | 7B.2 | 0.2.1 | 0.2.0 | 0.1.0 |
-| SN-009 Tworzenie grafik za pomocą AI | 7B.2 | 0.2.0 | — | 0.1.0 |
-| SN-010 Tworzenie materiałów wideo z AI | 7B.2 | 0.2.0 | — | 0.1.0 |
+| SN-009 Tworzenie grafik za pomocą AI | 7B.3 | 0.2.0 | — | 0.1.0 |
+| SN-010 Tworzenie materiałów wideo z AI | 7B.3 | 0.2.0 | — | 0.1.0 |
 | SN-011 Automatyzacja pracy z AI | 7B.3 | 0.2.0 | — | 0.1.0 |
-| SN-012 Excel i sztuczna inteligencja | 7B.3 | 0.2.0 | — | 0.1.0 |
+| SN-012 Excel i sztuczna inteligencja | 7B.2 | 0.2.0 | — | 0.1.0 |
 | SN-013 Tworzenie stron internetowych z AI | 7B.3 | 0.2.0 | — | 0.1.0 |
 | SN-014 Tworzenie aplikacji z Codexem | 7B.3 | 0.2.0 | — | 0.1.0 |
-| SN-015 Bezpieczne korzystanie ze sztucznej inteligencji | 7B.3 | 0.2.0 | — | 0.1.0 |
+| SN-015 Bezpieczne korzystanie ze sztucznej inteligencji | 7B.1 | 0.2.0 | — | 0.1.0 |
 | SN-016 Excel od podstaw | 7A.1 | 0.2.3 | 0.2.0 (QA), 0.2.1 | 0.1.0 |
 | SN-017 Excel średniozaawansowany | 7A.1 | 0.2.1 | — | 0.1.0 |
 | SN-018 Excel zaawansowany | 7A.2 | 0.2.0 | — | 0.1.0 |
