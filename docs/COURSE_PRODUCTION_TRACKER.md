@@ -8,6 +8,8 @@ W każdej pozycji przewidziano bank quizów dobieranych do modułów i oceniany 
 
 **Stan partii** · 20 zaplanowanych, 0 rozpoczętych, 0 z potwierdzoną kopią u właściciela. Status historyczny przy danym kursie opisuje dokumentację wcześniejszego wykonania i brak dostępnych plików. [Kolejność i zależności](COURSE_PRODUCTION_MASTER_PLAN.md) · [Zasady kopii](COURSE_BACKUP_POLICY.md)
 
+Partia 01 oczekuje na odbiór bramki kopii 7R.1 przed SN-016. Stan wszystkich pięciu wydań i dowody próby zapisano w raporcie. [Etap 7R.1](COURSE_STAGE_7R1_REPORT.md)
+
 ## Sztuczna inteligencja
 
 | ID | Nazwa | Kategoria i obszar | Cena | Poziom | Program | Moduły / lekcje | Podręczniki | Materiały praktyczne | Projekt | Quizy | Egzamin | Certyfikat | Nagrania | Aktualny stan | Partia |

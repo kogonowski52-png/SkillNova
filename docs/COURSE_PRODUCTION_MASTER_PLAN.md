@@ -93,7 +93,9 @@ Tabela odtwarza obecny skład i kolejność nauki. „Ostatnia partia” oznacza
 
 ## Gotowość do partii 01
 
-Pierwsza partia jest rozpisana i czeka na uruchomienie. Obejmuje Excel od podstaw (SN-016), ChatGPT od podstaw (SN-001), Canva od podstaw (SN-031), Bezpieczne korzystanie ze sztucznej inteligencji (SN-015) oraz Formuły i funkcje Excel (SN-019).
+Pierwsza partia czeka na zamknięcie bramki kopii 7R.1. Przed rozpoczęciem SN-016 właściciel potwierdza pobranie na własne urządzenie, trwały magazyn i odczyt drugiej kopii. Próba na publicznym certyfikacie właściciela potwierdzi możliwość odtworzenia poza Cloud. [Wynik bramki 7R.1](COURSE_STAGE_7R1_REPORT.md)
+
+Kolejność partii jest zatwierdzona. Obejmuje Excel od podstaw (SN-016), ChatGPT od podstaw (SN-001), Canva od podstaw (SN-031), Bezpieczne korzystanie ze sztucznej inteligencji (SN-015) oraz Formuły i funkcje Excel (SN-019).
 
 | Obszar | Stan po 7R.0 |
 | --- | --- |

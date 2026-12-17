@@ -1,5 +1,9 @@
 # Postęp projektu
 
+## Etap 7R.1 · bramka kopii Partii 01
+
+Ponownie pobrano i odtworzono kopię syntetyczną w laboratorium. Potwierdzono sumy i dry run. Produkcja zatrzymała się przed SN-016 zgodnie z bramką Etapu 7R.1. Odbiór pobrania, oba miejsca poza Cloud i próba z certyfikatem właściciela wymagają potwierdzenia. [Raport](docs/COURSE_STAGE_7R1_REPORT.md)
+
 ## Etap 7R.0 · przygotowanie produkcji 100 kursów
 
 Sprawdzono 100 zapowiedzi lokalnie i przygotowano 20 partii po pięć z kryteriami jakości oraz trwałym odbiorem kopii. Syntetyczną paczkę pobrano, odtworzono i zweryfikowano sumami. Partia 01 czeka na uruchomienie oraz potwierdzenie magazynu przez właściciela. Pełny odbiór lokalny poprzedza instalację na VPS. [Plan i gotowość](docs/COURSE_PRODUCTION_MASTER_PLAN.md)
